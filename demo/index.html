@@ -1,0 +1,505 @@
+<!doctype html><html><head><meta name="claude:report-ref" content="e489e19f-4e8d-8472-9ff3-748599d8fe0b"><meta http-equiv="Content-Security-Policy" content="form-action 'none'"><style>:root{color-scheme:light!important}</style></head><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norfolk FWD Directory · Prototype</title>
+<meta name="claude:search" content="A clickable walkthrough prototype of a volunteer directory that matches experienced locals with young people building projects. Visitors sign up with skills and monthly availability, search by the red tape they are stuck on, and send a short request by email. Styled like a three-color screenprint poster in cream, salmon, teal and ink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Gochi+Hand&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm, plainspoken, a little loud: same voice as the key-holder deck
+   IDEA   a three-color screenprint poster (The Shins "Port of Morrow"), pulled on cream stock
+   PICTURE the name tag, the doors and the cards, printed flat in salmon, teal and ink
+   COLOUR cream #f3ecd8, ink #1d1a17, salmon #d9806c/#c0563f, teal #4f9a94/#2f6f6a, lilac #a9a2b3
+   TYPE   Londrina Solid headlines, Barlow Condensed labels, Barlow body
+   Norfolk FWD Directory, clickable prototype for a guided walkthrough.
+   A fixed 1280x720 stage scaled to the window. Nothing saves; nothing is sent. */
+:root{
+  --cream:#f3ecd8;--cream2:#e7dcc0;--paper:#faf5e6;--line:#ddd2b8;
+  --ink:#1d1a17;--mut:#5b524a;--faint:#8f8574;
+  --coral:#d9806c;--coral-d:#c0563f;--coral-l:#f3d5c9;
+  --teal:#4f9a94;--teal-d:#2f6f6a;--teal-l:#cfe2de;--lilac:#a9a2b3;
+  --do:#4f9a94;--do-t:#f3ecd8;--where:#a9a2b3;--where-t:#1d1a17;
+  --care:#cfe2de;--care-t:#2f6f6a;--maze:#d9806c;--maze-t:#1d1a17;--show:#1d1a17;--show-t:#f3ecd8;
+  --hd:'Londrina Solid',Impact,sans-serif;--lb:'Barlow Condensed','Arial Narrow',sans-serif;--bd:Barlow,Arial,sans-serif;
+  --s:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);font-family:var(--bd);color:var(--ink);overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;background:var(--cream);transform:scale(var(--s));transform-origin:center;overflow:hidden;flex:none;
+  box-shadow:0 24px 70px rgba(0,0,0,.45)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+p,h1,h2,h3,h4{margin:0}
+
+/* top bar */
+.top{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;padding:0 40px;border-bottom:2px solid var(--ink);background:var(--cream)}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand b{font:900 30px/1 var(--hd);text-transform:uppercase;letter-spacing:.01em;padding-top:3px}
+.brand .fwd{display:flex;gap:4px}
+.brand .fwd i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--cream);font:900 16px/1 var(--hd);font-style:normal;display:flex;align-items:center;justify-content:center;padding-top:2px}
+.brand span.tagx{font:600 13px/1 var(--lb);letter-spacing:.2em;text-transform:uppercase;background:var(--coral);color:var(--ink);padding:6px 9px 5px;transform:rotate(2deg);margin-left:6px}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font:600 15px/1 var(--lb);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--coral);color:var(--ink);display:flex;align-items:center;justify-content:center;font:900 15px/1 var(--hd);padding-top:2px;flex:none}
+.av.b{background:var(--teal);color:var(--cream)}.av.g{background:var(--teal-d);color:var(--cream)}.av.y{background:var(--coral-d);color:var(--cream)}.av.p{background:var(--lilac)}.av.k{background:var(--ink);color:var(--cream)}
+.av.lg{width:52px;height:52px;font-size:20px}
+
+/* screen */
+.screen{position:absolute;left:0;right:0;top:64px;bottom:0;padding:34px 64px 0;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font:600 14px/1 var(--lb);letter-spacing:.2em;text-transform:uppercase;color:var(--coral-d)}
+.h1{font:900 44px/1.02 var(--hd);text-transform:uppercase;margin-top:10px;text-wrap:balance}
+.h1 i{font-style:normal;color:var(--teal-d)}
+.sub{font:500 17px/1.45 var(--bd);color:var(--mut);margin-top:8px;max-width:760px;text-wrap:balance}
+.steps{display:flex;gap:6px;align-items:center;margin-bottom:16px}
+.steps i{width:34px;height:6px;background:var(--cream2)}
+.steps i.on{background:var(--coral)}
+.steps span{font:600 13px/1 var(--lb);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-left:8px}
+
+/* chips */
+.groups{display:grid;gap:14px 28px;margin-top:22px}
+.g h5{margin:0 0 8px;font:600 13px/1 var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.g h5 em{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;color:var(--faint)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:600 14px/1 var(--bd);padding:8px 12px;border-radius:3px;background:var(--paper);border:1.5px solid var(--line);cursor:pointer;user-select:none;transition:transform .12s,background .12s;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--cb);border-color:var(--cb);color:var(--ct);box-shadow:2px 2px 0 var(--ink)}
+.chip.on::before{content:"\2713\00a0";font-weight:800}
+.chip.on:nth-child(3n+1){transform:rotate(-2deg)}.chip.on:nth-child(3n+2){transform:rotate(1.6deg)}.chip.on:nth-child(3n){transform:rotate(-.8deg)}
+.chip.sm{font:600 12.5px/1 var(--bd);padding:5px 9px;cursor:default;background:var(--cb);border-color:var(--cb);color:var(--ct);box-shadow:none}
+.chip.sm:nth-child(odd){transform:rotate(-1.5deg)}.chip.sm:nth-child(even){transform:rotate(1.2deg)}
+.chip.sm::before{content:none}
+.k-do{--cb:var(--do);--ct:var(--do-t)}.k-where{--cb:var(--where);--ct:var(--where-t)}.k-care{--cb:var(--care);--ct:var(--care-t)}
+.k-maze{--cb:var(--maze);--ct:var(--maze-t)}.k-show{--cb:var(--show);--ct:var(--show-t)}
+
+/* buttons, fields */
+.nav{position:absolute;left:64px;right:64px;bottom:30px;display:flex;align-items:center;gap:12px}
+.btn{font:600 17px/1 var(--lb);letter-spacing:.1em;text-transform:uppercase;padding:13px 20px 12px;border-radius:3px;background:var(--ink);color:var(--cream);cursor:pointer;border:0;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn.coral{background:var(--coral);color:var(--ink);transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.soft{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{font-size:14px;padding:9px 14px 8px}
+.btn.off{background:var(--cream2);color:var(--faint);cursor:default;transform:none;box-shadow:none}
+.nav .count{font:600 15px/1 var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.nav .r{margin-left:auto;display:flex;gap:10px}
+.field{display:block;background:var(--paper);border:1.5px solid var(--line);border-bottom:2px solid var(--ink);border-radius:3px;padding:12px 14px;font:500 17px/1.35 var(--bd);min-height:48px;cursor:text;color:var(--ink)}
+.field.empty{color:var(--faint)}
+.field.typing::after{content:"";display:inline-block;width:2px;height:18px;background:var(--coral-d);margin-left:2px;vertical-align:-3px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lbl{display:block;font:600 14px/1.2 var(--lb);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+.hint{font:500 13.5px/1.4 var(--bd);color:var(--mut);margin-top:6px}
+
+/* switches, segments */
+.seg{display:flex;gap:10px}
+.seg span{width:74px;height:64px;border-radius:50%;width:64px;border:2.5px solid var(--ink);background:var(--paper);display:flex;align-items:center;justify-content:center;font:900 30px/1 var(--hd);padding-top:3px;cursor:pointer;transition:transform .12s}
+.seg span.on{background:var(--ink);color:var(--cream);transform:rotate(-4deg);box-shadow:3px 3px 0 var(--coral)}
+.tog{display:flex;align-items:center;gap:12px;font:600 15px/1.3 var(--bd);cursor:pointer}
+.sw{width:42px;height:24px;border-radius:12px;background:#cfc5ad;position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--cream);transition:left .15s}
+.tog.on .sw{background:var(--teal-d)}.tog.on .sw::after{left:21px}
+.doors{display:inline-flex;align-items:center;gap:6px;font:600 15px/1 var(--lb);letter-spacing:.06em;text-transform:uppercase;color:var(--coral-d)}
+.doors .d{width:13px;height:19px;border:2.5px solid var(--coral-d);border-radius:5px 5px 1px 1px}
+.doors .d.used{background:var(--coral-d)}
+.doors.full{color:var(--faint)}.doors.full .d{border-color:#c9bea6;background:#c9bea6}
+.doors.big .d{width:30px;height:44px;border-width:3.5px;border-radius:12px 12px 2px 2px}
+
+/* name tag */
+.tag{background:var(--coral);border-radius:8px;overflow:hidden;transform:rotate(-2.5deg);box-shadow:3px 3px 0 var(--ink)}
+.tag .hd{color:var(--ink);text-align:center;padding:9px 0 6px}
+.tag .hd b{display:block;font:900 24px/1 var(--hd);letter-spacing:.08em}
+.tag .hd span{font:600 13px/1 var(--lb);letter-spacing:.16em;text-transform:uppercase}
+.tag .bd{background:var(--paper);margin:0 6px 6px;border-radius:5px;padding:12px 12px 10px;text-align:center}
+.tag .bd p{font:400 30px/1.05 'Gochi Hand','Bradley Hand',cursive;color:var(--ink)}
+
+/* cards */
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:18px 20px}
+.kc{background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kc:hover{box-shadow:4px 4px 0 var(--ink)}
+.kc:nth-child(odd){transform:rotate(-.6deg)}.kc:nth-child(even){transform:rotate(.6deg)}
+.kc.full{opacity:.6}
+.kc.best{border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--coral)}
+.kc .nm{font:900 20px/1 var(--hd);text-transform:uppercase}.kc .rl{font:500 13px/1.3 var(--bd);color:var(--mut)}
+.match{font:600 14px/1.2 var(--lb);letter-spacing:.04em;color:var(--teal-d)}
+.sticker{position:absolute;font:600 14px/1 var(--lb);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:7px 10px 6px;transform:rotate(4deg)}
+
+/* home */
+.door{flex:1;border-radius:6px;padding:30px 30px 26px;cursor:pointer;position:relative;transition:transform .18s}
+.door:hover{transform:rotate(-1deg) translateY(-3px)}
+.door h3{font:900 42px/1 var(--hd);text-transform:uppercase}
+.door p{font:500 17px/1.45 var(--bd);margin-top:10px;max-width:400px}
+
+/* inbox */
+.mail{position:absolute;left:40px;right:40px;top:24px;bottom:24px;background:var(--paper);border:2px solid var(--ink);border-radius:4px;display:grid;grid-template-columns:330px 1fr;overflow:hidden}
+.mlist{border-right:1.5px solid var(--line);background:#f6efdc}
+.mlist .hd{padding:16px 18px;font:900 20px/1 var(--hd);text-transform:uppercase;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:8px}
+.mi{padding:13px 18px;border-bottom:1px solid var(--line);font:500 13px/1.35 var(--bd);color:var(--mut);cursor:pointer}
+.mi b{display:block;color:var(--ink);font-weight:700;font-size:14px}
+.mi.on{background:var(--coral-l)}
+.mi.unread b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral-d);margin-right:7px;vertical-align:1px}
+.mbody{padding:24px 32px;overflow:hidden;position:relative}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:9px 14px;font:500 15px/1.4 var(--bd);background:var(--cream);border-left:6px solid var(--coral);padding:16px 18px}
+.kv b{font:600 14px/1.5 var(--lb);letter-spacing:.12em;text-transform:uppercase}
+.toast{position:absolute;left:50%;bottom:34px;transform:translateX(-50%) rotate(-1deg);background:var(--ink);color:var(--cream);font:600 16px/1 var(--lb);letter-spacing:.08em;text-transform:uppercase;padding:14px 18px;border-radius:3px;display:flex;align-items:center;gap:12px;animation:pop .35s ease;z-index:5}
+.toast .doors{color:var(--coral)}.toast .doors .d{border-color:var(--coral)}.toast .doors .d.used{background:var(--coral)}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1}}
+
+.cue{position:absolute;right:34px;bottom:28px;z-index:20;width:270px;background:var(--teal);color:var(--cream);padding:14px 16px 15px;transform:rotate(2.5deg);
+  box-shadow:4px 4px 0 var(--ink);cursor:pointer;font:900 22px/1.05 var(--hd);text-transform:uppercase;animation:pop .4s ease}
+.cue::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:22px;margin-left:-42px;background:rgba(243,236,216,.6);transform:rotate(-4deg)}
+.cue small{display:block;font:600 12px/1 var(--lb);letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:7px}
+.cue:hover{transform:rotate(1deg) translateY(-2px)}
+.offbox{background:var(--cream);border-radius:4px;padding:10px 12px;margin:-4px 0 2px;display:flex;flex-direction:column;gap:8px}
+.pill{background:var(--paper);border:1.5px solid var(--line);border-radius:3px;padding:5px 10px;font:900 17px/1.1 var(--hd);text-transform:uppercase;cursor:pointer}
+.pill small{display:block;font:600 11px/1 var(--lb);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.pill.on{border-color:var(--ink);box-shadow:2px 2px 0 var(--coral)}
+.cal{background:var(--paper);border-radius:4px;padding:6px 10px 8px}
+.calhd{display:flex;align-items:center;justify-content:space-between;font:600 15px/1 var(--lb);letter-spacing:.1em;text-transform:uppercase;padding:2px 0 4px}
+.calhd span{cursor:pointer;width:26px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:3px;font-size:18px;color:var(--mut)}
+.calhd span:hover{background:var(--cream)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px 0;text-align:center}
+.calgrid i{font:600 11px/18px var(--lb);color:var(--faint);font-style:normal}
+.calgrid .cd{font:600 12px/20px var(--bd);cursor:pointer;border-radius:3px}
+.calgrid .cd:hover{background:var(--cream2)}
+.calgrid .cd.in{background:var(--coral-l);border-radius:0;color:var(--coral-d)}
+.calgrid .cd.end{background:var(--coral-d);color:var(--cream)}
+/* presenter menu */
+#pm{position:fixed;top:0;right:0;z-index:50;padding:8px}
+#pm .dot{width:12px;height:12px;border-radius:50%;background:rgba(243,236,216,.18);margin-left:auto}
+#pm .menu{display:none;background:var(--ink);color:var(--cream);border-radius:4px;padding:8px;margin-top:6px;min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.4);border:1px solid #3a342d}
+#pm:hover .menu,#pm.open .menu{display:block}
+#pm .menu div{font:600 15px/1 var(--lb);letter-spacing:.06em;padding:9px 10px;border-radius:3px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+#pm .menu div:hover{background:#3a332b}
+#pm .menu kbd{font:600 12px/1 var(--lb);opacity:.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"><div class="top"><div class="brand" data-go="home"><b>Norfolk</b><span class="fwd"><i>F</i><i>W</i><i>D</i></span><span class="tagx">Directory</span></div><div class="who" id="who"></div></div><div id="app"></div></div></div>
+<div id="pm"><div class="dot"></div><div class="menu">
+  <div data-go="home">Front door <kbd>0</kbd></div>
+  <div data-act="1">Act 1 · Jarrett signs up <kbd>1</kbd></div>
+  <div data-act="2">Act 2 · Maya finds help <kbd>2</kbd></div>
+  <div data-act="3">Act 3 · The knock lands <kbd>3</kbd></div>
+  <div data-reset>Reset everything <kbd>R</kbd></div>
+</div></div>
+
+<script>
+{
+/* ---------- the lists (sources: Taproot and Catchafire skill areas; SCORE's expertise/industry split;
+   Knight Soul of the Community drivers; SBA's 10 steps; City of Norfolk and Virginia ABC requirements) ---------- */
+const DO=[
+ ['Strategy',['Business planning','Strategy','Project management']],
+ ['Money',['Finance and accounting','Fundraising and grants']],
+ ['Marketing and communications',['Branding','Communications and PR','Marketing','Writing and storytelling','Social media']],
+ ['Design and media',['Graphic design','Photography and video','Web and digital']],
+ ['People and operations',['Operations','Hiring and HR','Coaching and leadership']],
+ ['Law and policy',['Law','Government and policy']],
+ ['Building and space',['Architecture','Real estate','Construction and trades']],
+ ['Tech',['Software and data']]
+];
+const WHERE=[['Industries',['Advertising and media','Arts and culture','Food and drink','Music and entertainment','Hospitality and tourism','Retail','Real estate and development','Nonprofits and civic','Tech and startups','Healthcare','Education','Government']]];
+const CARE=[
+ ['Things to do',['Live music','Nightlife','Food and drink','Markets and festivals','Sports and play']],
+ ['How it looks',['Public art','Parks and green space','The waterfront','Historic places']],
+ ['Who it welcomes',['Neighborhoods','Belonging and access']],
+ ['Learning',['Youth and learning']],
+ ['How it works',['Small business','Housing','Transit and biking']]
+];
+const MAZE=[
+ ['Plan it',['Market research','Business plan','Startup costs','Pricing your work']],
+ ['Fund it',['Grants','Sponsors','Investors','Business credit']],
+ ['Make it legal',['Choosing a structure','Registering a name','Norfolk business license','Taxes and IDs','Contracts']],
+ ['Open a space',['Finding a location','Zoning approval','Health department','Building permits']],
+ ['Put on an event',['Special event permit','ABC banquet license','Vendor license','Event insurance']],
+ ['Get seen',['Pitch deck','Branding and naming','Getting press','Social media']]
+];
+const SHOW=[['How you\'ll show up',['Coffee','A call','An intro to someone I know','Review a deck or plan','Come to a meeting with them','Help on a project (a few weeks)','Lend space or gear']]];
+
+/* Jarrett's picks as the script expects them; used whenever an act is jumped to directly */
+const JDEF={do:['Branding','Communications and PR','Marketing','Writing and storytelling','Photography and video'],
+ where:['Advertising and media','Hospitality and tourism','Food and drink','Music and entertainment','Healthcare'],
+ care:['Live music','Food and drink','Public art','Youth and learning','Small business'],
+ maze:['Pricing your work','Sponsors','Contracts','Pitch deck','Branding and naming','Getting press'],
+ show:['Coffee','An intro to someone I know','Review a deck or plan'],doors:2};
+
+/* sample keyholders: made up for the demo */
+const PEOPLE=[
+ {id:'priya',n:'Priya S.',r:'Brand designer, 15 years',av:'b',into:'making small brands look big',maze:['Pitch deck','Branding and naming'],care:['Public art','Small business'],do:['Graphic design','Branding'],doors:2,used:2},
+ {id:'dev',n:'Dev K.',r:'Startup founder',av:'g',into:'first-time founders',maze:['Investors','Pitch deck','Startup costs'],care:['Small business','Transit and biking'],do:['Strategy','Software and data'],doors:1,used:0},
+ {id:'ana',n:'Ana G.',r:'Grants lead at a foundation',av:'y',into:'money that comes with no strings',maze:['Grants','Sponsors'],care:['Youth and learning','Neighborhoods'],do:['Fundraising and grants'],doors:2,used:1},
+ {id:'marcus',n:'Marcus L.',r:'Land-use attorney',av:'p',into:'getting to yes at City Hall',maze:['Zoning approval','Special event permit','Contracts'],care:['Live music','Housing'],do:['Law','Government and policy'],doors:3,used:1},
+ {id:'theo',n:'Theo W.',r:'Promoter, ran a venue for 10 years',av:'k',into:'shows that pay the bands',maze:['Special event permit','ABC banquet license','Event insurance'],care:['Live music','Nightlife'],do:['Operations'],doors:1,used:1},
+ {id:'dana',n:'Dana R.',r:'Restaurant developer',av:'',into:'opening restaurants',maze:['Health department','Finding a location','ABC banquet license'],care:['Food and drink','Markets and festivals'],do:['Real estate'],doors:2,used:1},
+ {id:'wes',n:'Wes B.',r:'Architect',av:'b',into:'old buildings with new uses',maze:['Building permits','Zoning approval'],care:['Historic places','Parks and green space'],do:['Architecture'],doors:2,used:0},
+ {id:'keisha',n:'Keisha M.',r:'CPA',av:'g',into:'books that make sense',maze:['Taxes and IDs','Startup costs','Choosing a structure'],care:['Small business'],do:['Finance and accounting'],doors:1,used:0},
+ {id:'luis',n:'Luis R.',r:'Photographer and filmmaker',av:'y',into:'the city on camera',maze:['Getting press','Social media'],care:['Live music','Public art'],do:['Photography and video'],doors:1,used:0},
+ {id:'grace',n:'Grace H.',r:'Community banker',av:'p',into:'first loans',maze:['Business credit','Investors'],care:['Housing','Small business'],do:['Finance and accounting'],doors:2,used:0},
+ {id:'sam',n:'Sam O.',r:'Event producer',av:'k',into:'festivals that don\'t lose money',maze:['Special event permit','Event insurance','Vendor license'],care:['Markets and festivals','The waterfront'],do:['Project management'],doors:2,used:1}
+];
+
+const S={}; function reset(){Object.assign(S,{do:[],where:[],care:[],maze:[],show:[],doors:1,remind:true,off:{on:false,from:new Date(2027,6,1),to:new Date(2027,7,31),view:new Date(2027,6,1),edit:'from',yearly:true},basics:{},published:false,
+  mwhat:'',mcare:[],mmaze:[],knock:{},sent:false,replied:false,reply:'',ck:'',cknext:''});}
+reset();
+const J=()=>({do:S.do.length?S.do:JDEF.do,where:S.where.length?S.where:JDEF.where,care:S.care.length?S.care:JDEF.care,
+  maze:S.maze.length?S.maze:JDEF.maze,show:S.show.length?S.show:JDEF.show,doors:S.published?S.doors:JDEF.doors});
+
+const app=document.getElementById('app'),who=document.getElementById('who');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chips=(k,list,sel,cls='')=>list.map(t=>`<span class="chip ${sel.includes(t)?'on':''} ${cls}" data-pick="${k}" data-v="${esc(t)}">${esc(t)}</span>`).join('');
+const smchips=(k,list)=>`<div class="chips k-${k}">${list.map(t=>`<span class="chip sm">${esc(t)}</span>`).join('')}</div>`;
+const groups=(k,G,sel,cols)=>`<div class="groups" style="grid-template-columns:repeat(${cols},1fr)">${G.map(([h,l])=>`<div class="g"><h5>${esc(h)}</h5><div class="chips k-${k}">${chips(k,l,sel)}</div></div>`).join('')}</div>`;
+const doorsHTML=(n,used,big,word='open')=>`<span class="doors ${used>=n?'full':''} ${big?'big':''}">${Array.from({length:n},(_,i)=>`<span class="d ${i<used?'used':''}"></span>`).join('')}${big?'':'&nbsp;'+(used>=n?'Full until January 1':(n-used)+' of '+n+' '+word)}</span>`;
+const cue=(label,attr)=>`<div class="cue" ${attr}><small>Demo only</small>${label} →</div>`;
+const steps=(i,n)=>`<div class="steps">${Array.from({length:n},(_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}<span>Step ${i} of ${n}</span></div>`;
+const field=(key,text,ph,h)=>{const v=S._f?.[key];return `<span class="field ${v?'':'empty'}" data-fill="${key}" data-text="${esc(text)}" ${h?`style="min-height:${h}px"`:''}>${v?esc(v):esc(ph)}</span>`};
+S._f={};
+
+/* ---------- screens ---------- */
+const V={};
+V.home=()=>{who.innerHTML='';return `<div class="screen" style="padding-top:56px">
+  <p class="eyebrow">For anyone building something in Norfolk</p>
+  <h1 class="h1" style="font-size:54px;max-width:900px">People who've done it, <i>on&nbsp;call</i> for people about to.</h1>
+  <p class="sub" style="font-size:18px">Ask once. Someone who's been through it gets back to you within a week.</p>
+  <div style="display:flex;gap:28px;margin-top:40px">
+    <div class="door" style="background:var(--ink);color:var(--cream)" data-go="b1"><p class="eyebrow" style="color:var(--coral)">Key-holders</p><h3 style="margin-top:10px">I can help</h3><p style="color:#cfc6b0">You've been through the red tape. Tell us what you know and how much time you've really got.</p><span class="sticker" style="right:24px;top:22px;background:var(--coral);color:var(--ink)">Get involved</span></div>
+    <div class="door" style="background:var(--coral);color:var(--ink)" data-go="m1"><p class="eyebrow" style="color:var(--ink)">Creators</p><h3 style="margin-top:10px">I'm working on something</h3><p>Tell us what you're building and where you're stuck. We'll find who's been there.</p><span class="sticker" style="right:24px;top:22px">Ask for help</span></div>
+  </div></div>`};
+
+/* Act 1 */
+const meJ=()=>{who.innerHTML=`Signed in as Jarrett B. <div class="av">JB</div>`};
+V.b1=()=>{meJ();return `<div class="screen">${steps(1,6)}
+  <p class="eyebrow">Become a key-holder</p><h1 class="h1">First, <i>who's</i> holding the keys?</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:28px;max-width:1080px">
+    <div><span class="lbl">Your name</span>${field('name','Jarrett Beeler','Your name')}<p class="hint">We show first name and last initial.</p></div>
+    <div><span class="lbl">Where knocks should go</span>${field('email','jarrett@madebysway.com','you@example.com')}<p class="hint">Never shown on your profile.</p></div>
+    <div><span class="lbl">What you do, in a line</span>${field('line','Agency co-founder and creative director','Your work, in plain words')}</div>
+    <div><span class="lbl">Hello, I'm into…</span>${field('into',"telling Norfolk's story",'Finish the sentence')}<p class="hint">This goes on your name tag.</p></div>
+  </div>
+  <div class="nav"><span class="btn ghost" data-go="home">Back</span><div class="r"><span class="btn" data-go="b2">Next: what you do →</span></div></div></div>`};
+V.b2=()=>{meJ();return `<div class="screen">${steps(2,6)}
+  <p class="eyebrow">What you do</p><h1 class="h1">What do you <i>know how to do?</i></h1><p class="sub">Pick every skill you'd be glad to be asked about.</p>
+  ${groups('do',DO,S.do,4)}
+  <div class="nav"><span class="btn ghost" data-go="b1">Back</span><span class="count">${S.do.length} picked</span><div class="r"><span class="btn" data-go="b3">Next: where you've done it →</span></div></div></div>`};
+V.b3=()=>{meJ();return `<div class="screen">${steps(3,6)}
+  <p class="eyebrow">Where you've done it</p><h1 class="h1">Which <i>worlds</i> have you worked in?</h1><p class="sub">Your industries. Someone opening a café wants someone who's worked in food.</p>
+  <div style="max-width:1150px">${groups('where',WHERE,S.where,1).replace('margin-top:22px','margin-top:14px')}</div>
+  <div style="margin-top:26px;max-width:1150px"><p class="eyebrow">What you care about</p><h1 class="h1" style="font-size:28px;margin-top:6px">What would you <i>show up</i> for? <span style="font:500 15px/1 var(--bd);color:var(--mut);font-style:normal">Grouped by what makes people stay in a city.</span></h1>
+  ${groups('care',CARE,S.care,5)}</div>
+  <div class="nav"><span class="btn ghost" data-go="b2">Back</span><div class="r"><span class="btn" data-go="b4">Next: mazes you've run →</span></div></div></div>`};
+V.b4=()=>{meJ();return `<div class="screen">${steps(4,6)}
+  <p class="eyebrow">Mazes you've run</p><h1 class="h1">Which <i>red tape</i> could you walk someone through?</h1><p class="sub">The specific stuff. This is what we match on first.</p>
+  ${groups('maze',MAZE,S.maze,3)}
+  <div class="nav"><span class="btn ghost" data-go="b3">Back</span><span class="count">${S.maze.length} picked</span><div class="r"><span class="btn" data-go="b5">Next: your time →</span></div></div></div>`};
+V.b5=()=>{meJ();const n=S.doors;return `<div class="screen">${steps(5,6)}
+  <p class="eyebrow">Your time</p><h1 class="h1">How many <i>doors</i> can you open a month?</h1><p class="sub">A door is one yes: a coffee, a call, an intro. Start small. You can always open more.</p>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:40px;margin-top:26px">
+    <div>
+      <div class="seg">${[1,2,3,4].map(k=>`<span class="${k===n?'on':''}" data-doors="${k}">${k}</span>`).join('')}</div>
+      <div class="card" style="margin-top:20px;display:flex;align-items:center;gap:22px">${doorsHTML(n,0,true)}
+        <div><p style="font:900 28px/1 var(--hd);text-transform:uppercase">${n} door${n>1?'s':''} a month</p><p class="hint" style="font-size:14px">About ${n} hour${n>1?'s':''} a month, ${n*12} a year. Unused doors don't roll over.</p></div></div>
+      <p class="eyebrow" style="margin-top:28px">How you'll show up</p>
+      <div class="chips k-show" style="margin-top:10px">${chips('show',SHOW[0][1],S.show)}</div>
+      <div class="tog ${S.remind?'on':''}" data-tog="remind" style="margin-top:22px"><span class="sw"></span>Nudge me if a knock waits 3 days</div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:16px;align-self:start">
+      <p style="font:900 22px/1 var(--hd);text-transform:uppercase">When you can't</p>
+      <div class="tog ${S.off.on?'on':''}" data-offtog><span class="sw"></span>Take me off the list for a while</div>
+      ${S.off.on?offPicker():''}
+      ${S.off.on?'':'<p class="hint" style="margin:0">If you don\'t answer in 7 days, the knock goes to the next match. No one waits on a ghost.</p>'}
+    </div>
+  </div>
+  <div class="nav"><span class="btn ghost" data-go="b4">Back</span><div class="r"><span class="btn" data-go="b6">Next: preview your profile →</span></div></div></div>`};
+const profile=(p,opts={})=>{
+  const j=p.id==='jarrett';
+  return `<div style="display:grid;grid-template-columns:270px 1fr;gap:36px;margin-top:8px">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="tag"><div class="hd"><b>HELLO</b><span>I'm into</span></div><div class="bd"><p>${esc(p.into)}</p></div></div>
+    <div style="margin-top:6px"><p style="font:900 30px/1 var(--hd);text-transform:uppercase">${esc(p.n)}</p><p class="hint" style="font-size:14px;margin-top:4px">${esc(p.r)}</p></div>
+    ${j?`<span class="chip sm" style="--cb:var(--ink);--ct:var(--cream);align-self:flex-start">Re:Vision alum</span>`:''}
+    <div class="card" style="padding:12px 14px">${doorsHTML(p.doors,p.used,false,opts.mine?'left':'open')}<p class="hint" style="margin-top:6px">this month · usually answers in 2 days</p>${j&&S.off.on?`<p class="hint" style="margin-top:4px;color:var(--coral-d)">Away ${fmt(S.off.from)} to ${fmt(S.off.to)}${S.off.yearly?', every year':''}</p>`:''}</div>
+    ${opts.knock||''}
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div><p class="eyebrow" style="margin-bottom:8px">What I do</p>${smchips('do',p.do)}</div>
+    ${p.where?`<div><p class="eyebrow" style="margin-bottom:8px">Where I've done it</p>${smchips('where',p.where)}</div>`:''}
+    <div><p class="eyebrow" style="margin-bottom:8px">Mazes I've run</p>${smchips('maze',p.maze)}</div>
+    <div><p class="eyebrow" style="margin-bottom:8px">What I care about</p>${smchips('care',p.care)}</div>
+    ${p.show?`<div><p class="eyebrow" style="margin-bottom:8px">How I'll show up</p>${smchips('show',p.show)}</div>`:''}
+    ${j?`<div><p class="eyebrow" style="margin-bottom:8px">Things I've built</p>
+      <div style="display:grid;grid-template-columns:90px 1fr;gap:6px 12px;font:500 15px/1.35 var(--bd)">
+      <b>2010s</b><span>Re:Vision Norfolk · <span style="color:var(--mut)">member</span></span>
+      <b>2012</b><span>Sway Creative Labs · <span style="color:var(--mut)">co-founder</span></span>
+      <b>2021</b><span>City With Bite, for VisitNorfolk · <span style="color:var(--mut)">Sway</span></span>
+      <b>2026</b><span>Norfolk FWD · <span style="color:var(--mut)">founder</span></span></div></div>`:''}
+  </div></div>`};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmt=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate();
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+function offPicker(){const o=S.off,v=o.view,y=v.getFullYear(),m=v.getMonth();
+  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let cells='';
+  for(let i=0;i<first;i++)cells+='<span></span>';
+  for(let d=1;d<=days;d++){const t=new Date(y,m,d).getTime(),a=day0(o.from),b=day0(o.to);
+    const cls=(t===a||t===b)?'end':(t>a&&t<b)?'in':'';cells+=`<span class="cd ${cls}" data-day="${y}-${m}-${d}">${d}</span>`}
+  return `<div class="offbox">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="pill ${o.edit==='from'?'on':''}" data-edit="from"><small>From</small>${fmt(o.from)}</span><span style="font:900 18px/1 var(--hd);color:var(--faint)">→</span>
+      <span class="pill ${o.edit==='to'?'on':''}" data-edit="to"><small>Back</small>${fmt(o.to)}</span>
+      <span class="tog ${o.yearly?'on':''}" data-yearly style="margin-left:auto;font-size:13px"><span class="sw"></span>Every year</span></div>
+    <p class="hint" style="margin:0;font-size:12px">While you're away, knocks skip you and go to the next match.</p>
+    <div class="cal"><div class="calhd"><span data-mon="-1">‹</span><b>${MON[m]} ${y}</b><span data-mon="1">›</span></div>
+      <div class="calgrid">${['S','M','T','W','T','F','S'].map(x=>`<i>${x}</i>`).join('')}${cells}</div></div></div>`}
+const jarrett=()=>{const j=J();return {id:'jarrett',n:'Jarrett B.',r:S.basics.line||'Agency co-founder and creative director',av:'',into:S.basics.into||"telling Norfolk's story",
+  do:j.do,where:j.where,care:j.care,maze:j.maze,show:j.show,doors:j.doors,used:S.replied?1:0}};
+V.b6=()=>{meJ();return `<div class="screen" style="padding-top:26px">${steps(6,6)}
+  <div style="display:flex;align-items:flex-end;gap:20px"><div><p class="eyebrow">Preview</p><h1 class="h1" style="font-size:32px">Here's what <i>they'll</i> see.</h1></div>
+  <div style="margin-left:auto;display:flex;gap:10px"><span class="btn ghost" data-go="b5">Back</span><span class="btn coral" data-publish>Publish my profile</span></div></div>
+  ${profile(jarrett(),{mine:true})}</div>`};
+V.b7=()=>{meJ();const n=J().doors;return `<div class="screen" style="padding-top:80px;text-align:center">
+  <div style="display:inline-block;margin-bottom:22px">${doorsHTML(n,0,true)}</div>
+  <h1 class="h1" style="font-size:52px">You're in. <i>${n} door${n>1?'s':''}</i> to open this month.</h1>
+  <p class="sub" style="margin:14px auto 0;font-size:18px">Nothing's used yet. When someone knocks, it lands in your email. Say yes, and that's one door opened.</p>
+  <div style="margin-top:36px;display:flex;gap:12px;justify-content:center"><span class="btn soft" data-go="b6">See my profile</span></div></div>
+  ${cue('Switch to Maya, a creator','data-act="2"')}`};
+
+/* Act 2 */
+const meM=()=>{who.innerHTML=`Maya T. <div class="av b">MT</div>`};
+V.m1=()=>{meM();return `<div class="screen">
+  <p class="eyebrow">Find a key-holder</p><h1 class="h1">What are you <i>working on?</i></h1>
+  <div style="max-width:900px;margin-top:22px">${field('mwhat','An all-ages music night, once a month, in a Park Place warehouse','One line is plenty')}</div>
+  <p class="eyebrow" style="margin-top:30px">It's about</p>
+  <div class="chips k-care" style="margin-top:10px;max-width:1000px">${chips('mcare',CARE.flatMap(g=>g[1]),S.mcare)}</div>
+  <div class="nav"><span class="btn ghost" data-go="home">Back</span><div class="r"><span class="btn" data-go="m2">Next: where you're stuck →</span></div></div></div>`};
+V.m2=()=>{meM();return `<div class="screen">
+  <p class="eyebrow">Where you're stuck</p><h1 class="h1">What's the <i>maze?</i></h1><p class="sub">Pick what's in your way. We'll find people who've been through it.</p>
+  ${groups('mmaze',MAZE,S.mmaze,3).replace(/k-mmaze/g,'k-maze')}
+  <div class="nav"><span class="btn ghost" data-go="m1">Back</span><span class="count">${S.mmaze.length} picked</span><div class="r"><span class="btn coral" data-go="m3">Find my people →</span></div></div></div>`};
+function results(){
+  const want=S.mmaze.length?S.mmaze:['Pitch deck','Sponsors'];const cares=S.mcare.length?S.mcare:['Live music'];
+  const all=[jarrett(),...PEOPLE].map(p=>{const m=p.maze.filter(x=>want.includes(x));const c=p.care.filter(x=>cares.includes(x));return {...p,m,c,score:m.length*10+c.length*3+(p.id==='jarrett'?5:0)}})
+    .filter(p=>p.m.length).sort((a,b)=>(a.used>=a.doors)-(b.used>=b.doors)||b.score-a.score);
+  return {want,all};
+}
+V.m3=()=>{meM();const {want,all}=results();return `<div class="screen" style="padding-top:28px">
+  <p class="eyebrow">Your people</p><h1 class="h1" style="font-size:34px"><i>${all.length} key-holders</i> have run your maze.</h1>
+  <div class="chips k-maze" style="margin-top:12px">${want.map(t=>`<span class="chip sm">${esc(t)}</span>`).join('')}<span class="hint" style="margin:0 0 0 8px;align-self:center">Open doors first</span></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px">${all.slice(0,8).map((p,i)=>{const full=p.used>=p.doors;return `
+    <div class="kc ${full?'full':''} ${i===0?'best':''}" data-person="${p.id}">
+      <div style="display:flex;gap:10px;align-items:center"><div class="av ${p.av}">${p.n.split(' ').map(w=>w[0]).join('').replace('.','')}</div><div><p class="nm">${esc(p.n)}</p><p class="rl">${esc(p.r)}</p></div></div>
+      ${smchips('maze',p.m)}
+      ${p.c.length?`<p class="match">Also into ${esc(p.c.join(', ').toLowerCase())}</p>`:''}
+      ${doorsHTML(p.doors,p.used)}
+    </div>`}).join('')}</div>
+  <div class="nav"><span class="btn ghost" data-go="m2">Back</span><div class="r"><span class="hint" style="margin:0;align-self:center">Not sure who? </span><span class="btn soft">Ask the room</span></div></div></div>`};
+V.person=(id)=>{meM();const p=id==='jarrett'?jarrett():PEOPLE.find(x=>x.id===id);const full=p.used>=p.doors;
+  return `<div class="screen" style="padding-top:26px">
+  <span class="btn ghost sm" data-go="m3">← All results</span>
+  <div style="margin-top:14px">${profile(p,{knock:full?`<span class="btn off">Full until January 1</span><span class="btn soft sm">Tell me when a door opens</span>`:`<span class="btn coral" data-go="m4" style="justify-content:center">Knock knock</span>`})}</div></div>`};
+V.m4=()=>{meM();return `<div class="screen" style="padding-top:28px">
+  <p class="eyebrow">Knock on Jarrett's door</p><h1 class="h1" style="font-size:34px">Five answers. <i>That's it.</i></h1>
+  <div style="display:flex;gap:10px;align-items:center;background:var(--coral-l);border-radius:12px;padding:11px 14px;margin-top:14px;font:500 14px/1.35 var(--bd);color:var(--ink);border-left:5px solid var(--coral-d);max-width:1150px">
+    <svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="8.5" rx="2" fill="#c0563f"/><path d="M4 7V4.8a3 3 0 0 1 6 0V7" stroke="#c0563f" stroke-width="1.8" fill="none"/></svg>
+    This goes to Jarrett by email, with your address so he can reply. His stays private unless he writes back.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:18px;max-width:1150px">
+    <div style="grid-column:1/-1"><span class="lbl">What are you building?</span>${field('k1','An all-ages music night, once a month, in a Park Place warehouse. I have the space and the bands.','A sentence or two')}</div>
+    <div><span class="lbl">Where are you stuck?</span>${field('k2','A pitch deck that gets sponsors to say yes','Pick or describe it')}</div>
+    <div><span class="lbl">What would help most?</span>${field('k3','Review my deck','Coffee, a call, a review…')}</div>
+    <div><span class="lbl">When do you need it by?</span>${field('k4','January 15. First show is March 6.','A date')}</div>
+    <div><span class="lbl">Your email</span>${field('k5','maya.t@gmail.com','you@example.com')}</div>
+  </div>
+  <div class="nav"><span class="btn ghost" data-person="jarrett">Back</span><span class="count">You have 2 knocks open at a time</span><div class="r"><span class="btn coral" data-go="m5">Send my knock</span></div></div></div>`};
+V.m5=()=>{meM();return `<div class="screen" style="padding-top:90px;text-align:center">
+  <div style="display:inline-block;transform:rotate(-3deg);background:var(--coral);color:var(--ink);font:900 30px/1 var(--hd);text-transform:uppercase;padding:14px 22px 10px;box-shadow:4px 4px 0 var(--ink)">Knock, knock.</div>
+  <h1 class="h1" style="font-size:50px;margin-top:26px">Sent to Jarrett. <i>Hang tight.</i></h1>
+  <p class="sub" style="margin:14px auto 0;font-size:18px">He has a week to answer. If he can't help, we'll send it to the next person who's run your maze.</p>
+  <div style="margin-top:36px;display:flex;gap:12px;justify-content:center"><span class="btn soft" data-go="m3">Back to results</span></div></div>
+  ${cue("Meanwhile, in Jarrett's inbox",'data-act="3"')}`};
+
+/* Act 3 */
+V.i1=()=>{meJ();const n=J().doors;const used=S.replied?1:0;return `<div class="screen" style="padding:0">
+  <div class="mail">
+    <div class="mlist"><div class="hd">Inbox <span style="margin-left:auto;font:500 12px/1 var(--bd);color:var(--mut)">jarrett@madebysway.com</span></div>
+      <div class="mi on ${S.replied?'':'unread'}"><b>Norfolk FWD</b>Maya T. knocked: a sponsor deck for an all-ages music night<br><span style="font-size:12px;color:var(--faint)">8:12 AM</span></div>
+      <div class="mi"><b>Bryce Picard</b>Re: Q1 planning<br><span style="font-size:12px;color:var(--faint)">Yesterday</span></div>
+      <div class="mi"><b>Assembly</b>Your event on Wednesday<br><span style="font-size:12px;color:var(--faint)">Yesterday</span></div>
+      <div class="mi"><b>Hive</b>3 tasks due this week<br><span style="font-size:12px;color:var(--faint)">Mon</span></div>
+    </div>
+    <div class="mbody">${S.replied?replyPane():knockPane(n)}</div>
+  </div>${S.replied?`<div class="toast">${doorsHTML(n,used,false,'left')}<span>One door opened. Maya knows you're on it.</span></div>${cue('Two weeks later','data-go="i2"')}`:''}</div>`};
+function knockPane(n){return `
+  <div style="display:flex;gap:12px;align-items:center"><div class="av">FWD</div><div><p style="font:700 19px/1.2 var(--bd)">Maya T. knocked: a sponsor deck for an all-ages music night</p>
+  <p class="hint" style="margin-top:3px">Norfolk FWD, on behalf of Maya T. · Reply goes to maya.t@gmail.com</p></div></div>
+  <p style="font:500 16px/1.45 var(--bd);margin:18px 0 12px">Hi Jarrett, someone's stuck on something you know. Here's their knock:</p>
+  <div class="kv"><b>Building</b><span>An all-ages music night, once a month, in a Park Place warehouse. I have the space and the bands.</span>
+    <b>Stuck on</b><span>A pitch deck that gets sponsors to say yes</span><b>Asking for</b><span>Review my deck</span>
+    <b>Needs it by</b><span>January 15. First show is March 6.</span><b>Matched on</b><span>Pitch deck, Sponsors · also into live music</span></div>
+  <p style="font:600 15px/1.4 var(--bd);margin:18px 0 12px">Reply to this email to reach Maya directly. Then let us know:</p>
+  <div style="display:flex;gap:10px"><span class="btn coral" data-reply>I'll reply · opens 1 door</span><span class="btn ghost">Pass it to someone better</span><span class="btn ghost">Not this time</span></div>
+  <p class="hint" style="margin-top:14px">You have ${n} of ${n} doors left this month · Pause or change your doors · Report this knock</p>`}
+function replyPane(){return `
+  <p class="eyebrow">Reply</p>
+  <div style="display:grid;grid-template-columns:70px 1fr;gap:10px 12px;margin-top:14px;font:500 15px/1.3 var(--bd);align-items:center">
+    <span style="color:var(--mut)">To</span><span>Maya T. &lt;maya.t@gmail.com&gt;</span>
+    <span style="color:var(--mut)">Subject</span><span>Re: a sponsor deck for an all-ages music night</span></div>
+  <div style="margin-top:16px">${field('reply',"Hey Maya, love this. Send the deck over and let's grab 30 minutes next week. Sponsors buy the crowd, not the show, so let's start there. — Jarrett",'Write your reply',150)}</div>
+  <div style="display:flex;gap:10px;margin-top:14px"><span class="btn">Send</span><span class="hint" style="align-self:center;margin:0">Sent from your own email. What happens next is up to you two.</span></div>`}
+V.i2=()=>{meJ();return `<div class="screen" style="padding:0"><div class="mail" style="grid-template-columns:1fr">
+  <div class="mbody" style="max-width:860px">
+    <p class="eyebrow">Two weeks later</p>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:12px"><div class="av">FWD</div><div><p style="font:700 19px/1.2 var(--bd)">How'd it go with Maya?</p><p class="hint" style="margin-top:3px">Norfolk FWD · two questions, ten seconds</p></div></div>
+    <p style="font:600 17px/1 var(--lb);letter-spacing:.12em;text-transform:uppercase;margin:26px 0 12px">Did it help?</p>
+    <div class="chips k-maze">${chips('ck',['A lot','Some','Not really'],[S.ck])}</div>
+    <p style="font:600 17px/1 var(--lb);letter-spacing:.12em;text-transform:uppercase;margin:26px 0 12px">What happened next?</p>
+    ${field('next','She signed two sponsors. First show is still March 6.','One line',60)}
+    <div style="display:flex;gap:12px;margin-top:24px"><span class="btn coral" data-go="end">Send</span></div>
+  </div></div></div>`};
+V.end=()=>{who.innerHTML='';return `<div class="screen" style="padding-top:70px">
+  <p class="eyebrow">That's the whole loop</p><h1 class="h1" style="font-size:48px">One ask. One yes. <i>One more thing built in Norfolk.</i></h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px">
+    ${[['1','I said what I know','and how much time I really have'],['2','Maya found me','by the maze she was stuck in'],['3','Her knock hit my inbox','and I replied my way'],['4','We heard what happened','so we can prove this works']].map(([n,a,b],i)=>`
+    <div class="card" style="transform:rotate(${[-1.2,.8,-.6,1][i]}deg)"><p style="font:900 44px/1 var(--hd);color:var(--coral-d)">${n}</p><p style="font:900 22px/1.05 var(--hd);text-transform:uppercase;margin-top:12px">${a}</p><p class="hint" style="font-size:14px">${b}</p></div>`).join('')}
+  </div>
+  </div>${cue('Start the demo over','data-reset')}`};
+
+/* ---------- router and events ---------- */
+let cur='home',arg=null;
+function go(v,a){cur=v;arg=a;app.innerHTML=(V[v])(a);try{localStorage.setItem('fwdproto',v)}catch(e){}}
+function rerender(){app.innerHTML=V[cur](arg);const sc=app.querySelector('.screen');if(sc)sc.style.animation='none'}
+function act(n){if(n==1){go('b1')}if(n==2){go('m1')}if(n==3){S.replied=false;go('i1')}}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-offtog],[data-edit],[data-day],[data-mon],[data-yearly],[data-go],[data-act],[data-reset],[data-pick],[data-doors],[data-tog],[data-fill],[data-person],[data-publish],[data-reply]');if(!t)return;
+  if(t.hasAttribute('data-offtog')){S.off.on=!S.off.on;rerender();return}
+  if(t.dataset.edit){S.off.edit=t.dataset.edit;S.off.view=new Date(S.off[t.dataset.edit].getFullYear(),S.off[t.dataset.edit].getMonth(),1);rerender();return}
+  if(t.dataset.mon){const v=S.off.view;S.off.view=new Date(v.getFullYear(),v.getMonth()+ +t.dataset.mon,1);rerender();return}
+  if(t.hasAttribute('data-yearly')){S.off.yearly=!S.off.yearly;rerender();return}
+  if(t.dataset.day){const [y,m,d]=t.dataset.day.split('-').map(Number),dt=new Date(y,m,d),o=S.off;
+    if(o.edit==='from'){o.from=dt;if(o.to<dt)o.to=dt;o.edit='to'}else{if(dt<o.from){o.from=dt}else{o.to=dt;o.edit='from'}}rerender();return}
+  if(t.dataset.go){go(t.dataset.go);return}
+  if(t.dataset.act){act(+t.dataset.act);return}
+  if(t.hasAttribute('data-reset')){reset();S._f={};go('home');return}
+  if(t.dataset.person){go('person',t.dataset.person);return}
+  if(t.hasAttribute('data-publish')){S.published=true;go('b7');return}
+  if(t.hasAttribute('data-reply')){S.replied=true;rerender();return}
+  if(t.dataset.doors){S.doors=+t.dataset.doors;rerender();return}
+  if(t.dataset.tog){S[t.dataset.tog]=!S[t.dataset.tog];t.classList.toggle('on');return}
+  if(t.dataset.pick){const k=t.dataset.pick,v=t.dataset.v;
+    if(k==='ck'){S.ck=v;rerender();return}
+    const a=S[k];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);t.classList.toggle('on');
+    const c=app.querySelector('.count');if(c&&(k==='do'||k==='maze'||k==='mmaze'))c.textContent=a.length+' picked';return}
+  if(t.dataset.fill){fill(t);return}
+});
+const BASICS={name:'name',line:'line',into:'into'};
+function fill(el){const key=el.dataset.fill,full=el.dataset.text;if(S._f[key]===full||el.classList.contains('typing'))return;
+  el.classList.remove('empty');el.classList.add('typing');let i=0;el.textContent='';
+  const step=Math.max(1,Math.round(full.length/45));
+  const tick=()=>{i=Math.min(full.length,i+step);el.textContent=full.slice(0,i);if(i<full.length){setTimeout(tick,18)}else{el.classList.remove('typing');S._f[key]=full;if(BASICS[key])S.basics[key]=full}};tick();}
+document.addEventListener('keydown',e=>{if(e.target.isContentEditable)return;
+  if(e.key==='0')go('home');if(e.key==='1')act(1);if(e.key==='2')act(2);if(e.key==='3')act(3);if(e.key==='r'||e.key==='R'){reset();S._f={};go('home')}});
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);document.documentElement.style.setProperty('--s',s.toFixed(4))}
+addEventListener('resize',fit);fit();
+go('home');
+}
+</script>
+</body>
+</html>
