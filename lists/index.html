@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norfolk FWD · Help us get the lists right</title>
+<meta name="description" content="Review the lists the Norfolk FWD directory will run on: what's missing, what to rename, what to cut.">
+<meta property="og:title" content="Norfolk FWD · Help us get the lists right">
+<meta property="og:description" content="Five minutes to help the directory find the right key-holder for every gate-crasher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600&family=Gochi+Hand&family=Londrina+Solid:wght@400;900&display=swap">
+<style>
+/* Same voice and print as the key-holder deck: cream stock, ink, salmon, teal, lilac. */
+:root{--paper:#f3ecd8;--card:#faf5e6;--line:#ddd2b8;--ink:#1d1a17;--muted:#5b524a;--faint:#8f8574;
+  --salmon:#d9806c;--salmon-deep:#c0563f;--salmon-l:#f3d5c9;--teal:#4f9a94;--teal-deep:#2f6f6a;--teal-l:#cfe2de;--lilac:#a9a2b3;
+  --hd:'Londrina Solid',Impact,sans-serif;--lb:'Barlow Condensed','Arial Narrow',sans-serif;--bd:Barlow,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{font:400 18px/1.55 var(--bd);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;z-index:50;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.top{border-bottom:2px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{font:900 28px/1 var(--hd);text-transform:uppercase;padding-top:3px}
+.fwd{display:flex;gap:4px}
+.fwd i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:900 15px/1 var(--hd);font-style:normal;display:flex;align-items:center;justify-content:center;padding-top:2px}
+.top .tag{margin-left:auto;white-space:nowrap;font:600 13px/1 var(--lb);letter-spacing:.18em;text-transform:uppercase;background:var(--salmon);padding:7px 10px 6px;transform:rotate(2deg)}
+.label{font:600 14px/1 var(--lb);letter-spacing:.2em;text-transform:uppercase;color:var(--salmon-deep)}
+h1,h2{font-family:var(--hd);font-weight:900;text-transform:uppercase;line-height:1.02}
+h1{font-size:clamp(44px,8vw,76px);margin:14px 0 0}
+h1 em,h2 em{font-style:normal;color:var(--teal-deep)}
+h2{font-size:clamp(32px,5vw,46px);margin-top:8px}
+.hero{padding:56px 0 30px}
+.lede{font-size:20px;color:var(--muted);margin-top:16px;max-width:680px}
+.not{display:inline-block;margin-top:24px;background:var(--ink);color:var(--paper);font:600 16px/1.3 var(--lb);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px 10px;transform:rotate(-1.2deg);box-shadow:3px 3px 0 var(--salmon)}
+.demo{color:var(--teal-deep);font-weight:600}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:28px 28px 30px;margin:26px 0}
+.card.name{border-left:6px solid var(--salmon)}
+.why{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:18px 0 20px;padding:16px 18px;background:var(--paper);border-radius:4px}
+.why b{font:600 14px/1.5 var(--lb);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
+.why span{font-size:16.5px;line-height:1.5}
+.why .gc{color:var(--salmon-deep)}
+.list-h{font:600 13px/1 var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:600 14px/1 var(--bd);padding:8px 11px;border-radius:3px;background:var(--cb,var(--teal));color:var(--ct,var(--paper))}
+.chip:nth-child(3n+1){transform:rotate(-1.2deg)}.chip:nth-child(3n+2){transform:rotate(.9deg)}
+.chip.new{outline:2px dashed var(--ink);outline-offset:2px}
+.k-know{--cb:#4f9a94;--ct:#f3ecd8}.k-where{--cb:#a9a2b3;--ct:#1d1a17}.k-maze{--cb:#d9806c;--ct:#1d1a17}
+.k-show{--cb:#1d1a17;--ct:#f3ecd8}.k-care{--cb:#cfe2de;--ct:#2f6f6a}.k-been{--cb:#f3d5c9;--ct:#1d1a17}
+.newnote{font-size:13.5px;color:var(--muted);margin-top:10px}
+.q{margin-top:22px}
+.q label,.q .ql{display:block;font:600 15px/1.3 var(--lb);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.q .hint{font-size:14px;color:var(--muted);margin:-4px 0 8px}
+input[type=text],input[type=email],textarea{width:100%;font:500 17px/1.45 var(--bd);color:var(--ink);background:#fffdf6;border:1.5px solid var(--line);border-bottom:2px solid var(--ink);border-radius:3px;padding:11px 13px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--teal-l);border-bottom-color:var(--teal-deep)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills label{margin:0;cursor:pointer}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills span{display:inline-block;font:600 16px/1 var(--lb);letter-spacing:.06em;text-transform:uppercase;padding:11px 15px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--card)}
+.pills input:checked+span{background:var(--ink);color:var(--paper);transform:rotate(-2deg);box-shadow:2px 2px 0 var(--salmon)}
+.pills input:focus-visible+span{outline:3px solid var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.eg{font:400 26px/1.2 'Gochi Hand',cursive;color:var(--ink);background:var(--paper);padding:12px 16px;border-radius:4px;margin-top:4px}
+.send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:34px 0 20px}
+button{font:900 26px/1 var(--hd);text-transform:uppercase;background:var(--salmon);color:var(--ink);border:0;border-radius:3px;padding:16px 24px 13px;cursor:pointer;transform:rotate(-1.5deg);box-shadow:4px 4px 0 var(--ink)}
+button:hover{transform:rotate(0) translateY(-2px)}
+button[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--salmon-deep);font-weight:600}
+.done{display:none;text-align:center;padding:80px 0 60px}
+.done .stamp{display:inline-block;background:var(--salmon);font:900 30px/1 var(--hd);text-transform:uppercase;padding:14px 22px 10px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}
+footer{border-top:2px solid var(--ink);margin-top:40px;padding:22px 0 40px;font:500 14px/1.5 var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.step{font:900 18px/1 var(--hd);color:var(--salmon-deep)}
+@media (max-width:640px){.why{grid-template-columns:1fr;gap:2px 0}.why span{margin-bottom:8px}.two{grid-template-columns:1fr}.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><b>Norfolk</b><span class="fwd"><i>F</i><i>W</i><i>D</i></span></a>
+  <span class="tag">The lists</span>
+</div></header>
+
+<main class="wrap" id="main">
+  <section class="hero">
+    <p class="label">For key-holders · About 5 minutes</p>
+    <h1>Help us get the <em>lists</em> right.</h1>
+    <p class="lede">The directory only works if a gate-crasher can find the key-holder who's been through exactly what they're stuck on. That match runs on six short lists. Before we build it for real, we want your eyes on them.</p>
+    <p class="lede">Read each list. Tell us what's missing, what you'd call differently, and what should go. Write as much or as little as you like.</p>
+    <span class="not">You're not signing up yet. You're checking our homework.</span>
+    <p class="lede" style="font-size:16px">Haven't clicked through the demo? <a class="demo" href="/demo/">See how the directory works ↗</a></p>
+  </section>
+
+  <form id="f" novalidate>
+    <div class="card name">
+      <div class="two">
+        <div class="q" style="margin-top:0"><label for="name">Your name *</label><input type="text" id="name" name="entry.465232209" autocomplete="name" required></div>
+        <div class="q" style="margin-top:0"><label for="email">Your email <span style="color:var(--faint)">(optional)</span></label><input type="email" id="email" name="entry.576102965" autocomplete="email"></div>
+      </div>
+    </div>
+    <div id="lists"></div>
+
+    <div class="card">
+      <p class="label"><span class="step">7</span> &nbsp;Testing an idea</p>
+      <h2>Things you've <em>built</em></h2>
+      <div class="why">
+        <b>What it is</b><span>A short list on each profile: the year, the thing, your role. Like résumé bullets, without the résumé.</span>
+        <b>Why we're asking</b><span>We're not sure it earns its place. Try writing yours and see if it feels useful or like homework.</span>
+        <b class="gc">For a gate-crasher</b><span>It's how they'd decide whose door to knock on: proof you've actually done the thing.</span>
+      </div>
+      <p class="list-h">Something like</p>
+      <p class="eg">2012 · Sway Creative Labs · co-founder</p>
+      <div class="q"><label for="built">Try yours, and tell us if it would help</label><textarea id="built" name="entry.2075156318" placeholder="2–4 lines: year, name, your role. Then a word on whether it's worth having."></textarea></div>
+    </div>
+
+    <div class="card">
+      <p class="label"><span class="step">8</span> &nbsp;Blind spots</p>
+      <h2>Who's <em>not</em> in the room?</h2>
+      <div class="q"><label for="who">Who isn't in this group yet, and who should we ask?</label><textarea id="who" name="entry.309537039"></textarea></div>
+      <div class="q"><label for="else">Anything confusing or missing overall?</label><textarea id="else" name="entry.388422137"></textarea></div>
+    </div>
+
+    <div class="send"><button type="submit" id="go">Send it →</button><span id="msg" class="hint"></span></div>
+  </form>
+
+  <section class="done" id="done">
+    <span class="stamp">Got it.</span>
+    <h1 style="margin-top:26px">Thank you. <em>This is how it gets good.</em></h1>
+    <p class="lede" style="margin:16px auto 0">Know someone who should be in this room? Send them this page.</p>
+  </section>
+</main>
+<footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
+
+<script>
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfT1V12oFAyH7kcwZk_xQMwjm3IzprX5EgDetjhDU9YA2AfXg/formResponse';
+const L=[
+ {k:'know',t:"What you <em>know</em>",fit:1306041699,miss:1775962127,cut:356875255,
+  what:"The skills a key-holder brings, from branding to law to building.",
+  need:"Is your skill on here, in words you'd actually use? Is anything too vague to be useful?",
+  gc:"Someone who needs a lawyer, a designer or a numbers person can find one without knowing who to ask.",
+  items:['Business planning','Strategy','Project management','Finance and accounting','Fundraising and grants','Branding','Communications and PR','Marketing','Writing and storytelling','Social media','Graphic design','Photography and video','Web and digital','Operations','Hiring and HR','Coaching and leadership','Law','Government and policy','Architecture','Real estate','Construction and trades','Software and data']},
+ {k:'where',t:"Where you've <em>done it</em>",fit:677497531,miss:194762998,cut:2076286132,
+  what:"The industries you've worked in.",
+  need:"Is your world on here? Are any of these too broad or lumped together?",
+  gc:"Someone opening a café wants advice from someone who's worked in food, not just \"business.\"",
+  items:['Advertising and media','Arts and culture','Food and drink','Music and entertainment','Hospitality and tourism','Retail','Real estate and development','Nonprofits and civic','Tech and startups','Healthcare','Education','Government']},
+ {k:'maze',t:"Mazes you've <em>run</em>",fit:1429019103,miss:325824835,cut:1278990672,
+  what:"The specific red tape you could walk someone through. The directory matches on this first.",
+  need:"What did you have to figure out the hard way that isn't here? This is the list that matters most.",
+  gc:"They pick the exact thing they're stuck on, like a special event permit, and see who's been through it.",
+  newer:['Negotiating your rates','SWaM certification'],
+  items:['Market research','Business plan','Startup costs','Pricing your work','Negotiating your rates','Grants','Sponsors','Investors','Business credit','Choosing a structure','Registering a name','Norfolk business license','Taxes and IDs','Contracts','SWaM certification','Finding a location','Zoning approval','Health department','Building permits','Special event permit','ABC banquet license','Vendor license','Event insurance','Pitch deck','Branding and naming','Getting press','Social media']},
+ {k:'show',t:"How you'll <em>show up</em>",fit:313056867,miss:988528297,cut:725862006,
+  what:"The kinds of help a key-holder can offer. Each one is a door: one yes.",
+  need:"Is there a way you'd help that isn't here? Anything you'd never actually offer?",
+  gc:"They know what's fair to ask for, and nobody gets asked for more than they offered.",
+  newer:['A small group or circle'],
+  items:['Coffee','A call','An intro to someone I know','Review a deck or plan','Come to a meeting with them','Help on a project (a few weeks)','Lend space or gear','A small group or circle']},
+ {k:'care',t:"What you <em>care about</em>",fit:1468854299,miss:920920018,cut:2134874017,
+  what:"What you'd show up for in Norfolk. Nobody gets matched on this.",
+  need:"What's missing? We're also thinking of letting people add up to three of their own here. Good idea?",
+  gc:"It's the icebreaker. \"Also into live music\" turns a cold ask into a conversation.",
+  items:['Live music','Nightlife','Food and drink','Markets and festivals','Sports and play','Public art','Parks and green space','The waterfront','Historic places','Neighborhoods','Belonging and access','Youth and learning','Small business','Housing','Transit and biking']},
+ {k:'been',t:"Been there <em>as…</em>",fit:493390587,miss:1846332757,cut:98692801,opt:true,
+  what:"A new, optional row about lived experience. Always self-chosen, never required, shown only if you want it shown.",
+  need:"Is this worth having? Who did we leave out? Would any of these feel uncomfortable to see on a profile?",
+  gc:"Sometimes the most useful key-holder is someone who's lived it. A young woman opening her first business can find a woman who's done it.",
+  newer:['A woman running a business','A first-generation founder','A veteran or military spouse','A parent building something','A career changer','A minority-owned business','Started from scratch'],
+  items:['A woman running a business','A first-generation founder','A veteran or military spouse','A parent building something','A career changer','A minority-owned business','Started from scratch']}
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('lists').innerHTML=L.map((l,i)=>`
+ <div class="card">
+  <p class="label"><span class="step">${i+1}</span> &nbsp;List ${i+1} of 6${l.opt?' · optional':''}</p>
+  <h2>${l.t}</h2>
+  <div class="why"><b>What it is</b><span>${l.what}</span><b>What we need</b><span>${l.need}</span><b class="gc">For a gate-crasher</b><span>${l.gc}</span></div>
+  <p class="list-h">The list as it stands</p>
+  <div class="chips k-${l.k}">${l.items.map(t=>`<span class="chip${l.newer&&l.newer.includes(t)&&l.k!=='been'?' new':''}">${esc(t)}</span>`).join('')}</div>
+  ${l.newer&&l.k!=='been'?'<p class="newnote">Dashed outline = added since Wednesday.</p>':''}
+  <div class="q"><span class="ql">Could most people in this group find themselves in this list?</span>
+   <div class="pills">${['Yes, easily','Mostly','Not really'].map(v=>`<label><input type="radio" name="entry.${l.fit}" value="${v}"><span>${v}</span></label>`).join('')}</div></div>
+  <div class="q"><label for="m${i}">What's missing?</label><textarea id="m${i}" name="entry.${l.miss}"></textarea></div>
+  <div class="q"><label for="c${i}">Anything to rename, merge or cut?</label><textarea id="c${i}" name="entry.${l.cut}"></textarea></div>
+ </div>`).join('');
+
+const f=document.getElementById('f'),go=document.getElementById('go'),msg=document.getElementById('msg');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('name');
+  if(!name.value.trim()){msg.className='err';msg.textContent='Just your name, so we know who said it.';name.focus();return}
+  go.disabled=true;msg.className='hint';msg.textContent='Sending…';
+  const body=new URLSearchParams();
+  for(const [k,v] of new FormData(f)){if(String(v).trim())body.append(k,v)}
+  body.append('fvv','1');body.append('pageHistory','0');
+  try{
+    await fetch(FORM,{method:'POST',mode:'no-cors',body});
+    f.style.display='none';document.querySelector('.hero').style.display='none';
+    document.getElementById('done').style.display='block';window.scrollTo(0,0);
+  }catch(err){go.disabled=false;msg.className='err';msg.textContent="That didn't go through. Check your connection and try again."}
+});
+</script>
+</body>
+</html>
