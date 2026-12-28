@@ -217,6 +217,8 @@ const CARE=[
  ['How it works',['Small business','Housing','Transit and biking','Environment','Health']]
 ];
 const OWN=['Neon signs','Porch concerts','Comic shops'];
+/* Top home languages in the Norfolk metro after English: Census 2025 estimates via Stacker */
+const LANGS=['English','Spanish','Tagalog','Chinese','French'];const MORE_LANGS=['Vietnamese','Korean','Arabic'];
 const MAZE=[
  ['Plan it',['Market research','Business plan','Startup costs','Creating a budget','Pricing your work','Negotiating your rates']],
  ['Fund it',['Grants','Sponsors','Investors','Business credit']],
@@ -268,7 +270,7 @@ const PEOPLE=[
  {id:'sam',n:'Sam O.',r:'Event producer',av:'k',into:'festivals that don\'t lose money',maze:['Special event permit','Event insurance','Vendor license'],care:['Markets and festivals','The waterfront'],do:['Project management'],doors:2,used:1}
 ];
 
-const S={}; function reset(){Object.assign(S,{do:[],where:[],care:[],maze:[],show:[],been:[],own:[],mneed:[],joined:[],shared:false,doors:1,remind:true,off:{on:false,from:new Date(2027,6,1),to:new Date(2027,7,31),view:new Date(2027,6,1),edit:'from',yearly:true},basics:{},published:false,
+const S={}; function reset(){Object.assign(S,{do:[],where:[],care:[],maze:[],show:[],been:[],own:[],mneed:[],joined:[],shared:false,langs:[],langx:[],hide:false,doors:1,remind:true,off:{on:false,from:new Date(2027,6,1),to:new Date(2027,7,31),view:new Date(2027,6,1),edit:'from',yearly:true},basics:{},published:false,
   mwhat:'',mcare:[],mmaze:[],knock:{},sent:false,replied:false,reply:'',ck:'',cknext:''});}
 reset();
 const J=()=>({do:S.do.length?S.do:JDEF.do,where:S.where.length?S.where:JDEF.where,care:S.care.length?S.care:JDEF.care,
@@ -319,14 +321,15 @@ const meJ=()=>{who.innerHTML=`Signed in as Jarrett B. <div class="av">JB</div>`}
 V.b1=()=>{meJ();return `<div class="screen dense">${steps(1,7)}
   <p class="eyebrow">Become a key-holder</p><h1 class="h1">First, <i>who's</i> holding the keys?</h1>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:28px;max-width:1080px">
-    <div><span class="lbl">Your name</span>${field('name','Jarrett Beeler','Your name')}<p class="hint">We show first name and last initial.</p></div>
+    <div><span class="lbl">Your name</span>${field('name','Jarrett Beeler','Your name')}<div class="tog ${S.hide?'on':''}" data-hide style="margin-top:8px;font-size:13.5px;font-weight:500"><span class="sw"></span>${S.hide?'Name hidden. Creators see your experience; your name goes out only when you reply.':'Shown as first name, last initial. Hide my name until I answer a knock'}</div></div>
     <div><span class="lbl">Where knocks should go</span>${field('email','jarrett@madebysway.com','you@example.com')}<p class="hint">Never shown on your profile.</p></div>
     <div><span class="lbl">What you do, in a line</span>${field('line','Agency co-founder and creative director','Your work, in plain words')}</div>
     <div><span class="lbl">Hello, I'm into…</span>${field('into',"telling Norfolk's story",'Finish the sentence')}<p class="hint">This goes on your name tag.</p></div>
   </div>
   <div style="margin-top:22px;max-width:1150px"><span class="lbl">Been there as… <span style="font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mut)">Optional. Only shown if you pick it. Sometimes the most useful thing you bring is having lived it.</span></span>
     <div class="chips k-been" style="margin-top:8px">${chips('been',BEEN,S.been)}</div></div>
-  <div style="margin-top:16px;max-width:520px"><span class="lbl">Languages you can help in</span>${field('langs','English, Spanish','English')}</div>
+  <div style="margin-top:16px"><span class="lbl">Languages you can help in</span>
+    <div class="chips k-where" style="margin-top:8px">${chips('langs',[...LANGS,...S.langx],S.langs)}${S.langx.length<3?`<span class="chip addown" data-addlang>+ Add other</span>`:''}</div></div>
   <div class="nav"><span class="btn ghost" data-go="home">Back</span><div class="r"><span class="btn" data-go="b2">Next: what you do →</span></div></div></div>`};
 V.b2=()=>{meJ();return `<div class="screen dense">${steps(2,7)}
   <p class="eyebrow">What you do</p><h1 class="h1">What do you <i>know how to do?</i></h1><p class="sub">Pick every skill you'd be glad to be asked about.</p>
@@ -415,8 +418,8 @@ function offPicker(){const o=S.off,v=o.view,y=v.getFullYear(),m=v.getMonth();
     <p class="hint" style="margin:0;font-size:12px">While you're away, knocks skip you and go to the next match.</p>
     <div class="cal"><div class="calhd"><span data-mon="-1">‹</span><b>${MON[m]} ${y}</b><span data-mon="1">›</span></div>
       <div class="calgrid">${['S','M','T','W','T','F','S'].map(x=>`<i>${x}</i>`).join('')}${cells}</div></div></div>`}
-const jarrett=()=>{const j=J();return {id:'jarrett',n:'Jarrett B.',r:S.basics.line||'Agency co-founder and creative director',av:'',into:S.basics.into||"telling Norfolk's story",
-  do:j.do,where:j.where,care:[...j.care,...j.own],maze:j.maze,show:j.show,been:j.been,langs:S._f.langs||JDEF.langs,doors:j.doors,used:S.replied?1:0}};
+const jarrett=()=>{const j=J();return {id:'jarrett',n:S.hide?'A key-holder':'Jarrett B.',ini:S.hide?'KH':'JB',r:S.basics.line||'Agency co-founder and creative director',av:'',into:S.basics.into||"telling Norfolk's story",
+  do:j.do,where:j.where,care:[...j.care,...j.own],maze:j.maze,show:j.show,been:j.been,langs:(S.langs.length?[...LANGS,...S.langx].filter(l=>S.langs.includes(l)):[JDEF.langs]).join(', '),doors:j.doors,used:S.replied?1:0}};
 V.b6=()=>{meJ();return `<div class="screen" style="padding-top:26px">${steps(7,7)}
   <div style="display:flex;align-items:flex-end;gap:20px"><div><p class="eyebrow">Preview</p><h1 class="h1" style="font-size:32px">Here's what <i>they'll</i> see.</h1></div>
   <div style="margin-left:auto;display:flex;gap:10px"><span class="btn ghost" data-go="b5b">Back</span><span class="btn coral" data-publish>Publish my profile</span></div></div>
@@ -459,7 +462,7 @@ V.m3=()=>{meM();const {want,all}=results();return `<div class="screen" style="pa
   ${S.mneed.includes("I don't know who I need to talk to")?`<p class="hint" style="margin-top:8px;color:var(--coral-d)">Not sure who you need? Hit "Ask the room" and a volunteer will read your note and route it by hand.</p>`:''}
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px">${all.slice(0,8).map((p,i)=>{const full=p.used>=p.doors;return `
     <div class="kc ${full?'full':''} ${i===0?'best':''}" data-person="${p.id}">
-      <div style="display:flex;gap:10px;align-items:center"><div class="av ${p.av}">${p.n.split(' ').map(w=>w[0]).join('').replace('.','')}</div><div><p class="nm">${esc(p.n)}</p><p class="rl">${esc(p.r)}</p></div></div>
+      <div style="display:flex;gap:10px;align-items:center"><div class="av ${p.av}">${p.ini||p.n.split(' ').map(w=>w[0]).join('').replace('.','')}</div><div><p class="nm">${esc(p.n)}</p><p class="rl">${esc(p.r)}</p></div></div>
       ${smchips('maze',p.m)}
       ${p.c.length?`<p class="match">Also into ${esc(p.c.join(', ').toLowerCase())}</p>`:''}
       ${doorsHTML(p.doors,p.used)}
@@ -470,10 +473,10 @@ V.person=(id)=>{meM();const p=id==='jarrett'?jarrett():PEOPLE.find(x=>x.id===id)
   <span class="btn ghost sm" data-go="m3">← All results</span>
   <div style="margin-top:14px">${profile(p,{knock:full?`<span class="btn off">Full until January 1</span><span class="btn soft sm">Tell me when a door opens</span>`:`<span class="btn coral" data-go="m4" style="justify-content:center">Knock knock</span>`})}</div></div>`};
 V.m4=()=>{meM();return `<div class="screen" style="padding-top:28px">
-  <p class="eyebrow">Knock on Jarrett's door</p><h1 class="h1" style="font-size:34px">Five answers. <i>That's it.</i></h1>
+  <p class="eyebrow">${S.hide?"Knock on this key-holder's door":"Knock on Jarrett's door"}</p><h1 class="h1" style="font-size:34px">Five answers. <i>That's it.</i></h1>
   <div style="display:flex;gap:10px;align-items:center;background:var(--coral-l);border-radius:12px;padding:11px 14px;margin-top:14px;font:500 14px/1.35 var(--bd);color:var(--ink);border-left:5px solid var(--coral-d);max-width:1150px">
     <svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="8.5" rx="2" fill="#c0563f"/><path d="M4 7V4.8a3 3 0 0 1 6 0V7" stroke="#c0563f" stroke-width="1.8" fill="none"/></svg>
-    This goes to Jarrett by email, with your address so he can reply. His stays private unless he writes back.</div>
+    ${S.hide?'This goes to the key-holder by email, with your address so they can reply. Their name and email stay private unless they write back.':'This goes to Jarrett by email, with your address so he can reply. His stays private unless he writes back.'}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:18px;max-width:1150px">
     <div style="grid-column:1/-1"><span class="lbl">What are you building?</span>${field('k1','An all-ages music night, once a month, in a Park Place warehouse. I have the space and the bands.','A sentence or two')}</div>
     <div><span class="lbl">Where are you stuck?</span>${field('k2','A pitch deck that gets sponsors to say yes','Pick or describe it')}</div>
@@ -485,8 +488,8 @@ V.m4=()=>{meM();return `<div class="screen" style="padding-top:28px">
   <div class="nav"><span class="btn ghost" data-person="jarrett">Back</span><span class="count">You have 2 knocks open at a time</span><div class="r"><span class="btn coral" data-go="m5">Send my knock</span></div></div></div>`};
 V.m5=()=>{meM();return `<div class="screen" style="padding-top:90px;text-align:center">
   <div style="display:inline-block;transform:rotate(-3deg);background:var(--coral);color:var(--ink);font:900 30px/1 var(--hd);text-transform:uppercase;padding:14px 22px 10px;box-shadow:4px 4px 0 var(--ink)">Knock, knock.</div>
-  <h1 class="h1" style="font-size:50px;margin-top:26px">Sent to Jarrett. <i>Hang tight.</i></h1>
-  <p class="sub" style="margin:14px auto 0;font-size:18px">He has a week to answer. If he can't help, we'll send it to the next person who's run your maze.</p>
+  <h1 class="h1" style="font-size:50px;margin-top:26px">${S.hide?'Sent.':'Sent to Jarrett.'} <i>Hang tight.</i></h1>
+  <p class="sub" style="margin:14px auto 0;font-size:18px">${S.hide?"They have a week to answer. If they can't help, we'll send it to the next person who's run your maze.":"He has a week to answer. If he can't help, we'll send it to the next person who's run your maze."}</p>
   <div style="margin-top:36px;display:flex;gap:12px;justify-content:center"><span class="btn soft" data-go="m3">Back to results</span></div></div>
   ${cue("Meanwhile, in Jarrett's inbox",'data-act="3"')}`};
 
@@ -542,13 +545,15 @@ function go(v,a){cur=v;arg=a;app.innerHTML=(V[v])(a);try{localStorage.setItem('f
 function rerender(){app.innerHTML=V[cur](arg);const sc=app.querySelector('.screen');if(sc)sc.style.animation='none'}
 function act(n){if(n==1){go('b1')}if(n==2){go('m1')}if(n==3){S.replied=false;go('i1')}}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-import],[data-share],[data-join],[data-addown],[data-offtog],[data-edit],[data-day],[data-mon],[data-yearly],[data-go],[data-act],[data-reset],[data-pick],[data-doors],[data-tog],[data-fill],[data-person],[data-publish],[data-reply]');if(!t)return;
+  const t=e.target.closest('[data-hide],[data-addlang],[data-import],[data-share],[data-join],[data-addown],[data-offtog],[data-edit],[data-day],[data-mon],[data-yearly],[data-go],[data-act],[data-reset],[data-pick],[data-doors],[data-tog],[data-fill],[data-person],[data-publish],[data-reply]');if(!t)return;
   if(t.hasAttribute('data-offtog')){S.off.on=!S.off.on;rerender();return}
   if(t.dataset.edit){S.off.edit=t.dataset.edit;S.off.view=new Date(S.off[t.dataset.edit].getFullYear(),S.off[t.dataset.edit].getMonth(),1);rerender();return}
   if(t.dataset.mon){const v=S.off.view;S.off.view=new Date(v.getFullYear(),v.getMonth()+ +t.dataset.mon,1);rerender();return}
   if(t.hasAttribute('data-yearly')){S.off.yearly=!S.off.yearly;rerender();return}
   if(t.dataset.day){const [y,m,d]=t.dataset.day.split('-').map(Number),dt=new Date(y,m,d),o=S.off;
     if(o.edit==='from'){o.from=dt;if(o.to<dt)o.to=dt;o.edit='to'}else{if(dt<o.from){o.from=dt}else{o.to=dt;o.edit='from'}}rerender();return}
+  if(t.hasAttribute('data-hide')){S.hide=!S.hide;rerender();return}
+  if(t.hasAttribute('data-addlang')){if(S.langx.length<3){const l=MORE_LANGS[S.langx.length];S.langx.push(l);S.langs.push(l);rerender()}return}
   if(t.hasAttribute('data-import')){MH.forEach(([y,w,r],i)=>{S._f['mhy'+i]=y;S._f['mhw'+i]=w;S._f['mhr'+i]=r});rerender();return}
   if(t.hasAttribute('data-share')){S.shared=true;rerender();return}
   if(t.dataset.join!==undefined){const i=+t.dataset.join,a=S.joined,k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);rerender();return}
