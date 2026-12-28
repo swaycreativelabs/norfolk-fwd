@@ -60,6 +60,7 @@ p,h1,h2,h3,h4{margin:0}
 
 /* chips */
 .groups{display:grid;gap:14px 28px;margin-top:22px}
+.gcol{display:flex;flex-direction:column;gap:24px}.dense .gcol{gap:22px}
 .g h5{margin:0 0 8px;font:600 13px/1 var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .g h5 em{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;color:var(--faint)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
@@ -280,7 +281,12 @@ const app=document.getElementById('app'),who=document.getElementById('who');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chips=(k,list,sel,cls='')=>list.map(t=>`<span class="chip ${sel.includes(t)?'on':''} ${cls}" data-pick="${k}" data-v="${esc(t)}">${esc(t)}</span>`).join('');
 const smchips=(k,list)=>`<div class="chips k-${k}">${list.map(t=>`<span class="chip sm">${esc(t)}</span>`).join('')}</div>`;
-const groups=(k,G,sel,cols)=>`<div class="groups" style="grid-template-columns:repeat(${cols},1fr)">${G.map(([h,l])=>`<div class="g"><h5>${esc(h)}</h5><div class="chips k-${k}">${chips(k,l,sel)}</div></div>`).join('')}</div>`;
+const LAYOUT={do:[['Strategy and money','Design, web and tech'],['Marketing and communications','Law and policy'],['Events and community','Building and space'],['People and operations']],
+ maze:[['Plan it','Fund it','Get seen'],['Make it legal','Grow it'],['Open a space','Put on an event']],
+ mmaze:[['Plan it','Fund it'],['Make it legal','Grow it'],['Open a space','Get seen'],['Put on an event']]};
+const gEl=(k,h,l,sel)=>`<div class="g"><h5>${esc(h)}</h5><div class="chips k-${k}">${chips(k,l,sel)}</div></div>`;
+const groups=(k,G,sel,cols)=>{const L=LAYOUT[k];if(L&&L.length===cols){const by=Object.fromEntries(G);return `<div class="groups" style="grid-template-columns:repeat(${cols},1fr)">${L.map(c=>`<div class="gcol">${c.map(h=>gEl(k,h,by[h],sel)).join('')}</div>`).join('')}</div>`}
+  return `<div class="groups" style="grid-template-columns:repeat(${cols},1fr)">${G.map(([h,l])=>`<div class="g"><h5>${esc(h)}</h5><div class="chips k-${k}">${chips(k,l,sel)}</div></div>`).join('')}</div>`};
 const doorsHTML=(n,used,big,word='open')=>`<span class="doors ${used>=n?'full':''} ${big?'big':''}">${Array.from({length:n},(_,i)=>`<span class="d ${i<used?'used':''}"></span>`).join('')}${big?'':'&nbsp;'+(used>=n?'Full until January 1':(n-used)+' of '+n+' '+word)}</span>`;
 const cue=(label,attr)=>`<div class="cue" ${attr}><small>Demo only</small>${label} →</div>`;
 const steps=(i,n)=>`<div class="steps">${Array.from({length:n},(_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}<span>Step ${i} of ${n}</span></div>`;
@@ -361,7 +367,7 @@ V.b5=()=>{meJ();const n=S.doors;return `<div class="screen dense">${steps(5,7)}
       <div class="tog ${S.remind?'on':''}" data-tog="remind"><span class="sw"></span>Nudge me if a knock waits 3 days</div>
       <div class="tog ${S.off.on?'on':''}" data-offtog><span class="sw"></span>Take me off the list for a while</div>
       ${S.off.on?offPicker():''}
-      ${S.off.on?'':'<p class="hint" style="margin:0">If you don\'t answer in 7 days, the knock goes to the next match. No one waits on a ghost.</p>'}
+      ${S.off.on?'':'<p class="hint" style="margin:0">Life gets busy. If a knock sits for 7 days, we\'ll quietly pass it to the next match so nobody\'s left waiting.</p>'}
     </div>
   </div>
   <div class="nav"><span class="btn ghost" data-go="b4">Back</span><div class="r"><span class="btn" data-go="b5b">Next: what you've made happen →</span></div></div></div>`};
