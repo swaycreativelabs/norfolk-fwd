@@ -73,6 +73,14 @@ p,h1,h2,h3,h4{margin:0}
 .chip.sm::before{content:none}
 .k-do{--cb:var(--do);--ct:var(--do-t)}.k-where{--cb:var(--where);--ct:var(--where-t)}.k-care{--cb:var(--care);--ct:var(--care-t)}
 .k-maze{--cb:var(--maze);--ct:var(--maze-t)}.k-show{--cb:var(--show);--ct:var(--show-t)}
+.k-been{--cb:var(--coral-l);--ct:var(--ink)}
+.dense .groups{gap:10px 24px}.dense .chips{gap:5px}.dense .chip{font-size:13px;padding:6px 9px}.dense .g h5{margin-bottom:6px}
+.chip.addown{border:1.5px dashed var(--ink);background:transparent}
+.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:1150px}
+.need{font:600 16px/1.3 var(--bd);padding:14px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);cursor:pointer;user-select:none;transition:transform .12s}
+.need:hover{transform:translateY(-2px)}
+.need.on{background:var(--coral);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg)}
+.need.on::before{content:"\2713\00a0";font-weight:800}
 
 /* buttons, fields */
 .nav{position:absolute;left:64px;right:64px;bottom:30px;display:flex;align-items:center;gap:12px}
@@ -189,61 +197,81 @@ p,h1,h2,h3,h4{margin:0}
 {
 /* ---------- the lists (sources: Taproot and Catchafire skill areas; SCORE's expertise/industry split;
    Knight Soul of the Community drivers; SBA's 10 steps; City of Norfolk and Virginia ABC requirements) ---------- */
+/* v2, Dec 2026: revised from the key-holder list review (10 responses). */
 const DO=[
- ['Strategy',['Business planning','Strategy','Project management']],
- ['Money',['Finance and accounting','Fundraising and grants']],
- ['Marketing and communications',['Branding','Communications and PR','Marketing','Writing and storytelling','Social media']],
- ['Design and media',['Graphic design','Photography and video','Web and digital']],
- ['People and operations',['Operations','Hiring and HR','Coaching and leadership']],
+ ['Strategy and money',['Business planning and strategy','Project management','Finance and accounting','Grant writing','Nonprofit fundraising']],
+ ['Marketing and communications',['Branding','Marketing','Communications and PR','Journalism and media relations','Crisis communications','Writing and storytelling','Social media']],
+ ['Design, web and tech',['Graphic design','Photography and video','Web and digital','Software and data']],
+ ['Events and community',['Event planning and production','Community engagement','Networking and relationships','Volunteer coordination','Youth programs']],
+ ['People and operations',['Operations','Hiring and HR','Coaching and leadership','Wellness and avoiding burnout','Mediation']],
  ['Law and policy',['Law','Government and policy']],
- ['Building and space',['Architecture','Real estate','Construction and trades']],
- ['Tech',['Software and data']]
+ ['Building and space',['Architecture','Real estate','Construction and trades']]
 ];
-const WHERE=[['Industries',['Advertising and media','Arts and culture','Food and drink','Music and entertainment','Hospitality and tourism','Retail','Real estate and development','Nonprofits and civic','Tech and startups','Healthcare','Education','Government']]];
+const WHERE=[['Industries',['Advertising and marketing','Journalism and media','Arts and culture','Food and drink','Music and entertainment','Hospitality and tourism','Retail','Manufacturing','Real estate and development','Nonprofits and civic','Tech and startups','Healthcare','Early childhood and K–12','Higher education','Government','Military and defense']]];
 const CARE=[
- ['Things to do',['Live music','Nightlife','Food and drink','Markets and festivals','Sports and play']],
- ['How it looks',['Public art','Parks and green space','The waterfront','Historic places']],
- ['Who it welcomes',['Neighborhoods','Belonging and access']],
+ ['Things to do',['Live music','Nightlife','Food and drink','Markets and festivals','Sports and play','Fashion']],
+ ['How it looks',['Public art and galleries','Parks and green space','The waterfront','Historic places']],
+ ['Who it welcomes',['Neighborhoods','Belonging and access','Volunteering and service']],
  ['Learning',['Youth and learning']],
- ['How it works',['Small business','Housing','Transit and biking']]
+ ['How it works',['Small business','Housing','Transit and biking','Environment','Health']]
 ];
+const OWN=['Neon signs','Porch concerts','Comic shops'];
 const MAZE=[
- ['Plan it',['Market research','Business plan','Startup costs','Pricing your work']],
+ ['Plan it',['Market research','Business plan','Startup costs','Creating a budget','Pricing your work','Negotiating your rates']],
  ['Fund it',['Grants','Sponsors','Investors','Business credit']],
- ['Make it legal',['Choosing a structure','Registering a name','Norfolk business license','Taxes and IDs','Contracts']],
- ['Open a space',['Finding a location','Zoning approval','Health department','Building permits']],
- ['Put on an event',['Special event permit','ABC banquet license','Vendor license','Event insurance']],
- ['Get seen',['Pitch deck','Branding and naming','Getting press','Social media']]
+ ['Make it legal',['Choosing a structure','Registering a name','Norfolk business license','Taxes and IDs','Contracts','SWaM certification']],
+ ['Open a space',['Finding a location','Zoning approval','Civic league support','Health department','Building permits']],
+ ['Put on an event',['Special event permit','ABC banquet license','Vendor license','Event insurance','Recruiting volunteers']],
+ ['Get seen',['Pitch deck','Branding and naming','Building a website','Getting press','Social media']],
+ ['Grow it',['Product launch','Getting into stores','Distribution','Hiring a first team','Scaling up']]
 ];
-const SHOW=[['How you\'ll show up',['Coffee','A call','An intro to someone I know','Review a deck or plan','Come to a meeting with them','Help on a project (a few weeks)','Lend space or gear']]];
+const SHOW=[['How you\'ll show up',['Coffee','A call','An intro to someone I know','Review or edit their work','Come to a meeting with them','Invite them to a meeting or event','Help on a project (a few weeks)','Write a letter of support','Promote it to my followers','Share space (kitchen, shop, meeting room)','Lend gear','A small group or circle']]];
+const BEEN=['A woman running a business','A first-generation founder','A veteran or military spouse','A parent building something','A career changer','A minority-owned business','An LGBTQ+ owned business','An immigrant or international founder','Neurodivergent or disabled','Started from scratch'];
+/* Plain-language ways in, for creators who don't know which kind of help they need. Each maps to mazes. */
+const NEEDS=[
+ ["I have an idea but don't know where to start",['Business plan','Market research']],
+ ['I need to know if it can make money',['Startup costs','Creating a budget','Pricing your work']],
+ ['I need a physical space',['Finding a location','Zoning approval','Building permits']],
+ ['I need help navigating the City',['Norfolk business license','Zoning approval','Special event permit','Civic league support']],
+ ['I need funding or sponsors',['Grants','Sponsors','Investors','Pitch deck']],
+ ['I need to build an audience',['Social media','Getting press','Branding and naming']],
+ ['I need to find collaborators',['Recruiting volunteers','Hiring a first team']],
+ ['I need to put on an event',['Special event permit','Event insurance','Vendor license','ABC banquet license']],
+ ['I need to turn a side hustle into a business',['Choosing a structure','Registering a name','Taxes and IDs']],
+ ['I need to get my product into stores',['Getting into stores','Distribution','Product launch']],
+ ['I need to make it last',['Scaling up','Hiring a first team','Creating a budget']],
+ ["I don't know who I need to talk to",[]]
+];
 
 /* Jarrett's picks as the script expects them; used whenever an act is jumped to directly */
 const JDEF={do:['Branding','Communications and PR','Marketing','Writing and storytelling','Photography and video'],
- where:['Advertising and media','Hospitality and tourism','Food and drink','Music and entertainment','Healthcare'],
- care:['Live music','Food and drink','Public art','Youth and learning','Small business'],
+ where:['Advertising and marketing','Hospitality and tourism','Food and drink','Music and entertainment','Healthcare'],
+ care:['Live music','Food and drink','Public art and galleries','Youth and learning','Small business'],
  maze:['Pricing your work','Sponsors','Contracts','Pitch deck','Branding and naming','Getting press'],
- show:['Coffee','An intro to someone I know','Review a deck or plan'],doors:2};
+ show:['Coffee','An intro to someone I know','Review or edit their work'],been:[],langs:'English',doors:2};
 
 /* sample keyholders: made up for the demo */
 const PEOPLE=[
- {id:'priya',n:'Priya S.',r:'Brand designer, 15 years',av:'b',into:'making small brands look big',maze:['Pitch deck','Branding and naming'],care:['Public art','Small business'],do:['Graphic design','Branding'],doors:2,used:2},
- {id:'dev',n:'Dev K.',r:'Startup founder',av:'g',into:'first-time founders',maze:['Investors','Pitch deck','Startup costs'],care:['Small business','Transit and biking'],do:['Strategy','Software and data'],doors:1,used:0},
- {id:'ana',n:'Ana G.',r:'Grants lead at a foundation',av:'y',into:'money that comes with no strings',maze:['Grants','Sponsors'],care:['Youth and learning','Neighborhoods'],do:['Fundraising and grants'],doors:2,used:1},
+ {id:'priya',n:'Priya S.',r:'Brand designer, 15 years',av:'b',into:'making small brands look big',maze:['Pitch deck','Branding and naming'],care:['Public art and galleries','Small business'],do:['Graphic design','Branding'],doors:2,used:2},
+ {id:'dev',n:'Dev K.',r:'Startup founder',av:'g',into:'first-time founders',maze:['Investors','Pitch deck','Startup costs'],care:['Small business','Transit and biking'],do:['Business planning and strategy','Software and data'],doors:1,used:0},
+ {id:'ana',n:'Ana G.',r:'Grants lead at a foundation',av:'y',into:'money that comes with no strings',maze:['Grants','Sponsors'],care:['Youth and learning','Neighborhoods'],do:['Grant writing','Nonprofit fundraising'],doors:2,used:1},
  {id:'marcus',n:'Marcus L.',r:'Land-use attorney',av:'p',into:'getting to yes at City Hall',maze:['Zoning approval','Special event permit','Contracts'],care:['Live music','Housing'],do:['Law','Government and policy'],doors:3,used:1},
  {id:'theo',n:'Theo W.',r:'Promoter, ran a venue for 10 years',av:'k',into:'shows that pay the bands',maze:['Special event permit','ABC banquet license','Event insurance'],care:['Live music','Nightlife'],do:['Operations'],doors:1,used:1},
  {id:'dana',n:'Dana R.',r:'Restaurant developer',av:'',into:'opening restaurants',maze:['Health department','Finding a location','ABC banquet license'],care:['Food and drink','Markets and festivals'],do:['Real estate'],doors:2,used:1},
  {id:'wes',n:'Wes B.',r:'Architect',av:'b',into:'old buildings with new uses',maze:['Building permits','Zoning approval'],care:['Historic places','Parks and green space'],do:['Architecture'],doors:2,used:0},
  {id:'keisha',n:'Keisha M.',r:'CPA',av:'g',into:'books that make sense',maze:['Taxes and IDs','Startup costs','Choosing a structure'],care:['Small business'],do:['Finance and accounting'],doors:1,used:0},
- {id:'luis',n:'Luis R.',r:'Photographer and filmmaker',av:'y',into:'the city on camera',maze:['Getting press','Social media'],care:['Live music','Public art'],do:['Photography and video'],doors:1,used:0},
+ {id:'luis',n:'Luis R.',r:'Photographer and filmmaker',av:'y',into:'the city on camera',maze:['Getting press','Social media'],care:['Live music','Public art and galleries'],do:['Photography and video'],doors:1,used:0},
  {id:'grace',n:'Grace H.',r:'Community banker',av:'p',into:'first loans',maze:['Business credit','Investors'],care:['Housing','Small business'],do:['Finance and accounting'],doors:2,used:0},
+ {id:'nia',n:'Nia F.',r:'Community engagement director',av:'g',into:'getting the neighbors on your side',maze:['Civic league support','Zoning approval','Recruiting volunteers'],care:['Neighborhoods','Volunteering and service'],do:['Community engagement','Event planning and production'],doors:2,used:0},
+ {id:'rosa',n:'Rosa V.',r:'Founder of a local food brand',av:'y',into:'getting jars onto shelves',maze:['Getting into stores','Distribution','Product launch','Health department'],care:['Food and drink','Small business'],do:['Operations','Branding'],doors:1,used:0},
  {id:'sam',n:'Sam O.',r:'Event producer',av:'k',into:'festivals that don\'t lose money',maze:['Special event permit','Event insurance','Vendor license'],care:['Markets and festivals','The waterfront'],do:['Project management'],doors:2,used:1}
 ];
 
-const S={}; function reset(){Object.assign(S,{do:[],where:[],care:[],maze:[],show:[],doors:1,remind:true,off:{on:false,from:new Date(2027,6,1),to:new Date(2027,7,31),view:new Date(2027,6,1),edit:'from',yearly:true},basics:{},published:false,
+const S={}; function reset(){Object.assign(S,{do:[],where:[],care:[],maze:[],show:[],been:[],own:[],mneed:[],doors:1,remind:true,off:{on:false,from:new Date(2027,6,1),to:new Date(2027,7,31),view:new Date(2027,6,1),edit:'from',yearly:true},basics:{},published:false,
   mwhat:'',mcare:[],mmaze:[],knock:{},sent:false,replied:false,reply:'',ck:'',cknext:''});}
 reset();
 const J=()=>({do:S.do.length?S.do:JDEF.do,where:S.where.length?S.where:JDEF.where,care:S.care.length?S.care:JDEF.care,
-  maze:S.maze.length?S.maze:JDEF.maze,show:S.show.length?S.show:JDEF.show,doors:S.published?S.doors:JDEF.doors});
+  maze:S.maze.length?S.maze:JDEF.maze,show:S.show.length?S.show:JDEF.show,been:S.been,own:S.own,doors:S.published?S.doors:JDEF.doors});
 
 const app=document.getElementById('app'),who=document.getElementById('who');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -264,12 +292,12 @@ V.home=()=>{who.innerHTML='';return `<div class="screen" style="padding-top:56px
   <p class="sub" style="font-size:18px">Ask once. Someone who's been through it gets back to you within a week.</p>
   <div style="display:flex;gap:28px;margin-top:40px">
     <div class="door" style="background:var(--ink);color:var(--cream)" data-go="b1"><p class="eyebrow" style="color:var(--coral)">Key-holders</p><h3 style="margin-top:10px">I can help</h3><p style="color:#cfc6b0">You've been through the red tape. Tell us what you know and how much time you've really got.</p><span class="sticker" style="right:24px;top:22px;background:var(--coral);color:var(--ink)">Get involved</span></div>
-    <div class="door" style="background:var(--coral);color:var(--ink)" data-go="m1"><p class="eyebrow" style="color:var(--ink)">Creators</p><h3 style="margin-top:10px">I'm working on something</h3><p>Tell us what you're building and where you're stuck. We'll find who's been there.</p><span class="sticker" style="right:24px;top:22px">Ask for help</span></div>
+    <div class="door" style="background:var(--coral);color:var(--ink)" data-go="m1"><p class="eyebrow" style="color:var(--ink)">Creators</p><h3 style="margin-top:10px">I'm working on something</h3><p>Tell us what you're building and where you're stuck. We'll find who's been there. Key-holders with a project of their own can knock too.</p><span class="sticker" style="right:24px;top:22px">Ask for help</span></div>
   </div></div>`};
 
 /* Act 1 */
 const meJ=()=>{who.innerHTML=`Signed in as Jarrett B. <div class="av">JB</div>`};
-V.b1=()=>{meJ();return `<div class="screen">${steps(1,6)}
+V.b1=()=>{meJ();return `<div class="screen dense">${steps(1,6)}
   <p class="eyebrow">Become a key-holder</p><h1 class="h1">First, <i>who's</i> holding the keys?</h1>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:28px;max-width:1080px">
     <div><span class="lbl">Your name</span>${field('name','Jarrett Beeler','Your name')}<p class="hint">We show first name and last initial.</p></div>
@@ -277,22 +305,26 @@ V.b1=()=>{meJ();return `<div class="screen">${steps(1,6)}
     <div><span class="lbl">What you do, in a line</span>${field('line','Agency co-founder and creative director','Your work, in plain words')}</div>
     <div><span class="lbl">Hello, I'm into…</span>${field('into',"telling Norfolk's story",'Finish the sentence')}<p class="hint">This goes on your name tag.</p></div>
   </div>
+  <div style="margin-top:22px;max-width:1150px"><span class="lbl">Been there as… <span style="font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mut)">Optional. Only shown if you pick it. Sometimes the most useful thing you bring is having lived it.</span></span>
+    <div class="chips k-been" style="margin-top:8px">${chips('been',BEEN,S.been)}</div></div>
+  <div style="margin-top:16px;max-width:520px"><span class="lbl">Languages you can help in</span>${field('langs','English, Spanish','English')}</div>
   <div class="nav"><span class="btn ghost" data-go="home">Back</span><div class="r"><span class="btn" data-go="b2">Next: what you do →</span></div></div></div>`};
-V.b2=()=>{meJ();return `<div class="screen">${steps(2,6)}
+V.b2=()=>{meJ();return `<div class="screen dense">${steps(2,6)}
   <p class="eyebrow">What you do</p><h1 class="h1">What do you <i>know how to do?</i></h1><p class="sub">Pick every skill you'd be glad to be asked about.</p>
   ${groups('do',DO,S.do,4)}
   <div class="nav"><span class="btn ghost" data-go="b1">Back</span><span class="count">${S.do.length} picked</span><div class="r"><span class="btn" data-go="b3">Next: where you've done it →</span></div></div></div>`};
-V.b3=()=>{meJ();return `<div class="screen">${steps(3,6)}
+V.b3=()=>{meJ();return `<div class="screen dense">${steps(3,6)}
   <p class="eyebrow">Where you've done it</p><h1 class="h1">Which <i>worlds</i> have you worked in?</h1><p class="sub">Your industries. Someone opening a café wants someone who's worked in food.</p>
   <div style="max-width:1150px">${groups('where',WHERE,S.where,1).replace('margin-top:22px','margin-top:14px')}</div>
   <div style="margin-top:26px;max-width:1150px"><p class="eyebrow">What you care about</p><h1 class="h1" style="font-size:28px;margin-top:6px">What would you <i>show up</i> for? <span style="font:500 15px/1 var(--bd);color:var(--mut);font-style:normal">Grouped by what makes people stay in a city.</span></h1>
-  ${groups('care',CARE,S.care,5)}</div>
+  ${groups('care',CARE,S.care,5)}
+  <div class="chips k-care" style="margin-top:12px;align-items:center">${S.own.map(t=>`<span class="chip on">${esc(t)}</span>`).join('')}${S.own.length<3?`<span class="chip addown" data-addown>+ Add your own</span>`:''}<span class="hint" style="margin:0 0 0 6px">Up to three of your own${S.own.length?` · ${3-S.own.length} left`:''}</span></div></div>
   <div class="nav"><span class="btn ghost" data-go="b2">Back</span><div class="r"><span class="btn" data-go="b4">Next: mazes you've run →</span></div></div></div>`};
-V.b4=()=>{meJ();return `<div class="screen">${steps(4,6)}
+V.b4=()=>{meJ();return `<div class="screen dense">${steps(4,6)}
   <p class="eyebrow">Mazes you've run</p><h1 class="h1">Which <i>red tape</i> could you walk someone through?</h1><p class="sub">The specific stuff. This is what we match on first.</p>
   ${groups('maze',MAZE,S.maze,3)}
   <div class="nav"><span class="btn ghost" data-go="b3">Back</span><span class="count">${S.maze.length} picked</span><div class="r"><span class="btn" data-go="b5">Next: your time →</span></div></div></div>`};
-V.b5=()=>{meJ();const n=S.doors;return `<div class="screen">${steps(5,6)}
+V.b5=()=>{meJ();const n=S.doors;return `<div class="screen dense">${steps(5,6)}
   <p class="eyebrow">Your time</p><h1 class="h1">How many <i>doors</i> can you open a month?</h1><p class="sub">A door is one yes: a coffee, a call, an intro. Start small. You can always open more.</p>
   <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:40px;margin-top:26px">
     <div>
@@ -301,10 +333,10 @@ V.b5=()=>{meJ();const n=S.doors;return `<div class="screen">${steps(5,6)}
         <div><p style="font:900 28px/1 var(--hd);text-transform:uppercase">${n} door${n>1?'s':''} a month</p><p class="hint" style="font-size:14px">About ${n} hour${n>1?'s':''} a month, ${n*12} a year. Unused doors don't roll over.</p></div></div>
       <p class="eyebrow" style="margin-top:28px">How you'll show up</p>
       <div class="chips k-show" style="margin-top:10px">${chips('show',SHOW[0][1],S.show)}</div>
-      <div class="tog ${S.remind?'on':''}" data-tog="remind" style="margin-top:22px"><span class="sw"></span>Nudge me if a knock waits 3 days</div>
     </div>
     <div class="card" style="display:flex;flex-direction:column;gap:16px;align-self:start">
       <p style="font:900 22px/1 var(--hd);text-transform:uppercase">When you can't</p>
+      <div class="tog ${S.remind?'on':''}" data-tog="remind"><span class="sw"></span>Nudge me if a knock waits 3 days</div>
       <div class="tog ${S.off.on?'on':''}" data-offtog><span class="sw"></span>Take me off the list for a while</div>
       ${S.off.on?offPicker():''}
       ${S.off.on?'':'<p class="hint" style="margin:0">If you don\'t answer in 7 days, the knock goes to the next match. No one waits on a ghost.</p>'}
@@ -318,6 +350,7 @@ const profile=(p,opts={})=>{
     <div class="tag"><div class="hd"><b>HELLO</b><span>I'm into</span></div><div class="bd"><p>${esc(p.into)}</p></div></div>
     <div style="margin-top:6px"><p style="font:900 30px/1 var(--hd);text-transform:uppercase">${esc(p.n)}</p><p class="hint" style="font-size:14px;margin-top:4px">${esc(p.r)}</p></div>
     ${j?`<span class="chip sm" style="--cb:var(--ink);--ct:var(--cream);align-self:flex-start">Re:Vision alum</span>`:''}
+    ${p.langs?`<p class="hint" style="margin:0">Can help in: ${esc(p.langs)}</p>`:''}
     <div class="card" style="padding:12px 14px">${doorsHTML(p.doors,p.used,false,opts.mine?'left':'open')}<p class="hint" style="margin-top:6px">this month · usually answers in 2 days</p>${j&&S.off.on?`<p class="hint" style="margin-top:4px;color:var(--coral-d)">Away ${fmt(S.off.from)} to ${fmt(S.off.to)}${S.off.yearly?', every year':''}</p>`:''}</div>
     ${opts.knock||''}
   </div>
@@ -327,12 +360,14 @@ const profile=(p,opts={})=>{
     <div><p class="eyebrow" style="margin-bottom:8px">Mazes I've run</p>${smchips('maze',p.maze)}</div>
     <div><p class="eyebrow" style="margin-bottom:8px">What I care about</p>${smchips('care',p.care)}</div>
     ${p.show?`<div><p class="eyebrow" style="margin-bottom:8px">How I'll show up</p>${smchips('show',p.show)}</div>`:''}
-    ${j?`<div><p class="eyebrow" style="margin-bottom:8px">Things I've built</p>
+    ${p.been&&p.been.length?`<div><p class="eyebrow" style="margin-bottom:8px">Been there as</p>${smchips('been',p.been)}</div>`:''}
+    ${j?`<div><p class="eyebrow" style="margin-bottom:8px">Things I've made happen</p>
       <div style="display:grid;grid-template-columns:90px 1fr;gap:6px 12px;font:500 15px/1.35 var(--bd)">
       <b>2010s</b><span>Re:Vision Norfolk · <span style="color:var(--mut)">member</span></span>
       <b>2012</b><span>Sway Creative Labs · <span style="color:var(--mut)">co-founder</span></span>
       <b>2021</b><span>City With Bite, for VisitNorfolk · <span style="color:var(--mut)">Sway</span></span>
-      <b>2026</b><span>Norfolk FWD · <span style="color:var(--mut)">founder</span></span></div></div>`:''}
+      <b>2026</b><span>Norfolk FWD · <span style="color:var(--mut)">founder</span></span></div>
+      <p class="hint" style="margin-top:6px">Businesses, events, campaigns, policy changes, teams, even the ones that didn't work.</p></div>`:''}
   </div></div>`};
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const fmt=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate();
@@ -351,7 +386,7 @@ function offPicker(){const o=S.off,v=o.view,y=v.getFullYear(),m=v.getMonth();
     <div class="cal"><div class="calhd"><span data-mon="-1">‹</span><b>${MON[m]} ${y}</b><span data-mon="1">›</span></div>
       <div class="calgrid">${['S','M','T','W','T','F','S'].map(x=>`<i>${x}</i>`).join('')}${cells}</div></div></div>`}
 const jarrett=()=>{const j=J();return {id:'jarrett',n:'Jarrett B.',r:S.basics.line||'Agency co-founder and creative director',av:'',into:S.basics.into||"telling Norfolk's story",
-  do:j.do,where:j.where,care:j.care,maze:j.maze,show:j.show,doors:j.doors,used:S.replied?1:0}};
+  do:j.do,where:j.where,care:[...j.care,...j.own],maze:j.maze,show:j.show,been:j.been,langs:S._f.langs||JDEF.langs,doors:j.doors,used:S.replied?1:0}};
 V.b6=()=>{meJ();return `<div class="screen" style="padding-top:26px">${steps(6,6)}
   <div style="display:flex;align-items:flex-end;gap:20px"><div><p class="eyebrow">Preview</p><h1 class="h1" style="font-size:32px">Here's what <i>they'll</i> see.</h1></div>
   <div style="margin-left:auto;display:flex;gap:10px"><span class="btn ghost" data-go="b5">Back</span><span class="btn coral" data-publish>Publish my profile</span></div></div>
@@ -372,11 +407,17 @@ V.m1=()=>{meM();return `<div class="screen">
   <div class="chips k-care" style="margin-top:10px;max-width:1000px">${chips('mcare',CARE.flatMap(g=>g[1]),S.mcare)}</div>
   <div class="nav"><span class="btn ghost" data-go="home">Back</span><div class="r"><span class="btn" data-go="m2">Next: where you're stuck →</span></div></div></div>`};
 V.m2=()=>{meM();return `<div class="screen">
-  <p class="eyebrow">Where you're stuck</p><h1 class="h1">What's the <i>maze?</i></h1><p class="sub">Pick what's in your way. We'll find people who've been through it.</p>
-  ${groups('mmaze',MAZE,S.mmaze,3).replace(/k-mmaze/g,'k-maze')}
-  <div class="nav"><span class="btn ghost" data-go="m1">Back</span><span class="count">${S.mmaze.length} picked</span><div class="r"><span class="btn coral" data-go="m3">Find my people →</span></div></div></div>`};
+  <p class="eyebrow">Where you're stuck</p><h1 class="h1">What do you <i>need?</i></h1><p class="sub">Say it in your own words. You don't have to know what kind of expert you're looking for. That's our job.</p>
+  <div class="needs">${NEEDS.map(([t])=>`<span class="need ${S.mneed.includes(t)?'on':''}" data-pick="mneed" data-v="${esc(t)}">${esc(t)}</span>`).join('')}</div>
+  <div class="nav"><span class="btn ghost" data-go="m1">Back</span><span class="btn soft sm" data-go="m2b">Know exactly what it is? Pick the maze</span><div class="r"><span class="btn coral" data-go="m3">Find my people →</span></div></div></div>`};
+V.m2b=()=>{meM();return `<div class="screen dense" style="padding-top:26px">
+  <p class="eyebrow">Where you're stuck</p><h1 class="h1" style="font-size:38px">What's the <i>maze?</i></h1>
+  ${groups('mmaze',MAZE,S.mmaze,4).replace(/k-mmaze/g,'k-maze').replace('margin-top:22px','margin-top:14px')}
+  <div class="nav"><span class="btn ghost" data-go="m2">Back</span><span class="count">${S.mmaze.length} picked</span><div class="r"><span class="btn coral" data-go="m3">Find my people →</span></div></div></div>`};
 function results(){
-  const want=S.mmaze.length?S.mmaze:['Pitch deck','Sponsors'];const cares=S.mcare.length?S.mcare:['Live music'];
+  const fromNeeds=NEEDS.filter(([t])=>S.mneed.includes(t)).flatMap(([,m])=>m);
+  const picked=[...new Set([...fromNeeds,...S.mmaze])];
+  const want=picked.length?picked:['Pitch deck','Sponsors'];const cares=S.mcare.length?S.mcare:['Live music'];
   const all=[jarrett(),...PEOPLE].map(p=>{const m=p.maze.filter(x=>want.includes(x));const c=p.care.filter(x=>cares.includes(x));return {...p,m,c,score:m.length*10+c.length*3+(p.id==='jarrett'?5:0)}})
     .filter(p=>p.m.length).sort((a,b)=>(a.used>=a.doors)-(b.used>=b.doors)||b.score-a.score);
   return {want,all};
@@ -384,6 +425,7 @@ function results(){
 V.m3=()=>{meM();const {want,all}=results();return `<div class="screen" style="padding-top:28px">
   <p class="eyebrow">Your people</p><h1 class="h1" style="font-size:34px"><i>${all.length} key-holders</i> have run your maze.</h1>
   <div class="chips k-maze" style="margin-top:12px">${want.map(t=>`<span class="chip sm">${esc(t)}</span>`).join('')}<span class="hint" style="margin:0 0 0 8px;align-self:center">Open doors first</span></div>
+  ${S.mneed.includes("I don't know who I need to talk to")?`<p class="hint" style="margin-top:8px;color:var(--coral-d)">Not sure who you need? Hit "Ask the room" and a volunteer will read your note and route it by hand.</p>`:''}
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px">${all.slice(0,8).map((p,i)=>{const full=p.used>=p.doors;return `
     <div class="kc ${full?'full':''} ${i===0?'best':''}" data-person="${p.id}">
       <div style="display:flex;gap:10px;align-items:center"><div class="av ${p.av}">${p.n.split(' ').map(w=>w[0]).join('').replace('.','')}</div><div><p class="nm">${esc(p.n)}</p><p class="rl">${esc(p.r)}</p></div></div>
@@ -468,13 +510,14 @@ function go(v,a){cur=v;arg=a;app.innerHTML=(V[v])(a);try{localStorage.setItem('f
 function rerender(){app.innerHTML=V[cur](arg);const sc=app.querySelector('.screen');if(sc)sc.style.animation='none'}
 function act(n){if(n==1){go('b1')}if(n==2){go('m1')}if(n==3){S.replied=false;go('i1')}}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-offtog],[data-edit],[data-day],[data-mon],[data-yearly],[data-go],[data-act],[data-reset],[data-pick],[data-doors],[data-tog],[data-fill],[data-person],[data-publish],[data-reply]');if(!t)return;
+  const t=e.target.closest('[data-addown],[data-offtog],[data-edit],[data-day],[data-mon],[data-yearly],[data-go],[data-act],[data-reset],[data-pick],[data-doors],[data-tog],[data-fill],[data-person],[data-publish],[data-reply]');if(!t)return;
   if(t.hasAttribute('data-offtog')){S.off.on=!S.off.on;rerender();return}
   if(t.dataset.edit){S.off.edit=t.dataset.edit;S.off.view=new Date(S.off[t.dataset.edit].getFullYear(),S.off[t.dataset.edit].getMonth(),1);rerender();return}
   if(t.dataset.mon){const v=S.off.view;S.off.view=new Date(v.getFullYear(),v.getMonth()+ +t.dataset.mon,1);rerender();return}
   if(t.hasAttribute('data-yearly')){S.off.yearly=!S.off.yearly;rerender();return}
   if(t.dataset.day){const [y,m,d]=t.dataset.day.split('-').map(Number),dt=new Date(y,m,d),o=S.off;
     if(o.edit==='from'){o.from=dt;if(o.to<dt)o.to=dt;o.edit='to'}else{if(dt<o.from){o.from=dt}else{o.to=dt;o.edit='from'}}rerender();return}
+  if(t.hasAttribute('data-addown')){if(S.own.length<3){S.own.push(OWN[S.own.length]);rerender()}return}
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.dataset.act){act(+t.dataset.act);return}
   if(t.hasAttribute('data-reset')){reset();S._f={};go('home');return}
