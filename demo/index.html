@@ -60,7 +60,7 @@ p,h1,h2,h3,h4{margin:0}
 
 /* chips */
 .groups{display:grid;gap:14px 28px;margin-top:22px}
-.gcol{display:flex;flex-direction:column;gap:24px}.dense .gcol{gap:22px}
+.groups.rows{row-gap:24px;align-items:start}.dense .groups.rows{row-gap:22px}
 .g h5{margin:0 0 8px;font:600 13px/1 var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .g h5 em{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;color:var(--faint)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
@@ -77,6 +77,9 @@ p,h1,h2,h3,h4{margin:0}
 .k-been{--cb:var(--coral-l);--ct:var(--ink)}
 .dense .groups{gap:10px 24px}.dense .chips{gap:5px}.dense .chip{font-size:13px;padding:6px 9px}.dense .g h5{margin-bottom:6px}
 .chip.addown{border:1.5px dashed var(--ink);background:transparent}
+.addbox{display:inline-flex;align-items:center;gap:6px}
+.addin{font:600 14px/1 var(--bd);padding:7px 10px;border:1.5px dashed var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);width:230px;outline:none}
+.addin:focus{border-style:solid;box-shadow:2px 2px 0 var(--coral)}
 .needs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:1150px}
 .need{font:600 16px/1.3 var(--bd);padding:14px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);cursor:pointer;user-select:none;transition:transform .12s}
 .need:hover{transform:translateY(-2px)}
@@ -271,7 +274,7 @@ const PEOPLE=[
  {id:'sam',n:'Sam O.',r:'Event producer',av:'k',into:'festivals that don\'t lose money',maze:['Special event permit','Event insurance','Vendor license'],care:['Markets and festivals','The waterfront'],do:['Project management'],doors:2,used:1}
 ];
 
-const S={}; function reset(){Object.assign(S,{do:[],where:[],care:[],maze:[],show:[],been:[],own:[],mneed:[],joined:[],shared:false,langs:[],langx:[],hide:false,doors:1,remind:true,off:{on:false,from:new Date(2027,6,1),to:new Date(2027,7,31),view:new Date(2027,6,1),edit:'from',yearly:true},basics:{},published:false,
+const S={}; function reset(){Object.assign(S,{do:[],where:[],care:[],maze:[],show:[],been:[],own:[],mneed:[],joined:[],shared:false,langs:[],langx:[],hide:false,kto:'jarrett',knocked:[],adding:'',doors:1,remind:true,off:{on:false,from:new Date(2027,6,1),to:new Date(2027,7,31),view:new Date(2027,6,1),edit:'from',yearly:true},basics:{},published:false,
   mwhat:'',mcare:[],mmaze:[],knock:{},sent:false,replied:false,reply:'',ck:'',cknext:''});}
 reset();
 const J=()=>({do:S.do.length?S.do:JDEF.do,where:S.where.length?S.where:JDEF.where,care:S.care.length?S.care:JDEF.care,
@@ -281,11 +284,12 @@ const app=document.getElementById('app'),who=document.getElementById('who');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chips=(k,list,sel,cls='')=>list.map(t=>`<span class="chip ${sel.includes(t)?'on':''} ${cls}" data-pick="${k}" data-v="${esc(t)}">${esc(t)}</span>`).join('');
 const smchips=(k,list)=>`<div class="chips k-${k}">${list.map(t=>`<span class="chip sm">${esc(t)}</span>`).join('')}</div>`;
-const LAYOUT={do:[['Strategy and money','Design, web and tech'],['Marketing and communications','Law and policy'],['Events and community','Building and space'],['People and operations']],
- maze:[['Plan it','Fund it','Get seen'],['Make it legal','Grow it'],['Open a space','Put on an event']],
- mmaze:[['Plan it','Fund it'],['Make it legal','Grow it'],['Open a space','Get seen'],['Put on an event']]};
+/* row order chosen so each row's groups are close in height and every heading in a row lines up */
+const ORDER={do:['Strategy and money','Events and community','People and operations','Design, web and tech','Marketing and communications','Law and policy','Building and space'],
+ maze:['Plan it','Make it legal','Open a space','Fund it','Put on an event','Get seen','Grow it'],
+ mmaze:['Plan it','Make it legal','Open a space','Put on an event','Fund it','Get seen','Grow it']};
 const gEl=(k,h,l,sel)=>`<div class="g"><h5>${esc(h)}</h5><div class="chips k-${k}">${chips(k,l,sel)}</div></div>`;
-const groups=(k,G,sel,cols)=>{const L=LAYOUT[k];if(L&&L.length===cols){const by=Object.fromEntries(G);return `<div class="groups" style="grid-template-columns:repeat(${cols},1fr)">${L.map(c=>`<div class="gcol">${c.map(h=>gEl(k,h,by[h],sel)).join('')}</div>`).join('')}</div>`}
+const groups=(k,G,sel,cols)=>{const O=ORDER[k];if(O){const by=Object.fromEntries(G);return `<div class="groups rows" style="grid-template-columns:repeat(${cols},1fr)">${O.map(h=>gEl(k,h,by[h],sel)).join('')}</div>`}
   return `<div class="groups" style="grid-template-columns:repeat(${cols},1fr)">${G.map(([h,l])=>`<div class="g"><h5>${esc(h)}</h5><div class="chips k-${k}">${chips(k,l,sel)}</div></div>`).join('')}</div>`};
 const doorsHTML=(n,used,big,word='open')=>`<span class="doors ${used>=n?'full':''} ${big?'big':''}">${Array.from({length:n},(_,i)=>`<span class="d ${i<used?'used':''}"></span>`).join('')}${big?'':'&nbsp;'+(used>=n?'Full until January 1':(n-used)+' of '+n+' '+word)}</span>`;
 const cue=(label,attr)=>`<div class="cue" ${attr}><small>Demo only</small>${label} →</div>`;
@@ -335,7 +339,7 @@ V.b1=()=>{meJ();return `<div class="screen dense">${steps(1,7)}
   <div style="margin-top:22px;max-width:1150px"><span class="lbl">Been there as… <span style="font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mut)">Optional. Only shown if you pick it. Sometimes the most useful thing you bring is having lived it.</span></span>
     <div class="chips k-been" style="margin-top:8px">${chips('been',BEEN,S.been)}</div></div>
   <div style="margin-top:16px"><span class="lbl">Languages you can help in</span>
-    <div class="chips k-where" style="margin-top:8px">${chips('langs',[...LANGS,...S.langx],S.langs)}${S.langx.length<3?`<span class="chip addown" data-addlang>+ Add other</span>`:''}</div></div>
+    <div class="chips k-where" style="margin-top:8px">${chips('langs',[...LANGS,...S.langx],S.langs)}${S.langx.length<3?addBox('lang','+ Add other','Type a language'):''}</div></div>
   <div class="nav"><span class="btn ghost" data-go="home">Back</span><div class="r"><span class="btn" data-go="b2">Next: what you do →</span></div></div></div>`};
 V.b2=()=>{meJ();return `<div class="screen dense">${steps(2,7)}
   <p class="eyebrow">What you do</p><h1 class="h1">What do you <i>know how to do?</i></h1><p class="sub">Pick every skill you'd be glad to be asked about.</p>
@@ -346,7 +350,7 @@ V.b3=()=>{meJ();return `<div class="screen dense">${steps(3,7)}
   <div style="max-width:1150px">${groups('where',WHERE,S.where,1).replace('margin-top:22px','margin-top:14px')}</div>
   <div style="margin-top:26px;max-width:1150px"><p class="eyebrow">What you care about</p><h1 class="h1" style="font-size:28px;margin-top:6px">What would you <i>show up</i> for? <span style="font:500 15px/1 var(--bd);color:var(--mut);font-style:normal">Grouped by what makes people stay in a city.</span></h1>
   ${groups('care',CARE,S.care,5)}
-  <div class="chips k-care" style="margin-top:12px;align-items:center">${S.own.map(t=>`<span class="chip on">${esc(t)}</span>`).join('')}${S.own.length<3?`<span class="chip addown" data-addown>+ Add your own</span>`:''}<span class="hint" style="margin:0 0 0 6px">Up to three of your own${S.own.length?` · ${3-S.own.length} left`:''}</span></div></div>
+  <div class="chips k-care" style="margin-top:12px;align-items:center">${S.own.map(t=>`<span class="chip on">${esc(t)}</span>`).join('')}${S.own.length<3?addBox('care','+ Add your own','Something you\'d show up for'):''}<span class="hint" style="margin:0 0 0 6px">Up to three of your own${S.own.length?` · ${3-S.own.length} left`:''}</span></div></div>
   <div class="nav"><span class="btn ghost" data-go="b2">Back</span><div class="r"><span class="btn" data-go="b4">Next: mazes you've run →</span></div></div></div>`};
 V.b4=()=>{meJ();return `<div class="screen dense">${steps(4,7)}
   <p class="eyebrow">Mazes you've run</p><h1 class="h1">Which <i>red tape</i> could you walk someone through?</h1><p class="sub">The specific stuff. This is what we match on first.</p>
@@ -371,6 +375,9 @@ V.b5=()=>{meJ();const n=S.doors;return `<div class="screen dense">${steps(5,7)}
     </div>
   </div>
   <div class="nav"><span class="btn ghost" data-go="b4">Back</span><div class="r"><span class="btn" data-go="b5b">Next: what you've made happen →</span></div></div></div>`};
+const KP=()=>{const id=S.kto;const p=id==='jarrett'?jarrett():PEOPLE.find(x=>x.id===id);const anon=id==='jarrett'&&S.hide;
+  const first=anon?'this key-holder':p.n.split(' ')[0];return {p,anon,first,they:anon?'they':(id==='jarrett'?'he':'they')}};
+const addBox=(kind,label,ph)=>S.adding===kind?`<span class="addbox"><input class="addin" data-kind="${kind}" maxlength="32" placeholder="${ph}" autocomplete="off"><span class="btn sm" data-addok="${kind}">Add</span><span class="btn ghost sm" data-addcancel>×</span></span>`:`<span class="chip addown" data-addopen="${kind}">${label}</span>`;
 const MH=[['2012','Sway Creative Labs','co-founder'],['2021','City With Bite, for VisitNorfolk','Sway'],['2026','Norfolk FWD','founder']];
 V.b5b=()=>{meJ();return `<div class="screen">${steps(6,7)}
   <p class="eyebrow">Things you've made happen</p><h1 class="h1">What have you <i>made happen?</i></h1>
@@ -464,25 +471,25 @@ function results(){
 }
 V.m3=()=>{meM();const {want,all}=results();return `<div class="screen" style="padding-top:28px">
   <p class="eyebrow">Your people</p><h1 class="h1" style="font-size:34px"><i>${all.length} key-holders</i> have run your maze.</h1>
-  <div class="chips k-maze" style="margin-top:12px">${want.map(t=>`<span class="chip sm">${esc(t)}</span>`).join('')}<span class="hint" style="margin:0 0 0 8px;align-self:center">Open doors first</span></div>
+  <div class="chips k-maze" style="margin-top:12px">${want.map(t=>`<span class="chip sm">${esc(t)}</span>`).join('')}<span class="hint" style="margin:0 0 0 8px;align-self:center">Open doors first${S.knocked.length?` · ${S.knocked.length} of 2 knocks open`:''}</span></div>
   ${S.mneed.includes("I don't know who I need to talk to")?`<p class="hint" style="margin-top:8px;color:var(--coral-d)">Not sure who you need? Hit "Ask the room" and a volunteer will read your note and route it by hand.</p>`:''}
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px">${all.slice(0,8).map((p,i)=>{const full=p.used>=p.doors;return `
     <div class="kc ${full?'full':''} ${i===0?'best':''}" data-person="${p.id}">
       <div style="display:flex;gap:10px;align-items:center"><div class="av ${p.av}">${p.ini||p.n.split(' ').map(w=>w[0]).join('').replace('.','')}</div><div><p class="nm">${esc(p.n)}</p><p class="rl">${esc(p.r)}</p></div></div>
       ${smchips('maze',p.m)}
       ${p.c.length?`<p class="match">Also into ${esc(p.c.join(', ').toLowerCase())}</p>`:''}
-      ${doorsHTML(p.doors,p.used)}
+      ${S.knocked.includes(p.id)?`<p class="match" style="color:var(--coral-d)">✓ Knock sent · waiting to hear back</p>`:doorsHTML(p.doors,p.used)}
     </div>`}).join('')}</div>
   <div class="nav"><span class="btn ghost" data-go="m2">Back</span><div class="r"><span class="hint" style="margin:0;align-self:center">Not sure who? </span><span class="btn soft">Ask the room</span></div></div></div>`};
 V.person=(id)=>{meM();const p=id==='jarrett'?jarrett():PEOPLE.find(x=>x.id===id);const full=p.used>=p.doors;
   return `<div class="screen" style="padding-top:26px">
   <span class="btn ghost sm" data-go="m3">← All results</span>
-  <div style="margin-top:14px">${profile(p,{knock:full?`<span class="btn off">Full until January 1</span><span class="btn soft sm">Tell me when a door opens</span>`:`<span class="btn coral" data-go="m4" style="justify-content:center">Knock knock</span>`})}</div></div>`};
+  <div style="margin-top:14px">${profile(p,{knock:full?`<span class="btn off">Full until January 1</span><span class="btn soft sm">Tell me when a door opens</span>`:(S.knocked.includes(p.id)?`<span class="btn off" style="justify-content:center">Knock sent · waiting to hear back</span>`:S.knocked.length>=2?`<span class="btn off" style="justify-content:center">2 of 2 knocks open</span><span class="hint" style="margin:0">You can knock again when someone answers.</span>`:`<span class="btn coral" data-knock="${p.id}" style="justify-content:center">Knock knock</span>`)})}</div></div>`};
 V.m4=()=>{meM();return `<div class="screen" style="padding-top:28px">
-  <p class="eyebrow">${S.hide?"Knock on this key-holder's door":"Knock on Jarrett's door"}</p><h1 class="h1" style="font-size:34px">Five answers. <i>That's it.</i></h1>
+  <p class="eyebrow">${KP().anon?"Knock on this key-holder's door":`Knock on ${KP().first}'s door`}</p><h1 class="h1" style="font-size:34px">Five answers. <i>That's it.</i></h1>
   <div style="display:flex;gap:10px;align-items:center;background:var(--coral-l);border-radius:12px;padding:11px 14px;margin-top:14px;font:500 14px/1.35 var(--bd);color:var(--ink);border-left:5px solid var(--coral-d);max-width:1150px">
     <svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="8.5" rx="2" fill="#c0563f"/><path d="M4 7V4.8a3 3 0 0 1 6 0V7" stroke="#c0563f" stroke-width="1.8" fill="none"/></svg>
-    ${S.hide?'This goes to the key-holder by email, with your address so they can reply. Their name and email stay private unless they write back.':'This goes to Jarrett by email, with your address so he can reply. His stays private unless he writes back.'}</div>
+    ${KP().anon?'This goes to the key-holder by email, with your address so they can reply. Their name and email stay private unless they write back.':`This goes to ${KP().first} by email, with your address so they can reply. Their email stays private unless they write back.`}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:18px;max-width:1150px">
     <div style="grid-column:1/-1"><span class="lbl">What are you building?</span>${field('k1','An all-ages music night, once a month, in a Park Place warehouse. I have the space and the bands.','A sentence or two')}</div>
     <div><span class="lbl">Where are you stuck?</span>${field('k2','A pitch deck that gets sponsors to say yes','Pick or describe it')}</div>
@@ -491,13 +498,13 @@ V.m4=()=>{meM();return `<div class="screen" style="padding-top:28px">
     <div><span class="lbl">Your email</span>${field('k5','maya.t@gmail.com','you@example.com')}</div>
   </div>
   <p class="hint" style="margin-top:14px">Knocks are for creators 18 and up. Key-holders help as neighbors, not hired professionals, and can say no to any knock.</p>
-  <div class="nav"><span class="btn ghost" data-person="jarrett">Back</span><span class="count">You have 2 knocks open at a time</span><div class="r"><span class="btn coral" data-go="m5">Send my knock</span></div></div></div>`};
+  <div class="nav"><span class="btn ghost" data-person="${S.kto}">Back</span><span class="count">${S.knocked.length} of 2 knocks open</span><div class="r"><span class="btn coral" data-send>Send my knock</span></div></div></div>`};
 V.m5=()=>{meM();return `<div class="screen" style="padding-top:90px;text-align:center">
   <div style="display:inline-block;transform:rotate(-3deg);background:var(--coral);color:var(--ink);font:900 30px/1 var(--hd);text-transform:uppercase;padding:14px 22px 10px;box-shadow:4px 4px 0 var(--ink)">Knock, knock.</div>
-  <h1 class="h1" style="font-size:50px;margin-top:26px">${S.hide?'Sent.':'Sent to Jarrett.'} <i>Hang tight.</i></h1>
-  <p class="sub" style="margin:14px auto 0;font-size:18px">${S.hide?"They have a week to answer. If they can't help, we'll send it to the next person who's run your maze.":"He has a week to answer. If he can't help, we'll send it to the next person who's run your maze."}</p>
-  <div style="margin-top:36px;display:flex;gap:12px;justify-content:center"><span class="btn soft" data-go="m3">Back to results</span></div></div>
-  ${cue("Meanwhile, in Jarrett's inbox",'data-act="3"')}`};
+  <h1 class="h1" style="font-size:50px;margin-top:26px">${KP().anon?'Sent.':`Sent to ${KP().first}.`} <i>Hang tight.</i></h1>
+  <p class="sub" style="margin:14px auto 0;font-size:18px">They have a week to answer. If they can't help, we'll pass it to the next person who's run your maze. ${S.knocked.length<2?'Want a second opinion? You can knock on one more key-holder while you wait.':"That's 2 of 2 knocks open. You can knock again when someone answers."}</p>
+  <div style="margin-top:36px;display:flex;gap:12px;justify-content:center"><span class="btn ${S.knocked.length<2?'coral':'soft'}" data-go="m3">Back to my matches</span></div></div>
+  ${S.knocked.includes('jarrett')?cue("Meanwhile, in Jarrett's inbox",'data-act="3"'):''}`};
 
 /* Act 3 */
 V.i1=()=>{meJ();const n=J().doors;const used=S.replied?1:0;return `<div class="screen" style="padding:0">
@@ -551,19 +558,22 @@ function go(v,a){cur=v;arg=a;app.innerHTML=(V[v])(a);try{localStorage.setItem('f
 function rerender(){app.innerHTML=V[cur](arg);const sc=app.querySelector('.screen');if(sc)sc.style.animation='none'}
 function act(n){if(n==1){go('b1')}if(n==2){go('m1')}if(n==3){S.replied=false;go('i1')}}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-hide],[data-addlang],[data-import],[data-share],[data-join],[data-addown],[data-offtog],[data-edit],[data-day],[data-mon],[data-yearly],[data-go],[data-act],[data-reset],[data-pick],[data-doors],[data-tog],[data-fill],[data-person],[data-publish],[data-reply]');if(!t)return;
+  const t=e.target.closest('[data-addopen],[data-addok],[data-addcancel],[data-knock],[data-send],[data-hide],[data-addlang],[data-import],[data-share],[data-join],[data-addown],[data-offtog],[data-edit],[data-day],[data-mon],[data-yearly],[data-go],[data-act],[data-reset],[data-pick],[data-doors],[data-tog],[data-fill],[data-person],[data-publish],[data-reply]');if(!t)return;
   if(t.hasAttribute('data-offtog')){S.off.on=!S.off.on;rerender();return}
   if(t.dataset.edit){S.off.edit=t.dataset.edit;S.off.view=new Date(S.off[t.dataset.edit].getFullYear(),S.off[t.dataset.edit].getMonth(),1);rerender();return}
   if(t.dataset.mon){const v=S.off.view;S.off.view=new Date(v.getFullYear(),v.getMonth()+ +t.dataset.mon,1);rerender();return}
   if(t.hasAttribute('data-yearly')){S.off.yearly=!S.off.yearly;rerender();return}
   if(t.dataset.day){const [y,m,d]=t.dataset.day.split('-').map(Number),dt=new Date(y,m,d),o=S.off;
     if(o.edit==='from'){o.from=dt;if(o.to<dt)o.to=dt;o.edit='to'}else{if(dt<o.from){o.from=dt}else{o.to=dt;o.edit='from'}}rerender();return}
+  if(t.dataset.addopen){S.adding=t.dataset.addopen;rerender();const i=app.querySelector('.addin');if(i)i.focus();return}
+  if(t.hasAttribute('data-addcancel')){S.adding='';rerender();return}
+  if(t.dataset.addok){commitAdd();return}
+  if(t.dataset.knock){S.kto=t.dataset.knock;go('m4');return}
+  if(t.hasAttribute('data-send')){if(!S.knocked.includes(S.kto))S.knocked.push(S.kto);go('m5');return}
   if(t.hasAttribute('data-hide')){S.hide=!S.hide;rerender();return}
-  if(t.hasAttribute('data-addlang')){if(S.langx.length<3){const l=MORE_LANGS[S.langx.length];S.langx.push(l);S.langs.push(l);rerender()}return}
   if(t.hasAttribute('data-import')){MH.forEach(([y,w,r],i)=>{S._f['mhy'+i]=y;S._f['mhw'+i]=w;S._f['mhr'+i]=r});rerender();return}
   if(t.hasAttribute('data-share')){S.shared=true;rerender();return}
   if(t.dataset.join!==undefined){const i=+t.dataset.join,a=S.joined,k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);rerender();return}
-  if(t.hasAttribute('data-addown')){if(S.own.length<3){S.own.push(OWN[S.own.length]);rerender()}return}
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.dataset.act){act(+t.dataset.act);return}
   if(t.hasAttribute('data-reset')){reset();S._f={};go('home');return}
@@ -583,7 +593,13 @@ function fill(el){const key=el.dataset.fill,full=el.dataset.text;if(S._f[key]===
   el.classList.remove('empty');el.classList.add('typing');let i=0;el.textContent='';
   const step=Math.max(1,Math.round(full.length/45));
   const tick=()=>{i=Math.min(full.length,i+step);el.textContent=full.slice(0,i);if(i<full.length){setTimeout(tick,18)}else{el.classList.remove('typing');S._f[key]=full;if(BASICS[key])S.basics[key]=full}};tick();}
-document.addEventListener('keydown',e=>{if(e.target.isContentEditable)return;
+function commitAdd(){const i=app.querySelector('.addin');const v=(i&&i.value||'').trim().replace(/\s+/g,' ');const k=S.adding;
+  if(v){const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+    if(k==='care'&&S.own.length<3&&!S.own.includes(cap(v)))S.own.push(cap(v));
+    if(k==='lang'&&S.langx.length<3){const l=cap(v);if(![...LANGS,...S.langx].includes(l)){S.langx.push(l)}if(!S.langs.includes(l))S.langs.push(l)}}
+  S.adding='';rerender()}
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('addin')){if(e.key==='Enter'){e.preventDefault();commitAdd()}if(e.key==='Escape'){S.adding='';rerender()}return}
+  if(e.target.isContentEditable||e.target.tagName==='INPUT')return;
   if(e.key==='0')go('home');if(e.key==='1')act(1);if(e.key==='2')act(2);if(e.key==='3')act(3);if(e.key==='4')go('proj');if(e.key==='r'||e.key==='R'){reset();S._f={};go('home')}});
 function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);document.documentElement.style.setProperty('--s',s.toFixed(4))}
 addEventListener('resize',fit);fit();
