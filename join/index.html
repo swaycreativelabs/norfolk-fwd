@@ -134,11 +134,11 @@ let me = null, row = null, langsExtra = [], careOwn = [], mh = [];
 function showSignin(){ $('#hdr').innerHTML = header('Key-holders'); $('#signin').hidden = false; $('#profile').hidden = true; }
 
 function statusCopy(s){
-  if (!row) return ['New key-holder profile', "Fill in what you can and save. A council member will take a quick look, then your profile goes live. You can change anything later."];
+  if (!row) return ['New key-holder profile', "Fill in what you can and save. You can change anything later."];
   if (s === 'approved') return ['Your profile is live', 'Creators can find you. Change anything, any time, and hit save.'];
-  if (s === 'declined') return ['Profile on hold', "The council had a question about your profile. Check your email, or reply to any Norfolk FWD email and we'll sort it out."];
+  if (s === 'declined') return ['Profile on hold', "We have a quick question about your profile. We'll be in touch."];
   if (s === 'paused') return ['Profile paused', "Your profile is hidden for now. Save any changes and we'll bring it back."];
-  return ['Waiting on a quick look', 'Thanks. A council member will take a look soon, usually within a few days. You can keep editing while you wait.'];
+  return ['Almost live', 'Saved. Your profile goes live soon. You can keep editing in the meantime.'];
 }
 
 function renderLangs(sel){ $('#langs').innerHTML = chipButtons('langs', [...L.LANGS, ...langsExtra], sel) + (langsExtra.length < 3 ? '<span id="langAdd"></span>' : '');
@@ -202,7 +202,7 @@ function collect(){
 $('#profile').addEventListener('submit', async e => {
   e.preventDefault();
   const v = collect();
-  if (!v.full_name) { notice(msg, 'Just your name, so the council knows who you are.', true); $('#full_name').focus(); return; }
+  if (!v.full_name) { notice(msg, 'Just your name, so we know who you are.', true); $('#full_name').focus(); return; }
   if (!v.mazes.length) { notice(msg, "Pick at least one maze you've run. That's what we match on first.", true); $('#mazes').scrollIntoView({behavior:'smooth', block:'center'}); return; }
   if (v.away_from && v.away_to && v.away_to < v.away_from) { notice(msg, 'Your "back" date is before your "from" date.', true); return; }
   if (preview || !db) { notice(msg, 'Preview only: nothing was saved.'); return; }
@@ -214,7 +214,7 @@ $('#profile').addEventListener('submit', async e => {
   const first = !row; row = data;
   $('#saveMsg').textContent = 'Saved ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
   const [lab, lede] = statusCopy(row.status); $('#statusLabel').textContent = lab; $('#statusLede').textContent = lede;
-  notice(msg, first ? "You're in. A council member will take a quick look, then your profile goes live." : 'Saved.');
+  notice(msg, first ? "Saved. Your profile goes live soon." : 'Saved.');
   window.scrollTo({top:0, behavior:'smooth'});
 });
 
