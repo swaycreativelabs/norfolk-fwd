@@ -6,9 +6,18 @@
 //   RESEND_API_KEY   from resend.com, with norfolkfwd.com verified
 //   KNOCK_FROM       optional, default "Norfolk FWD <knock@norfolkfwd.com>"
 //   CREATOR_DOOR_OPEN  "true" to accept knocks; anything else refuses them (pre-launch)
-// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided automatically.
+// SUPABASE_URL and the server key (SUPABASE_SECRET_KEYS or SUPABASE_SERVICE_ROLE_KEY) are provided automatically.
+// Deploy with "Verify JWT" OFF: the site calls it with the publishable key, which is not a JWT.
+// The door switch, honeypot and per-email limits guard it.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
+
+// Server-only key: new-style secret key if the project has one, else the legacy service_role key.
+function serverKey(): string {
+  const keys = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (keys) { try { const k = JSON.parse(keys); if (k.default) return k.default; } catch { /* fall through */ } }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -47,7 +56,7 @@ Deno.serve(async (req) => {
     return json({ error: "That email doesn't look right." }, 400);
   if (b.age_ok !== true) return json({ error: "Knocks are for creators 18 and up." }, 400);
 
-  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, serverKey());
 
   // The key-holder must be approved, not away, and have a door left this month.
   const { data: kh } = await db.from("public_profiles").select("*").eq("id", knock.keyholder_id).maybeSingle();

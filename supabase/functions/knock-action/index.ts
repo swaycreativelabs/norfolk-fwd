@@ -7,6 +7,13 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+// Server-only key: new-style secret key if the project has one, else the legacy service_role key.
+function serverKey(): string {
+  const keys = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (keys) { try { const k = JSON.parse(keys); if (k.default) return k.default; } catch { /* fall through */ } }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+
 const SITE = Deno.env.get("SITE_URL") ?? "https://norfolkfwd.com";
 const FROM = Deno.env.get("KNOCK_FROM") ?? "Norfolk FWD <knock@norfolkfwd.com>";
 const STATUS: Record<string, string> = { reply: "replied", pass: "passed", decline: "declined" };
@@ -23,7 +30,7 @@ Deno.serve(async (req) => {
   const go = (q: string) => Response.redirect(`${SITE}/knock/?${q}`, 303);
   if (!uuid.test(id) || !uuid.test(token)) return info ? new Response("{}", { status: 400, headers: CORS }) : go("result=invalid");
 
-  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, serverKey());
   const { data: k } = await db.from("knocks")
     .select("id,status,action_token,creator_name,creator_email,stuck,keyholder_id").eq("id", id).maybeSingle();
   if (!k || k.action_token !== token) return info ? new Response("{}", { status: 404, headers: CORS }) : go("result=invalid");
