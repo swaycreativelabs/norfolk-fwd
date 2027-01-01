@@ -9,7 +9,7 @@
 <meta property="og:description" content="Five minutes to sign up. A call or two a year.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Gochi+Hand&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="/assets/fwd.css?v=6">
+<link rel="stylesheet" href="/assets/fwd.css?v=7">
 </head>
 <body>
 <div id="hdr"></div>
@@ -34,11 +34,25 @@
     <p class="hint" style="margin-top:18px">Already on the list? <a href="/signin/">Sign in</a> to update your profile.</p>
   </section>
 
+  <!-- After the first save -->
+  <section id="done" hidden style="max-width:720px">
+    <div class="hero">
+      <p class="label">You're in</p>
+      <h1>You're <em>on the list.</em></h1>
+      <p class="lede">Your profile goes live soon. When a creator gets stuck on something you've been through, they'll knock by email at <b id="doneEmail"></b>, and you decide whether to open the door.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+        <button type="button" class="btn coral" id="editAgain">Edit my profile</button>
+        <a class="btn ghost" href="/">Back to the homepage</a>
+      </div>
+      <p class="hint" style="margin-top:28px">Know someone who's been through the red tape? Send them to <b>norfolkfwd.com/join</b>.</p>
+    </div>
+  </section>
+
   <!-- Signed in: the profile -->
   <form id="profile" hidden novalidate>
     <div class="hero" style="padding-bottom:0">
       <p class="label" id="statusLabel">Your key-holder profile</p>
-      <h1>First, <em>who's</em> holding the keys?</h1>
+      <h1 id="profH1">First, <em>who's</em> holding the keys?</h1>
       <p class="lede" id="statusLede"></p>
     </div>
 
@@ -120,9 +134,9 @@
 <footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/config.js?v=6"></script>
-<script src="/assets/lists.js?v=6"></script>
-<script src="/assets/fwd.js?v=6"></script>
+<script src="/assets/config.js?v=7"></script>
+<script src="/assets/lists.js?v=7"></script>
+<script src="/assets/fwd.js?v=7"></script>
 <script>
 (function(){
 const {db, ready, esc, $, $$, chipButtons, groupsHTML, picked, addOwn, header, notice} = FWD;
@@ -138,7 +152,7 @@ function statusCopy(s){
   if (s === 'approved') return ['Your profile is live', 'Creators can find you. Change anything, any time, and hit save.'];
   if (s === 'declined') return ['Profile on hold', "We have a quick question about your profile. We'll be in touch."];
   if (s === 'paused') return ['Profile paused', "Your profile is hidden for now. Save any changes and we'll bring it back."];
-  return ['Almost live', 'Saved. Your profile goes live soon. You can keep editing in the meantime.'];
+  return ['Almost live', 'Your profile goes live soon. Change anything and hit save.'];
 }
 
 function renderBeen(sel){ $('#been').innerHTML = chipButtons('been', [...L.BEEN, ...beenExtra], sel) + (beenExtra.length < 2 ? '<span id="beenAdd"></span>' : '');
@@ -180,8 +194,10 @@ function fill(r){
   $('#awayOn').checked = !!(r.away_from && r.away_to); syncAway();
   $('#away_from').value = r.away_from || ''; $('#away_to').value = r.away_to || ''; $('#away_yearly').checked = !!r.away_yearly;
   mh = Array.isArray(r.made_happen) ? r.made_happen.map(x => ({year:x.year||'',what:x.what||'',role:x.role||''})) : []; renderMH();
-  const [lab, lede] = statusCopy(r.status); $('#statusLabel').textContent = lab; $('#statusLede').textContent = lede;
+  setStatus(r.status);
 }
+function setStatus(st){ const [lab, lede] = statusCopy(st); $('#statusLabel').textContent = lab; $('#statusLede').textContent = lede;
+  $('#profH1').innerHTML = row ? 'Your <em>profile</em>' : "First, <em>who's</em> holding the keys?"; }
 function syncHide(){ $('#hideText').textContent = $('#hide_name').checked ? 'Name hidden. Creators see your experience; your name goes out only when you reply.' : 'Shown as first name, last initial. Hide my name until I answer a knock'; }
 function syncAway(){ const on = $('#awayOn').checked; $('#awayDates').hidden = !on; $('#awayYearlyRow').hidden = !on; }
 $('#hide_name').onchange = syncHide; $('#awayOn').onchange = syncAway;
@@ -215,9 +231,8 @@ $('#profile').addEventListener('submit', async e => {
   try { await db.rpc('set_updates_opt_in', { ok: $('#updates_ok').checked, display_name: v.full_name }); } catch (e) { /* updates opt-in is best-effort */ }
   const first = !row; row = data;
   $('#saveMsg').textContent = 'Saved ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
-  const [lab, lede] = statusCopy(row.status); $('#statusLabel').textContent = lab; $('#statusLede').textContent = lede;
-  notice(msg, first ? "Saved. Your profile goes live soon." : 'Saved.');
-  window.scrollTo({top:0, behavior:'smooth'});
+  setStatus(row.status); notice(msg, '');
+  if (first) { $('#doneEmail').textContent = me.email || 'your email'; $('#profile').hidden = true; $('#done').hidden = false; window.scrollTo({top:0}); }
 });
 
 $('#signinForm').addEventListener('submit', async e => {
@@ -232,6 +247,7 @@ $('#signinForm').addEventListener('submit', async e => {
   else notice(msg, 'Check your email for a sign-in link from Norfolk FWD. It works once and expires in an hour.');
 });
 
+$('#editAgain').onclick = () => { $('#done').hidden = true; $('#profile').hidden = false; window.scrollTo({top:0}); };
 $('#signout').onclick = async e => { e.preventDefault(); if (db) await db.auth.signOut(); location.href = '/join/'; };
 
 async function showProfile(user){
