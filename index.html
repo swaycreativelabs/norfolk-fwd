@@ -9,7 +9,7 @@
 <meta property="og:description" content="People who've done it, on call for people about to.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="/assets/fwd.css?v=3">
+<link rel="stylesheet" href="/assets/fwd.css?v=4">
 <style>
 .doors2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:38px}
 .door{position:relative;border-radius:6px;padding:30px 30px 28px;text-decoration:none;display:block;transition:transform .18s}
@@ -29,7 +29,7 @@
   <section class="hero" style="padding-top:56px">
     <p class="label">For anyone building something in Norfolk</p>
     <h1 style="font-size:clamp(44px,8vw,76px);max-width:900px">People who've done it, <em>on&nbsp;call</em> for people about to.</h1>
-    <p class="lede">Ask once. Someone who's been through it gets back to you within a week.</p>
+    <p class="lede">Tell us where you're stuck. We'll help you find someone who's been there.</p>
     <div class="doors2">
       <a class="door d1" href="/join/"><span class="sticker">Get involved</span>
         <p class="label">Key-holders</p><h3>I can help</h3>
@@ -38,13 +38,13 @@
         <p class="label">Gate-crashers</p><h3>I'm working on something</h3>
         <p id="d2p">Tell us what you're building and where you're stuck. We'll find who's been there. Key-holders with a project of their own can knock too.</p></a>
     </div>
-    <div class="more"><a href="/deck/">Why we're doing this ↗</a><a href="/demo/">See how it works ↗</a></div>
   </section>
 </main>
 <footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
-<script src="/assets/config.js?v=3"></script>
-<script src="/assets/lists.js?v=3"></script>
-<script src="/assets/fwd.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/config.js?v=4"></script>
+<script src="/assets/lists.js?v=4"></script>
+<script src="/assets/fwd.js?v=4"></script>
 <script>
 FWD.$('#hdr').innerHTML = FWD.header('Directory');
 if (!FWD.C.CREATOR_DOOR_OPEN) {

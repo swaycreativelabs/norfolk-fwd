@@ -27,6 +27,15 @@
     b.dispatchEvent(new CustomEvent("chipchange", { bubbles: true }));
   });
 
+  // Sign out from the top bar, on any page.
+  document.addEventListener("click", async (e) => {
+    const a = e.target.closest("[data-signout]");
+    if (!a) return;
+    e.preventDefault();
+    if (db) await db.auth.signOut();
+    location.href = "/";
+  });
+
   // "+ Add your own" that turns into a text box. onAdd(value) returns false to refuse.
   function addOwn(container, label, placeholder, onAdd) {
     const open = () => {
@@ -46,9 +55,11 @@
   const sessionP = db ? db.auth.getSession().then(({ data }) => data.session).catch(() => null) : Promise.resolve(null);
   function header(tag, right = "") {
     const acct = !right && tag !== "Council";
-    if (acct) queueMicrotask(async () => {
+    if (tag !== "Council") queueMicrotask(async () => {
       const s = await sessionP;
-      if (s) $$("[data-acct]").forEach((a) => { a.textContent = "My profile"; a.href = "/join/"; });
+      if (!s) return;
+      $$("[data-acct]").forEach((a) => { a.textContent = "My profile"; a.href = "/join/"; });
+      $$("header.top .who").forEach((w) => { if (!w.querySelector("[data-signout]")) w.insertAdjacentHTML("beforeend", `<a class="acct out" href="#" data-signout>Sign out</a>`); });
     });
     const r = acct ? `<a class="acct" data-acct href="/signin/">Sign in</a>` : right;
     return `<header class="top"><div class="wrap"><a class="brand" href="/"><b>Norfolk</b><span class="fwd"><i>F</i><i>W</i><i>D</i></span></a><span class="tagx">${esc(tag)}</span><div class="who">${r}</div></div></header>`;

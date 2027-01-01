@@ -91,3 +91,5 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding:26px 0 40px;font:
 
 .acct{color:var(--ink);text-decoration:none;border:2px solid var(--ink);padding:7px 12px 6px;border-radius:4px;background:var(--card)}
 .acct:hover{background:var(--salmon)}
+.acct.out{background:var(--ink);color:var(--paper)}
+.acct.out:hover{background:var(--salmon);color:var(--ink)}
