@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Norfolk FWD · Council</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Londrina+Solid:wght@900&display=swap">
+<link rel="stylesheet" href="/assets/fwd.css">
+<style>
+.row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.meta{font-size:14px;color:var(--muted)}
+.pill{font:600 12px/1 var(--lb);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px 4px;border-radius:3px;background:var(--paper)}
+.pill.pending{background:var(--salmon-l);color:var(--salmon-deep)}.pill.approved{background:var(--teal-l);color:var(--teal-deep)}
+.acts{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.tabs{display:flex;gap:10px;margin-top:10px}
+.tabs button{font:600 14px/1 var(--lb);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px 8px;border:2px solid var(--ink);border-radius:3px;background:var(--card);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media (max-width:720px){.row{grid-template-columns:1fr}.acts{flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="hdr"></div>
+<main class="wrap">
+  <div class="hero"><p class="label">Founding council</p><h1>Who's <em>coming in?</em></h1>
+    <p class="lede">A quick look, not a gate. Approve anyone who's real and here to help. Decline only what's clearly spam or not a fit, and add a note so the next council member knows why.</p></div>
+  <div id="msg"></div>
+  <section id="signin" hidden class="card">
+    <form id="signinForm"><div class="q" style="margin-top:0"><label for="email">Council member email</label><input type="email" id="email" required autocomplete="email"></div>
+      <div style="margin-top:16px"><button class="btn coral" type="submit">Email me a sign-in link</button></div></form>
+  </section>
+  <section id="queue" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+  </section>
+</main>
+<footer><div class="wrap">Norfolk FWD · Council</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/lists.js"></script>
+<script src="/assets/fwd.js"></script>
+<script>
+(function(){
+const {db, ready, esc, $, $$, header, notice} = FWD;
+const msg = $('#msg'); let rows = [], tab = 'pending';
+const ro = (key, list) => (list||[]).length ? `<div class="chips k-${key}" style="margin-top:6px">${list.map(t=>`<span class="chip ro">${esc(t)}</span>`).join('')}</div>` : '';
+function render(){
+  const counts = {pending:0, approved:0, declined:0};
+  rows.forEach(r => counts[r.status] = (counts[r.status]||0) + 1);
+  $('#tabs').innerHTML = ['pending','approved','declined'].map(t => `<button type="button" data-tab="${t}" aria-pressed="${t===tab}">${t} (${counts[t]||0})</button>`).join('');
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+  const list = rows.filter(r => r.status === tab);
+  $('#list').innerHTML = list.length ? list.map(r => `<div class="card"><div class="row"><div>
+      <p style="font:900 24px/1 var(--hd);text-transform:uppercase">${esc(r.full_name)} <span class="pill ${r.status}">${r.status}</span></p>
+      <p class="meta" style="margin-top:6px">${esc(r.email)} · signed up ${new Date(r.created_at).toLocaleDateString()}${r.reviewer ? ` · reviewed by ${esc(r.reviewer)}` : ''}</p>
+      ${r.line ? `<p style="margin-top:10px">${esc(r.line)}</p>` : ''}
+      ${r.into_text ? `<p class="meta">Into: ${esc(r.into_text)}</p>` : ''}
+      ${ro('skills', r.skills)}${ro('mazes', r.mazes)}${ro('industries', r.industries)}
+      ${(r.made_happen||[]).length ? `<p class="meta" style="margin-top:10px">${r.made_happen.map(m => esc([m.year, m.what, m.role].filter(Boolean).join(' · '))).join('<br>')}</p>` : ''}
+    </div><div class="acts">
+      ${r.status !== 'approved' ? `<button class="btn coral sm" data-act="approved" data-id="${r.id}">Approve</button>` : ''}
+      ${r.status !== 'declined' ? `<button class="btn ghost sm" data-act="declined" data-id="${r.id}">Decline</button>` : ''}
+      ${r.status !== 'pending' ? `<button class="btn ghost sm" data-act="pending" data-id="${r.id}">Back to pending</button>` : ''}
+    </div></div></div>`).join('') : `<div class="card"><p class="meta">Nothing here.</p></div>`;
+  $$('[data-act]').forEach(b => b.onclick = async () => {
+    let note = null;
+    if (b.dataset.act === 'declined') { note = prompt('A short note for the rest of the council (why decline?)') ; if (note === null) return; }
+    b.disabled = true;
+    const { error } = await db.rpc('review_keyholder', { target: b.dataset.id, decision: b.dataset.act, note });
+    if (error) { notice(msg, "That didn't save: " + esc(error.message), true); b.disabled = false; return; }
+    notice(msg, b.dataset.act === 'approved' ? 'Approved. Their profile is live.' : 'Saved.'); load();
+  });
+}
+async function load(){
+  const { data, error } = await db.rpc('council_queue');
+  if (error) { $('#queue').hidden = true; notice(msg, "This page is for council members. If you should have access, ask Jarrett to add you.", true); return; }
+  rows = data || []; $('#queue').hidden = false; render();
+}
+async function start(session){
+  if (!session) { $('#hdr').innerHTML = header('Council'); $('#signin').hidden = false; return; }
+  $('#hdr').innerHTML = header('Council', `${esc(session.user.email)} · <a href="#" id="out">Sign out</a>`);
+  $('#out').onclick = async e => { e.preventDefault(); await db.auth.signOut(); location.reload(); };
+  $('#signin').hidden = true; load();
+}
+$('#signinForm').onsubmit = async e => { e.preventDefault();
+  const { error } = await db.auth.signInWithOtp({ email: $('#email').value.trim(), options: { emailRedirectTo: location.origin + '/council/', shouldCreateUser: false } });
+  notice(msg, error ? "We couldn't send a link to that address." : 'Check your email for a sign-in link.', !!error); };
+if (!ready) { $('#hdr').innerHTML = header('Council'); notice(msg, 'The directory is being set up.'); return; }
+db.auth.getSession().then(({data}) => start(data.session));
+db.auth.onAuthStateChange((evt, s) => { if (evt === 'SIGNED_IN') start(s); });
+})();
+</script>
+</body>
+</html>

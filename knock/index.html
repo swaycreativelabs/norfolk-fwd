@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Norfolk FWD · Knock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Londrina+Solid:wght@900&display=swap">
+<link rel="stylesheet" href="/assets/fwd.css">
+<style>.done{text-align:center;padding:80px 0 40px}.stamp{display:inline-block;background:var(--salmon);font:900 30px/1 var(--hd);text-transform:uppercase;padding:14px 22px 10px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}</style>
+</head>
+<body>
+<div id="hdr"></div>
+<main class="wrap"><section class="done">
+  <span class="stamp" id="stamp">Knock, knock.</span>
+  <h1 id="h" style="margin-top:26px"></h1>
+  <p class="lede" id="p" style="margin:16px auto 0"></p>
+  <div id="act" style="margin-top:28px"></div>
+</section></main>
+<footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/lists.js"></script>
+<script src="/assets/fwd.js"></script>
+<script>
+(function(){
+const {C, $, esc, header} = FWD;
+$('#hdr').innerHTML = header('Knock');
+const q = new URLSearchParams(location.search), r = q.get('result');
+const set = (stamp, h, p, act='') => { $('#stamp').textContent = stamp; $('#h').innerHTML = h; $('#p').innerHTML = p; $('#act').innerHTML = act; };
+
+if (r === 'replied') {
+  set("You've got it.", 'One door <em>opened.</em>', 'Opening your email with a reply ready to go…');
+  fetch(`${C.SUPABASE_URL}/functions/v1/knock-action?k=${encodeURIComponent(q.get('k')||'')}&t=${encodeURIComponent(q.get('t')||'')}&info=1`)
+    .then(res => res.ok ? res.json() : Promise.reject())
+    .then(d => {
+      const first = (d.name || '').trim().split(/\s+/)[0] || 'there';
+      const body = `Hi ${first},\n\nGot your knock through Norfolk FWD. `;
+      const href = `mailto:${encodeURIComponent(d.name)}%20%3C${encodeURIComponent(d.email)}%3E?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(body)}`;
+      set("You've got it.", 'One door <em>opened.</em>',
+        `Your reply to ${esc(d.name)} should be open in your email. If it isn't, use the button, or just hit reply on the knock email. What happens next is up to you two.`,
+        `<a class="btn coral" href="${href}">Write to ${esc(first)}</a>
+         <p class="hint" style="margin-top:18px">Using Gmail or Outlook in a browser? Copy their address instead:</p>
+         <p style="margin-top:8px"><code style="font:600 16px var(--bd);background:var(--card);padding:8px 12px;border:1.5px solid var(--line);border-radius:3px">${esc(d.email)}</code>
+         <button class="btn ghost sm" type="button" id="copyEmail" style="margin-left:8px">Copy</button></p>`);
+      const cb = document.getElementById('copyEmail');
+      cb.onclick = () => navigator.clipboard.writeText(d.email).then(() => { cb.textContent = 'Copied'; }).catch(() => { cb.textContent = 'Select and copy'; });
+      // Replace the history entry so Back doesn't reopen the mail app, then open it.
+      history.replaceState(null, '', '/knock/?result=thanks');
+      location.href = href;
+    })
+    .catch(() => set("You've got it.", 'One door <em>opened.</em>', "We've marked it as yours. Hit reply on the knock email to write back. It goes straight to them."));
+} else if (r === 'thanks') {
+  set("You've got it.", 'One door <em>opened.</em>', 'Thanks for opening the door. What happens next is up to you two.');
+} else if (r === 'passed' || r === 'declined') {
+  set('Thanks.', 'Passed <em>along.</em>', "We'll let them know kindly so they can knock on someone else. No door used.");
+} else if (r === 'already') {
+  set('All set.', 'This one\'s <em>handled.</em>', 'Somebody already answered this knock. Nothing else to do.');
+} else {
+  set('Hmm.', 'That link <em>didn\'t work.</em>', 'It may be old or incomplete. Reply to the knock email directly and it will reach the person who knocked.');
+}
+})();
+</script>
+</body>
+</html>

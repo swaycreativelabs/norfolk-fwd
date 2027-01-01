@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norfolk FWD · Become a key-holder</title>
+<meta name="description" content="Put your name and what you know on the Norfolk FWD directory, so a young creator stuck on something you've been through can find you.">
+<meta property="og:title" content="Norfolk FWD · Become a key-holder">
+<meta property="og:description" content="Five minutes to sign up. A call or two a year.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Gochi+Hand&family=Londrina+Solid:wght@900&display=swap">
+<link rel="stylesheet" href="/assets/fwd.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main class="wrap" id="main">
+  <div id="msg"></div>
+
+  <!-- Signed out: email sign-in -->
+  <section id="signin" hidden>
+    <div class="hero">
+      <p class="label">Become a key-holder</p>
+      <h1>You've been through the <em>red tape.</em></h1>
+      <p class="lede">Put your name and what you know on the list. When a young creator gets stuck on something you've been through, they knock, and you decide whether to open the door. Five minutes to sign up, a call or two a year.</p>
+    </div>
+    <div class="card">
+      <form id="signinForm">
+        <div class="q" style="margin-top:0"><label for="email">Your email</label>
+          <input type="email" id="email" autocomplete="email" required placeholder="you@example.com"></div>
+        <p class="hint">We'll email you a sign-in link, no password. Knocks come to this address too. It's never shown on your profile.</p>
+        <div style="margin-top:18px"><button class="btn coral" type="submit" id="sendLink">Email me a sign-in link</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Signed in: the profile -->
+  <form id="profile" hidden novalidate>
+    <div class="hero" style="padding-bottom:0">
+      <p class="label" id="statusLabel">Your key-holder profile</p>
+      <h1>First, <em>who's</em> holding the keys?</h1>
+      <p class="lede" id="statusLede"></p>
+    </div>
+
+    <div class="card">
+      <p class="label"><span class="step">1</span> &nbsp;The basics</p>
+      <div class="two">
+        <div class="q"><label for="full_name">Your name *</label><input type="text" id="full_name" autocomplete="name" required>
+          <label class="tog" style="margin-top:10px"><input type="checkbox" id="hide_name"><span class="sw"></span><span id="hideText">Shown as first name, last initial. Hide my name until I answer a knock</span></label></div>
+        <div class="q"><label for="line">What you do, in a line</label><input type="text" id="line" maxlength="90" placeholder="Your work, in plain words"></div>
+      </div>
+      <div class="q"><label for="into_text">Hello, I'm into…</label><input type="text" id="into_text" maxlength="40" placeholder="Finish the sentence. It goes on your name tag."></div>
+      <div class="q"><span class="ql">Been there as… <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">Optional. Only shown if you pick it. Sometimes the most useful thing you bring is having lived it.</span></span>
+        <div class="chips k-been" id="been"></div></div>
+      <div class="q"><span class="ql">Languages you can help in</span>
+        <div class="chips k-langs" id="langs"></div></div>
+    </div>
+
+    <div class="card">
+      <p class="label"><span class="step">2</span> &nbsp;What you know</p>
+      <h2>What do you <em>know how to do?</em></h2>
+      <p class="hint">Pick every skill you'd be glad to be asked about.</p>
+      <div id="skills"></div>
+    </div>
+
+    <div class="card">
+      <p class="label"><span class="step">3</span> &nbsp;Where you've done it and what you care about</p>
+      <h2>Which <em>worlds</em> have you worked in?</h2>
+      <div class="chips k-industries" id="industries" style="margin-top:14px"></div>
+      <h2 style="margin-top:30px">What would you <em>show up</em> for?</h2>
+      <p class="hint">Nobody gets matched on this. It's how people recognize each other.</p>
+      <div id="care"></div>
+      <div class="chips k-care" id="careOwn" style="margin-top:14px"></div>
+      <p class="hint">Up to three of your own.</p>
+    </div>
+
+    <div class="card">
+      <p class="label"><span class="step">4</span> &nbsp;Mazes you've run</p>
+      <h2>Which <em>red tape</em> could you walk someone through?</h2>
+      <p class="hint">The specific stuff. This is what the directory matches on first, so pick at least one.</p>
+      <div id="mazes"></div>
+    </div>
+
+    <div class="card">
+      <p class="label"><span class="step">5</span> &nbsp;Your time</p>
+      <h2>How many <em>doors</em> can you open a month?</h2>
+      <p class="hint">A door is one yes: a coffee, a call, an intro. Start small. You can always open more.</p>
+      <div class="seg" id="doors" style="margin-top:14px"></div>
+      <div class="q"><span class="ql">How you'll show up</span><div class="chips k-show_up" id="show_up"></div></div>
+      <div class="q"><label class="tog"><input type="checkbox" id="nudge"><span class="sw"></span>Nudge me if a knock waits 3 days</label></div>
+      <div class="q"><label class="tog"><input type="checkbox" id="awayOn"><span class="sw"></span>Take me off the list for a while</label>
+        <div class="two" id="awayDates" hidden style="margin-top:12px">
+          <div><label class="ql" for="away_from">From</label><input type="date" id="away_from"></div>
+          <div><label class="ql" for="away_to">Back</label><input type="date" id="away_to"></div>
+        </div>
+        <label class="tog" id="awayYearlyRow" hidden style="margin-top:10px"><input type="checkbox" id="away_yearly"><span class="sw"></span>Every year</label>
+        <p class="hint">Life gets busy. If a knock sits for 7 days, we'll quietly pass it to the next match so nobody's left waiting.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="label"><span class="step">6</span> &nbsp;Things you've made happen</p>
+      <h2>What have you <em>made happen?</em></h2>
+      <p class="hint">Businesses, events, campaigns, teams, policy changes, and the ones that didn't work. It's how a creator decides whose door to knock on. A few lines is plenty.</p>
+      <div id="mh"></div>
+      <button type="button" class="btn ghost sm" id="mhAdd" style="margin-top:12px">+ Add a line</button>
+    </div>
+
+    <div class="card" style="padding:18px 26px">
+      <label class="tog"><input type="checkbox" id="updates_ok"><span class="sw"></span>Okay to send me occasional Norfolk FWD updates</label>
+    </div>
+
+    <div class="savebar"><div class="wrap">
+      <button class="btn coral" type="submit" id="save">Save my profile</button>
+      <span class="hint" id="saveMsg" style="margin:0"></span>
+      <a href="#" id="signout" style="margin-left:auto;font:600 14px var(--lb);letter-spacing:.08em;text-transform:uppercase">Sign out</a>
+    </div></div>
+  </form>
+</main>
+<footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/lists.js"></script>
+<script src="/assets/fwd.js"></script>
+<script>
+(function(){
+const {db, ready, esc, $, $$, chipButtons, groupsHTML, picked, addOwn, header, notice} = FWD;
+const L = FWD_LISTS;
+const preview = new URLSearchParams(location.search).has('preview');
+const msg = $('#msg');
+let me = null, row = null, langsExtra = [], careOwn = [], mh = [];
+
+function showSignin(){ $('#hdr').innerHTML = header('Key-holders'); $('#signin').hidden = false; $('#profile').hidden = true; }
+
+function statusCopy(s){
+  if (!row) return ['New key-holder profile', "Fill in what you can and save. A council member will take a quick look, then your profile goes live. You can change anything later."];
+  if (s === 'approved') return ['Your profile is live', 'Creators can find you. Change anything, any time, and hit save.'];
+  if (s === 'declined') return ['Profile on hold', "The council had a question about your profile. Check your email, or reply to any Norfolk FWD email and we'll sort it out."];
+  if (s === 'paused') return ['Profile paused', "Your profile is hidden for now. Save any changes and we'll bring it back."];
+  return ['Waiting on a quick look', 'Thanks. A council member will take a look soon, usually within a few days. You can keep editing while you wait.'];
+}
+
+function renderLangs(sel){ $('#langs').innerHTML = chipButtons('langs', [...L.LANGS, ...langsExtra], sel) + (langsExtra.length < 3 ? '<span id="langAdd"></span>' : '');
+  if (langsExtra.length < 3) addOwn($('#langAdd'), '+ Add other', 'Type a language', v => { if (![...L.LANGS, ...langsExtra].includes(v)) langsExtra.push(v); renderLangs([...picked('langs'), v]); }); }
+function renderCareOwn(){ $('#careOwn').innerHTML = careOwn.map((t,i) => `<button type="button" class="chip" aria-pressed="true" data-own="${i}" title="Remove">${esc(t)} ×</button>`).join('') + (careOwn.length < 3 ? '<span id="careAdd"></span>' : '');
+  $$('[data-own]').forEach(b => b.onclick = () => { careOwn.splice(+b.dataset.own, 1); renderCareOwn(); });
+  if (careOwn.length < 3) addOwn($('#careAdd'), '+ Add your own', "Something you'd show up for", v => { if (!careOwn.includes(v)) careOwn.push(v); renderCareOwn(); }); }
+function renderMH(){
+  if (!mh.length) mh = [{year:'',what:'',role:''}];
+  $('#mh').innerHTML = mh.map((r,i) => `<div class="mh">
+    <input type="text" maxlength="9" placeholder="Year" aria-label="Year" value="${esc(r.year)}" data-mh="${i}" data-f="year">
+    <input type="text" maxlength="90" placeholder="A business, event, campaign…" aria-label="What happened" value="${esc(r.what)}" data-mh="${i}" data-f="what">
+    <input class="role" type="text" maxlength="50" placeholder="Your part" aria-label="Your part" value="${esc(r.role)}" data-mh="${i}" data-f="role">
+    <button type="button" class="x" data-mhx="${i}" aria-label="Remove line">×</button></div>`).join('');
+  $$('[data-mh]').forEach(inp => inp.oninput = () => { mh[+inp.dataset.mh][inp.dataset.f] = inp.value; });
+  $$('[data-mhx]').forEach(b => b.onclick = () => { mh.splice(+b.dataset.mhx, 1); renderMH(); });
+  $('#mhAdd').hidden = mh.length >= 6;
+}
+function setDoors(n){ $('#doors').innerHTML = [1,2,3,4].map(k => `<button type="button" aria-pressed="${k===n}" data-d="${k}" aria-label="${k} door${k>1?'s':''} a month">${k}</button>`).join('');
+  $$('#doors button').forEach(b => b.onclick = () => setDoors(+b.dataset.d)); }
+
+function fill(r){
+  r = r || {};
+  $('#full_name').value = r.full_name || '';
+  $('#hide_name').checked = !!r.hide_name; syncHide();
+  $('#line').value = r.line || ''; $('#into_text').value = r.into_text || '';
+  $('#been').innerHTML = chipButtons('been', L.BEEN, r.been || []);
+  langsExtra = (r.langs || []).filter(l => !L.LANGS.includes(l)).slice(0,3); renderLangs(r.langs || []);
+  $('#skills').innerHTML = groupsHTML('skills', L.SKILLS, r.skills || [], L.ORDER.do, 4);
+  $('#industries').innerHTML = chipButtons('industries', L.INDUSTRIES, r.industries || []);
+  $('#care').innerHTML = groupsHTML('care', L.CARE, r.care || [], null, 5);
+  careOwn = (r.care_own || []).slice(0,3); renderCareOwn();
+  $('#mazes').innerHTML = groupsHTML('mazes', L.MAZES, r.mazes || [], L.ORDER.maze, 3);
+  $('#show_up').innerHTML = chipButtons('show_up', L.SHOW_UP, r.show_up || []);
+  setDoors(r.doors || 1);
+  $('#nudge').checked = r.nudge !== false;
+  $('#awayOn').checked = !!(r.away_from && r.away_to); syncAway();
+  $('#away_from').value = r.away_from || ''; $('#away_to').value = r.away_to || ''; $('#away_yearly').checked = !!r.away_yearly;
+  mh = Array.isArray(r.made_happen) ? r.made_happen.map(x => ({year:x.year||'',what:x.what||'',role:x.role||''})) : []; renderMH();
+  const [lab, lede] = statusCopy(r.status); $('#statusLabel').textContent = lab; $('#statusLede').textContent = lede;
+}
+function syncHide(){ $('#hideText').textContent = $('#hide_name').checked ? 'Name hidden. Creators see your experience; your name goes out only when you reply.' : 'Shown as first name, last initial. Hide my name until I answer a knock'; }
+function syncAway(){ const on = $('#awayOn').checked; $('#awayDates').hidden = !on; $('#awayYearlyRow').hidden = !on; }
+$('#hide_name').onchange = syncHide; $('#awayOn').onchange = syncAway;
+$('#mhAdd').onclick = () => { mh.push({year:'',what:'',role:''}); renderMH(); };
+
+function collect(){
+  const away = $('#awayOn').checked;
+  return {
+    full_name: $('#full_name').value.trim(), hide_name: $('#hide_name').checked,
+    line: $('#line').value.trim() || null, into_text: $('#into_text').value.trim() || null,
+    been: picked('been'), langs: picked('langs'), skills: picked('skills'), industries: picked('industries'),
+    care: picked('care'), care_own: careOwn, mazes: picked('mazes'), show_up: picked('show_up'),
+    doors: +($('#doors [aria-pressed=true]')?.dataset.d || 1), nudge: $('#nudge').checked,
+    away_from: away ? ($('#away_from').value || null) : null, away_to: away ? ($('#away_to').value || null) : null,
+    away_yearly: away && $('#away_yearly').checked,
+    made_happen: mh.filter(r => r.what.trim()).map(r => ({year:r.year.trim(), what:r.what.trim(), role:r.role.trim()}))
+  };
+}
+
+$('#profile').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = collect();
+  if (!v.full_name) { notice(msg, 'Just your name, so the council knows who you are.', true); $('#full_name').focus(); return; }
+  if (!v.mazes.length) { notice(msg, "Pick at least one maze you've run. That's what we match on first.", true); $('#mazes').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  if (v.away_from && v.away_to && v.away_to < v.away_from) { notice(msg, 'Your "back" date is before your "from" date.', true); return; }
+  if (preview || !db) { notice(msg, 'Preview only: nothing was saved.'); return; }
+  $('#save').disabled = true; $('#saveMsg').textContent = 'Saving…';
+  const { data, error } = await db.from('keyholders').upsert({ id: me.id, ...v }).select().single();
+  $('#save').disabled = false;
+  if (error) { $('#saveMsg').textContent = ''; notice(msg, "That didn't save. Check your connection and try again. (" + esc(error.message) + ')', true); return; }
+  await db.rpc('set_updates_opt_in', { ok: $('#updates_ok').checked, display_name: v.full_name }).catch(() => {});
+  const first = !row; row = data;
+  $('#saveMsg').textContent = 'Saved ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+  const [lab, lede] = statusCopy(row.status); $('#statusLabel').textContent = lab; $('#statusLede').textContent = lede;
+  notice(msg, first ? "You're in. A council member will take a quick look, then your profile goes live." : 'Saved.');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+$('#signinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { notice(msg, "That email doesn't look right.", true); return; }
+  if (!db) { notice(msg, 'The directory is being set up. Check back soon.', true); return; }
+  $('#sendLink').disabled = true;
+  const { error } = await db.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/join/' } });
+  $('#sendLink').disabled = false;
+  if (error) notice(msg, "We couldn't send the link. Try again in a minute. (" + esc(error.message) + ')', true);
+  else notice(msg, 'Check your email for a sign-in link from Norfolk FWD. It works once and expires in an hour.');
+});
+
+$('#signout').onclick = async e => { e.preventDefault(); if (db) await db.auth.signOut(); location.href = '/join/'; };
+
+async function showProfile(user){
+  me = user;
+  $('#hdr').innerHTML = header('Key-holders', preview ? 'Preview' : esc(user.email));
+  $('#signin').hidden = true; $('#profile').hidden = false;
+  if (db && !preview) { const { data } = await db.from('keyholders').select('*').eq('id', user.id).maybeSingle(); row = data; }
+  fill(row);
+  if (db && !preview && row) { const { data: ok } = await db.rpc('my_updates_opt_in'); $('#updates_ok').checked = !!ok; } else $('#updates_ok').checked = true;
+}
+
+if (preview) { showProfile({ id: 'preview', email: 'preview' }); return; }
+if (!ready) { showSignin(); notice(msg, 'The directory is being set up. Check back soon.'); return; }
+db.auth.getSession().then(({ data }) => data.session ? showProfile(data.session.user) : showSignin());
+db.auth.onAuthStateChange((evt, session) => { if (evt === 'SIGNED_IN' && session && !me) showProfile(session.user); });
+})();
+</script>
+</body>
+</html>
