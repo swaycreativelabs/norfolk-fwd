@@ -207,3 +207,10 @@ create policy "footer: anyone can join" on public.mailing_list for insert to ano
   with check (role = 'other' and source = 'footer' and unsubscribed_at is null
               and email = lower(email) and email ~ '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$' and length(email) <= 160);
 grant insert (email, name, role, source) on public.mailing_list to anon, authenticated;
+
+-- 11. Explicit table access (this project doesn't grant new tables to the API automatically).
+--     Row-level security above still decides which rows each role can touch.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update on public.keyholders to authenticated;
+grant all on public.keyholders, public.knocks, public.council, public.mailing_list to service_role;
+grant select on public.public_profiles to service_role;
