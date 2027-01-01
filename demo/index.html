@@ -371,7 +371,7 @@ V.b5=()=>{meJ();const n=S.doors;return `<div class="screen dense">${steps(5,7)}
       <div class="tog ${S.remind?'on':''}" data-tog="remind"><span class="sw"></span>Nudge me if a knock waits 3 days</div>
       <div class="tog ${S.off.on?'on':''}" data-offtog><span class="sw"></span>Take me off the list for a while</div>
       ${S.off.on?offPicker():''}
-      ${S.off.on?'':'<p class="hint" style="margin:0">Life gets busy. If a knock sits for 7 days, we\'ll quietly pass it to the next match so nobody\'s left waiting.</p>'}
+      ${S.off.on?'':'<p class="hint" style="margin:0">Life gets busy. If you can\'t take a knock, hit Pass and we\'ll kindly let them know, so they can try someone else.</p>'}
     </div>
   </div>
   <div class="nav"><span class="btn ghost" data-go="b4">Back</span><div class="r"><span class="btn" data-go="b5b">Next: what you've made happen →</span></div></div></div>`};
@@ -428,7 +428,7 @@ function offPicker(){const o=S.off,v=o.view,y=v.getFullYear(),m=v.getMonth();
       <span class="pill ${o.edit==='from'?'on':''}" data-edit="from"><small>From</small>${fmt(o.from)}</span><span style="font:900 18px/1 var(--hd);color:var(--faint)">→</span>
       <span class="pill ${o.edit==='to'?'on':''}" data-edit="to"><small>Back</small>${fmt(o.to)}</span>
       <span class="tog ${o.yearly?'on':''}" data-yearly style="margin-left:auto;font-size:13px"><span class="sw"></span>Every year</span></div>
-    <p class="hint" style="margin:0;font-size:12px">While you're away, knocks skip you and go to the next match.</p>
+    <p class="hint" style="margin:0;font-size:12px">While you're away, you won't show up in anyone's matches.</p>
     <div class="cal"><div class="calhd"><span data-mon="-1">‹</span><b>${MON[m]} ${y}</b><span data-mon="1">›</span></div>
       <div class="calgrid">${['S','M','T','W','T','F','S'].map(x=>`<i>${x}</i>`).join('')}${cells}</div></div></div>`}
 const jarrett=()=>{const j=J();return {id:'jarrett',n:S.hide?'A key-holder':'Jarrett B.',ini:S.hide?'KH':'JB',r:S.basics.line||'Agency co-founder and creative director',av:'',into:S.basics.into||"telling Norfolk's story",
@@ -502,7 +502,7 @@ V.m4=()=>{meM();return `<div class="screen" style="padding-top:28px">
 V.m5=()=>{meM();return `<div class="screen" style="padding-top:90px;text-align:center">
   <div style="display:inline-block;transform:rotate(-3deg);background:var(--coral);color:var(--ink);font:900 30px/1 var(--hd);text-transform:uppercase;padding:14px 22px 10px;box-shadow:4px 4px 0 var(--ink)">Knock, knock.</div>
   <h1 class="h1" style="font-size:50px;margin-top:26px">${KP().anon?'Sent.':`Sent to ${KP().first}.`} <i>Hang tight.</i></h1>
-  <p class="sub" style="margin:14px auto 0;font-size:18px">They have a week to answer. If they can't help, we'll pass it to the next person who's run your maze. ${S.knocked.length<2?'Want a second opinion? You can knock on one more key-holder while you wait.':"That's 2 of 2 knocks open. You can knock again when someone answers."}</p>
+  <p class="sub" style="margin:14px auto 0;font-size:18px">Key-holders answer when they can. If they pass, we'll let you know so you can knock on someone else. ${S.knocked.length<2?'Want a second opinion? You can knock on one more key-holder while you wait.':"That's 2 of 2 knocks open. You can knock again when someone answers."}</p>
   <div style="margin-top:36px;display:flex;gap:12px;justify-content:center"><span class="btn ${S.knocked.length<2?'coral':'soft'}" data-go="m3">Back to my matches</span></div></div>
   ${S.knocked.includes('jarrett')?cue("Meanwhile, in Jarrett's inbox",'data-act="3"'):''}`};
 
@@ -525,7 +525,7 @@ function knockPane(n){return `
     <b>Stuck on</b><span>A pitch deck that gets sponsors to say yes</span><b>Asking for</b><span>Review my deck</span>
     <b>Needs it by</b><span>January 15. First show is March 6.</span><b>Matched on</b><span>Pitch deck, Sponsors · also into live music</span></div>
   <p style="font:600 15px/1.4 var(--bd);margin:18px 0 12px">Reply to this email to reach Maya directly. Then let us know:</p>
-  <div style="display:flex;gap:10px"><span class="btn coral" data-reply>I'll reply · opens 1 door</span><span class="btn ghost">Pass it to someone better</span><span class="btn ghost">Not this time</span></div>
+  <div style="display:flex;gap:10px"><span class="btn coral" data-reply>I'll reply · opens 1 door</span><span class="btn ghost">Pass</span><span class="btn ghost">Not this time</span></div>
   <p class="hint" style="margin-top:14px">You have ${n} of ${n} doors left this month · Pause or change your doors · Report this knock</p>`}
 function replyPane(){return `
   <p class="eyebrow">Reply</p>

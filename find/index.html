@@ -185,7 +185,7 @@ $('#knockForm').onsubmit = async e => {
   knocked.push(cur.id); sessionStorage.setItem('fwdKnocked', JSON.stringify(knocked));
   const anon = cur.display_name === 'A key-holder', first = anon ? '' : cur.display_name.split(' ')[0];
   $('#sentH').innerHTML = `${anon ? 'Sent.' : `Sent to ${esc(first)}.`} <em>Hang tight.</em>`;
-  $('#sentP').textContent = `They have a week to answer. If they can't help, we'll let you know so you can knock on someone else. ${knocked.length < 2 ? 'Want a second opinion? You can knock on one more key-holder while you wait.' : "That's 2 of 2 knocks open."}`;
+  $('#sentP').textContent = `Key-holders answer when they can. If they pass, we'll let you know so you can knock on someone else. ${knocked.length < 2 ? 'Want a second opinion? You can knock on one more key-holder while you wait.' : "That's 2 of 2 knocks open."}`;
   ['k_building','k_ask','k_need_by'].forEach(id => $('#' + id).value = ''); $('#k_stuck').value = '';
   show('vSent');
 };

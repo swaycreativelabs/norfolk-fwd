@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
   <p style="font:600 15px/1.5 Arial;margin:20px 0 12px">Can you help? Tap one:</p>
   ${btn(base + "&a=reply", "I've got this", true)}${btn(base + "&a=pass", "Pass")}
   <p style="font:13px/1.5 Arial;color:#5b524a;margin:4px 0 0">"I've got this" opens a reply in your email and uses one door. "Pass" lets ${esc(knock.creator_name)} know kindly, so they can knock on someone else. Hitting reply on this email reaches them too; just tap "I've got this" so we know it's handled.</p>
-  <p style="font:13px/1.5 Arial;color:#5b524a;margin:16px 0 0">You have ${left} of ${kh.doors} door${kh.doors > 1 ? "s" : ""} left this month. If a knock sits for 7 days, we'll quietly pass it along so nobody's left waiting. Change your doors or take a break any time at norfolkfwd.com/join.</p>
+  <p style="font:13px/1.5 Arial;color:#5b524a;margin:16px 0 0">You have ${left} of ${kh.doors} door${kh.doors > 1 ? "s" : ""} left this month. If you can't get to it, tap Pass so they're not left waiting. Change your doors or take a break any time at norfolkfwd.com/join.</p>
   </div></div>`;
 
   const r = await fetch("https://api.resend.com/emails", {
