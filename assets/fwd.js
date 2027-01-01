@@ -42,8 +42,16 @@
     closed();
   }
 
+  // Top bar. With no right-hand content, shows "Sign in", which becomes "My profile" once signed in.
+  const sessionP = db ? db.auth.getSession().then(({ data }) => data.session).catch(() => null) : Promise.resolve(null);
   function header(tag, right = "") {
-    return `<header class="top"><div class="wrap"><a class="brand" href="/"><b>Norfolk</b><span class="fwd"><i>F</i><i>W</i><i>D</i></span></a><span class="tagx">${esc(tag)}</span><div class="who">${right}</div></div></header>`;
+    const acct = !right && tag !== "Council";
+    if (acct) queueMicrotask(async () => {
+      const s = await sessionP;
+      if (s) $$("[data-acct]").forEach((a) => { a.textContent = "My profile"; a.href = "/join/"; });
+    });
+    const r = acct ? `<a class="acct" data-acct href="/signin/">Sign in</a>` : right;
+    return `<header class="top"><div class="wrap"><a class="brand" href="/"><b>Norfolk</b><span class="fwd"><i>F</i><i>W</i><i>D</i></span></a><span class="tagx">${esc(tag)}</span><div class="who">${r}</div></div></header>`;
   }
   function notice(el, msg, err = false) { el.innerHTML = msg ? `<div class="notice ${err ? "err" : ""}" role="status">${msg}</div>` : ""; }
 

@@ -88,3 +88,6 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding:26px 0 40px;font:
 .fs-m{font:500 14px/1.4 var(--bd);color:var(--teal-deep);margin-top:8px;min-height:1px}
 [hidden]{display:none!important}
 @media (max-width:720px){.two{grid-template-columns:1fr}.groups{grid-template-columns:1fr!important}.mh{grid-template-columns:80px 1fr 36px}.mh .role{grid-column:2}.card{padding:20px 16px}}
+
+.acct{color:var(--ink);text-decoration:none;border:2px solid var(--ink);padding:7px 12px 6px;border-radius:4px;background:var(--card)}
+.acct:hover{background:var(--salmon)}

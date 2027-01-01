@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norfolk FWD · Sign in</title>
+<meta name="description" content="Sign in to your Norfolk FWD key-holder profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Gochi+Hand&family=Londrina+Solid:wght@900&display=swap">
+<link rel="stylesheet" href="/assets/fwd.css?v=3">
+</head>
+<body>
+<div id="hdr"></div>
+<main class="wrap" id="main">
+  <div id="msg"></div>
+  <section id="signin" style="max-width:560px">
+    <div class="hero">
+      <p class="label">Key-holders</p>
+      <h1>Welcome <em>back.</em></h1>
+      <p class="lede">Sign in to update your skills, your away dates or anything else on your profile.</p>
+    </div>
+    <div class="card">
+      <form id="signinForm" novalidate>
+        <div class="q" style="margin-top:0"><label for="email">Your email</label>
+          <input type="email" id="email" autocomplete="email" required placeholder="you@example.com"></div>
+        <p class="hint">We'll email you a link. No password to remember.</p>
+        <div style="margin-top:18px"><button class="btn coral" type="submit" id="sendLink">Email me a sign-in link</button></div>
+      </form>
+      <div id="sent" hidden>
+        <h3 style="margin:0 0 8px">Check your email.</h3>
+        <p class="hint" style="margin:0">A sign-in link from Norfolk FWD is on its way to <b id="sentTo"></b>. It works once and expires in an hour. Not there in a minute? Check spam, or <a href="#" id="again">try again</a>.</p>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:18px">Not on the list yet? <a href="/join/">Become a key-holder</a>.</p>
+  </section>
+</main>
+<footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/config.js?v=3"></script>
+<script src="/assets/fwd.js?v=3"></script>
+<script>
+const { db, $, esc, header, notice } = FWD;
+const msg = $('#msg');
+$('#hdr').innerHTML = header('Key-holders', ' ');
+if (db) db.auth.getSession().then(({ data }) => { if (data.session) location.replace('/join/'); });
+
+$('#signinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#email').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { notice(msg, "That email doesn't look right.", true); return; }
+  if (!db) { notice(msg, 'The directory is being set up. Check back soon.', true); return; }
+  $('#sendLink').disabled = true; notice(msg, '');
+  const { error } = await db.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/join/' } });
+  $('#sendLink').disabled = false;
+  if (error) {
+    const unknown = /signups? not allowed|not found|user/i.test(error.message);
+    notice(msg, unknown ? `We don't have that email on the list yet. <a href="/join/">Become a key-holder</a>, or try the address you signed up with.`
+                        : "We couldn't send the link. Try again in a minute.", true);
+    return;
+  }
+  $('#sentTo').textContent = email; $('#signinForm').hidden = true; $('#sent').hidden = false;
+});
+$('#again').onclick = e => { e.preventDefault(); $('#sent').hidden = true; $('#signinForm').hidden = false; $('#email').focus(); };
+</script>
+</body>
+</html>
