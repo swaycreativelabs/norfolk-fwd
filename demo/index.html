@@ -233,7 +233,7 @@ const MAZE=[
  ['Grow it',['Product launch','Getting into stores','Distribution','Hiring a first team','Scaling up']]
 ];
 const SHOW=[['How you\'ll show up',['Coffee','A call','An intro to someone I know','Review or edit their work','Come to a meeting with them','Invite them to a meeting or event','Help on a project (a few weeks)','Write a letter of support','Promote it to my followers','Share space (kitchen, shop, meeting room)','Lend gear','A small group or circle']]];
-const BEEN=['A woman running a business','A first-generation founder','A veteran or military spouse','A parent building something','A career changer','A minority-owned business','An LGBTQ+ owned business','An immigrant or international founder','Neurodivergent or disabled','Started from scratch'];
+const BEEN=['A woman','A person of color','An LGBTQ+ person','An immigrant','A veteran or military spouse','A first-generation founder','A bootstrapper','A parent','A career changer','A disabled or neurodivergent person'];
 /* Plain-language ways in, for creators who don't know which kind of help they need. Each maps to mazes. */
 const NEEDS=[
  ["I have an idea but don't know where to start",['Business plan','Market research']],
@@ -336,7 +336,7 @@ V.b1=()=>{meJ();return `<div class="screen dense">${steps(1,7)}
     <div><span class="lbl">Under your name, in a line</span>${field('line','Agency co-founder and creative director','e.g. Runs a creative agency')}</div>
     <div><span class="lbl">Hello, I'm into…</span>${field('into',"telling Norfolk's story",'Finish the sentence')}<p class="hint">This goes on your name tag.</p></div>
   </div>
-  <div style="margin-top:22px;max-width:1150px"><span class="lbl">Been there as… <span style="font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mut)">Optional. Only shown if you pick it. Sometimes the most useful thing you bring is having lived it.</span></span>
+  <div style="margin-top:22px;max-width:1150px"><span class="lbl">Been there as… <span style="font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mut)">Optional, and only shown if you pick it. It helps a gate-crasher find someone who's been in their shoes.</span></span>
     <div class="chips k-been" style="margin-top:8px">${chips('been',BEEN,S.been)}</div></div>
   <div style="margin-top:16px"><span class="lbl">Languages you can help in</span>
     <div class="chips k-where" style="margin-top:8px">${chips('langs',[...LANGS,...S.langx],S.langs)}${S.langx.length<3?addBox('lang','+ Add other','Type a language'):''}</div></div>

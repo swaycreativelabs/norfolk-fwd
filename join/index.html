@@ -9,7 +9,7 @@
 <meta property="og:description" content="Five minutes to sign up. A call or two a year.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Gochi+Hand&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="/assets/fwd.css?v=5">
+<link rel="stylesheet" href="/assets/fwd.css?v=6">
 </head>
 <body>
 <div id="hdr"></div>
@@ -50,7 +50,7 @@
         <div class="q"><label for="line">Under your name, in a line</label><input type="text" id="line" maxlength="90" placeholder="e.g. Runs a creative agency · Opened two restaurants on Granby"><p class="hint">The first thing a creator reads on your profile card.</p></div>
       </div>
       <div class="q"><label for="into_text">Hello, I'm into…</label><input type="text" id="into_text" maxlength="40" placeholder="Finish the sentence. It goes on your name tag."></div>
-      <div class="q"><span class="ql">Been there as… <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">Optional. Only shown if you pick it. Sometimes the most useful thing you bring is having lived it.</span></span>
+      <div class="q"><span class="ql">Been there as… <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">Optional, and only shown if you pick it. It helps a gate-crasher find someone who's been in their shoes.</span></span>
         <div class="chips k-been" id="been"></div></div>
       <div class="q"><span class="ql">Languages you can help in</span>
         <div class="chips k-langs" id="langs"></div></div>
@@ -120,16 +120,16 @@
 <footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/config.js?v=5"></script>
-<script src="/assets/lists.js?v=5"></script>
-<script src="/assets/fwd.js?v=5"></script>
+<script src="/assets/config.js?v=6"></script>
+<script src="/assets/lists.js?v=6"></script>
+<script src="/assets/fwd.js?v=6"></script>
 <script>
 (function(){
 const {db, ready, esc, $, $$, chipButtons, groupsHTML, picked, addOwn, header, notice} = FWD;
 const L = FWD_LISTS;
 const preview = new URLSearchParams(location.search).has('preview');
 const msg = $('#msg');
-let me = null, row = null, langsExtra = [], careOwn = [], mh = [];
+let me = null, row = null, langsExtra = [], beenExtra = [], careOwn = [], mh = [];
 
 function showSignin(){ $('#hdr').innerHTML = header('Key-holders'); $('#signin').hidden = false; $('#profile').hidden = true; }
 
@@ -141,6 +141,8 @@ function statusCopy(s){
   return ['Almost live', 'Saved. Your profile goes live soon. You can keep editing in the meantime.'];
 }
 
+function renderBeen(sel){ $('#been').innerHTML = chipButtons('been', [...L.BEEN, ...beenExtra], sel) + (beenExtra.length < 2 ? '<span id="beenAdd"></span>' : '');
+  if (beenExtra.length < 2) addOwn($('#beenAdd'), '+ Add your own', 'In your own words', v => { if (![...L.BEEN, ...beenExtra].includes(v)) beenExtra.push(v); renderBeen([...picked('been'), v]); }); }
 function renderLangs(sel){ $('#langs').innerHTML = chipButtons('langs', [...L.LANGS, ...langsExtra], sel) + (langsExtra.length < 3 ? '<span id="langAdd"></span>' : '');
   if (langsExtra.length < 3) addOwn($('#langAdd'), '+ Add other', 'Type a language', v => { if (![...L.LANGS, ...langsExtra].includes(v)) langsExtra.push(v); renderLangs([...picked('langs'), v]); }); }
 function renderCareOwn(){ $('#careOwn').innerHTML = careOwn.map((t,i) => `<button type="button" class="chip" aria-pressed="true" data-own="${i}" title="Remove">${esc(t)} ×</button>`).join('') + (careOwn.length < 3 ? '<span id="careAdd"></span>' : '');
@@ -165,7 +167,7 @@ function fill(r){
   $('#full_name').value = r.full_name || '';
   $('#hide_name').checked = !!r.hide_name; syncHide();
   $('#line').value = r.line || ''; $('#into_text').value = r.into_text || '';
-  $('#been').innerHTML = chipButtons('been', L.BEEN, r.been || []);
+  beenExtra = (r.been || []).filter(b => !L.BEEN.includes(b)).slice(0,2); renderBeen(r.been || []);
   langsExtra = (r.langs || []).filter(l => !L.LANGS.includes(l)).slice(0,3); renderLangs(r.langs || []);
   $('#skills').innerHTML = groupsHTML('skills', L.SKILLS, r.skills || [], L.ORDER.do, 4);
   $('#industries').innerHTML = chipButtons('industries', L.INDUSTRIES, r.industries || []);

@@ -28,7 +28,7 @@ const MAZE=[
  ['Grow it',['Product launch','Getting into stores','Distribution','Hiring a first team','Scaling up']]
 ];
 const SHOW=[['How you\'ll show up',['Coffee','A call','An intro to someone I know','Review or edit their work','Come to a meeting with them','Invite them to a meeting or event','Help on a project (a few weeks)','Write a letter of support','Promote it to my followers','Share space (kitchen, shop, meeting room)','Lend gear','A small group or circle']]];
-const BEEN=['A woman running a business','A first-generation founder','A veteran or military spouse','A parent building something','A career changer','A minority-owned business','An LGBTQ+ owned business','An immigrant or international founder','Neurodivergent or disabled','Started from scratch'];
+const BEEN=['A woman','A person of color','An LGBTQ+ person','An immigrant','A veteran or military spouse','A first-generation founder','A bootstrapper','A parent','A career changer','A disabled or neurodivergent person'];
 const NEEDS=[
  ["I have an idea but don't know where to start",['Business plan','Market research']],
  ['I need to know if it can make money',['Startup costs','Creating a budget','Pricing your work']],
