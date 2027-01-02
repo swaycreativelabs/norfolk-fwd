@@ -39,22 +39,23 @@ Deno.serve(async (req) => {
   const first = String(kh.full_name ?? "").trim().split(/\s+/)[0] || "there";
   const matched = (kh.mazes ?? []).slice(0, 2);
   const stuck = "Which permits a mobile coffee cart needs in Norfolk";
-  const btn = (href: string, label: string, primary = false) =>
-    `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 16px;border-radius:3px;font:700 14px Arial;text-decoration:none;${primary ? "background:#d9806c;color:#1d1a17" : "border:2px solid #1d1a17;color:#1d1a17"}">${label}</a>`;
-  const row = (k: string, v: string) =>
-    v ? `<tr><td style="padding:6px 14px 6px 0;font:600 12px Arial;letter-spacing:.1em;text-transform:uppercase;color:#5b524a;vertical-align:top">${k}</td><td style="padding:6px 0;font:15px/1.45 Arial;color:#1d1a17">${esc(v)}</td></tr>` : "";
-  const html = `<div style="background:#f3ecd8;padding:28px"><div style="max-width:600px;margin:0 auto;background:#faf5e6;border:1.5px solid #ddd2b8;padding:26px">
-  <p style="margin:0 0 16px;padding:10px 14px;background:#1d1a17;color:#f3ecd8;font:700 13px/1.4 Arial;letter-spacing:.06em;text-transform:uppercase">Practice knock. Sam is a sample creator, so no one is waiting on you.</p>
-  <p style="font:900 22px Arial;margin:0 0 14px">Knock, knock.</p>
-  <p style="font:16px/1.5 Arial;margin:0 0 16px">Hi ${esc(first)}, someone's stuck on something you know. Here's their knock:</p>
-  <table style="border-left:6px solid #d9806c;background:#f3ecd8;padding:10px 16px;width:100%">
-  ${row("From", "Sam (sample creator)")}${row("Building", "A pop-up coffee cart for Ghent")}${row("Stuck on", stuck)}${row("Asking for", "A 20-minute call")}${row("Needs it by", "No rush")}${row("Matched on", matched.join(", "))}
-  </table>
-  <p style="font:600 15px/1.5 Arial;margin:20px 0 12px">Can you help? Tap one:</p>
-  ${btn(`${SITE}/knock/?result=practice-reply`, "I've got this", true)}${btn(`${SITE}/knock/?result=practice-pass`, "Pass")}
-  <p style="font:13px/1.5 Arial;color:#5b524a;margin:4px 0 0">"I've got this" opens a reply in your email and uses one door. "Pass" lets the creator know kindly, so they can knock on someone else. In a real knock, hitting reply on this email reaches the creator directly.</p>
-  <p style="font:13px/1.5 Arial;color:#5b524a;margin:16px 0 0">In a real knock you'd also see how many of your ${kh.doors ?? 1} door${(kh.doors ?? 1) > 1 ? "s" : ""} are left this month. This practice one doesn't use any.</p>
-  </div></div>`;
+  const reply = `${SITE}/knock/?result=practice-reply`, pass = `${SITE}/knock/?result=practice-pass`;
+  const html = `<div style="font:15px/1.55 Arial,sans-serif;color:#222;max-width:560px">
+  <p style="color:#666;font-size:13px">[Practice knock: Sam is a sample creator, so no one is waiting on you.]</p>
+  <p>Hi ${esc(first)},</p>
+  <p>Sam found you on Norfolk FWD and is stuck on something you know. Here's their knock:</p>
+  <div style="margin:16px 0;padding-left:14px;border-left:3px solid #d9806c">
+  <p style="margin:0 0 8px"><b>Building:</b> A pop-up coffee cart for Ghent</p>
+  <p style="margin:0 0 8px"><b>Stuck on:</b> ${esc(stuck)}</p>
+  <p style="margin:0 0 8px"><b>Asking for:</b> A 20-minute call</p>
+  <p style="margin:0 0 8px"><b>Needs it by:</b> No rush</p>
+  ${matched.length ? `<p style="margin:0 0 8px"><b>Matched on:</b> ${esc(matched.join(", "))}</p>` : ""}
+  </div>
+  <p>Can you help?<br><a href="${reply}">I've got this</a> &nbsp;·&nbsp; <a href="${pass}">Pass</a></p>
+  <p style="color:#666;font-size:13px">In a real knock, "I've got this" opens a reply to the creator and uses one of your doors, and "Pass" lets them know kindly. This practice one doesn't use a door.</p>
+  <p style="color:#666;font-size:13px">Norfolk FWD</p>
+  </div>`;
+  const text = `[Practice knock: Sam is a sample creator, so no one is waiting on you.]\n\nHi ${first},\n\nSam found you on Norfolk FWD and is stuck on something you know.\n\nBuilding: A pop-up coffee cart for Ghent\nStuck on: ${stuck}\nAsking for: A 20-minute call\nNeeds it by: No rush\n\nI've got this: ${reply}\nPass: ${pass}\n\nNorfolk FWD`;
 
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -63,7 +64,7 @@ Deno.serve(async (req) => {
       from: Deno.env.get("KNOCK_FROM") ?? "Norfolk FWD <knock@norfolkfwd.com>",
       to: [user.email],
       subject: `[Practice] Sam knocked: ${stuck}`,
-      html,
+      html, text,
     }),
   });
   if (!r.ok) return json({ error: "The practice knock didn't go out. Try again in a minute." }, 502);

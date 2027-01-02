@@ -29,21 +29,21 @@ Deno.serve(async () => {
     if (!to) continue;
     const first = String((k as any).keyholders?.full_name ?? "").trim().split(/\s+/)[0] || "there";
     const base = `${Deno.env.get("SUPABASE_URL")}/functions/v1/knock-action?k=${k.id}&t=${k.action_token}`;
-    const btn = (href: string, label: string, primary = false) =>
-      `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 16px;border-radius:3px;font:700 14px Arial;text-decoration:none;${primary ? "background:#d9806c;color:#1d1a17" : "border:2px solid #1d1a17;color:#1d1a17"}">${label}</a>`;
-    const html = `<div style="background:#f3ecd8;padding:28px"><div style="max-width:600px;margin:0 auto;background:#faf5e6;border:1.5px solid #ddd2b8;padding:26px">
-    <p style="font:900 22px Arial;margin:0 0 14px">A knock is still waiting.</p>
-    <p style="font:16px/1.5 Arial;margin:0 0 16px">Hi ${esc(first)}, ${esc(k.creator_name)} knocked ${NUDGE_DAYS} days ago about <b>${esc(k.stuck)}</b>. No pressure either way; a quick answer just keeps them from wondering.</p>
-    ${btn(base + "&a=reply", "I've got this", true)}${btn(base + "&a=pass", "Pass")}
-    <p style="font:13px/1.5 Arial;color:#5b524a;margin:10px 0 0">This is the only reminder you'll get for this knock. Turn these off any time at norfolkfwd.com/join.</p>
-    </div></div>`;
+    const html = `<div style="font:15px/1.55 Arial,sans-serif;color:#222;max-width:560px">
+    <p>Hi ${esc(first)},</p>
+    <p>${esc(k.creator_name)} knocked ${NUDGE_DAYS} days ago about <b>${esc(k.stuck)}</b> and is still waiting. No pressure either way; a quick answer just keeps them from wondering.</p>
+    <p><a href="${base}&a=reply">I've got this</a> &nbsp;·&nbsp; <a href="${base}&a=pass">Pass</a></p>
+    <p style="color:#666;font-size:13px">This is the only reminder for this knock. Turn reminders off any time at norfolkfwd.com/join.</p>
+    <p style="color:#666;font-size:13px">Norfolk FWD</p>
+    </div>`;
+    const text = `Hi ${first},\n\n${k.creator_name} knocked ${NUDGE_DAYS} days ago about "${k.stuck}" and is still waiting. No pressure either way.\n\nI've got this: ${base}&a=reply\nPass: ${base}&a=pass\n\nThis is the only reminder for this knock.\n\nNorfolk FWD`;
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${Deno.env.get("RESEND_API_KEY")}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: Deno.env.get("KNOCK_FROM") ?? "Norfolk FWD <knock@norfolkfwd.com>",
         to: [to], reply_to: `${k.creator_name} <${k.creator_email}>`,
-        subject: `Still waiting: ${k.creator_name}'s knock`.slice(0, 140), html,
+        subject: `Still waiting: ${k.creator_name}'s knock`.slice(0, 140), html, text,
       }),
     });
     if (r.ok) sent++;

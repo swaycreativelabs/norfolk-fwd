@@ -54,16 +54,16 @@ Deno.serve(async (req) => {
   const key = Deno.env.get("RESEND_API_KEY");
   if (key) {
     const first = String(k.creator_name ?? "").trim().split(/\s+/)[0] || "there";
-    const html = `<div style="background:#f3ecd8;padding:28px"><div style="max-width:560px;margin:0 auto;background:#faf5e6;border:1.5px solid #ddd2b8;padding:24px;font:16px/1.55 Arial;color:#1d1a17">
-      <p style="margin:0 0 12px">Hi ${esc(first)},</p>
-      <p style="margin:0 0 12px">The key-holder you knocked on about <b>${esc(k.stuck)}</b> can't take this one right now. That's about timing, not your idea.</p>
-      <p style="margin:0 0 18px">Your knock slot is free again. There are other people who've run this maze:</p>
-      <a href="${SITE}/find/" style="display:inline-block;padding:11px 16px;border-radius:3px;background:#d9806c;color:#1d1a17;font:700 14px Arial;text-decoration:none">Find someone else</a>
-      <p style="margin:18px 0 0;font-size:13px;color:#5b524a">Norfolk FWD · Sending the elevator back down</p></div></div>`;
+    const html = `<div style="font:15px/1.55 Arial,sans-serif;color:#222;max-width:560px">
+      <p>Hi ${esc(first)},</p>
+      <p>The key-holder you knocked on about <b>${esc(k.stuck)}</b> can't take this one right now. That's about timing, not your idea.</p>
+      <p>Your knock slot is free again, and there are other people who've run this maze: <a href="${SITE}/find/">find someone else</a>.</p>
+      <p style="color:#666;font-size:13px">Norfolk FWD · Sending the elevator back down</p></div>`;
+    const text = `Hi ${first},\n\nThe key-holder you knocked on about "${k.stuck}" can't take this one right now. That's about timing, not your idea.\n\nYour knock slot is free again. Find someone else: ${SITE}/find/\n\nNorfolk FWD`;
     await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [k.creator_email], subject: "Your knock: let's find you someone else", html }),
+      body: JSON.stringify({ from: FROM, to: [k.creator_email], subject: "Your knock: let's find you someone else", html, text }),
     }).catch(() => {});
   }
   return go(`result=${STATUS[a]}`);

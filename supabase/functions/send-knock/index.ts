@@ -86,21 +86,22 @@ Deno.serve(async (req) => {
 
   const base = `${Deno.env.get("SUPABASE_URL")}/functions/v1/knock-action?k=${saved.id}&t=${saved.action_token}`;
   const left = kh.doors - kh.doors_used;
-  const row = (k: string, v: string) =>
-    v ? `<tr><td style="padding:6px 14px 6px 0;font:600 12px Arial;letter-spacing:.1em;text-transform:uppercase;color:#5b524a;vertical-align:top">${k}</td><td style="padding:6px 0;font:15px/1.45 Arial;color:#1d1a17">${esc(v)}</td></tr>` : "";
-  const btn = (href: string, label: string, primary = false) =>
-    `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 16px;border-radius:3px;font:700 14px Arial;text-decoration:none;${primary ? "background:#d9806c;color:#1d1a17" : "border:2px solid #1d1a17;color:#1d1a17"}">${label}</a>`;
-  const html = `<div style="background:#f3ecd8;padding:28px"><div style="max-width:600px;margin:0 auto;background:#faf5e6;border:1.5px solid #ddd2b8;padding:26px">
-  <p style="font:900 22px Arial;margin:0 0 14px">Knock, knock.</p>
-  <p style="font:16px/1.5 Arial;margin:0 0 16px">Hi ${esc(first)}, someone's stuck on something you know. Here's their knock:</p>
-  <table style="border-left:6px solid #d9806c;background:#f3ecd8;padding:10px 16px;width:100%">
-  ${row("From", knock.creator_name)}${row("Building", knock.building)}${row("Stuck on", knock.stuck)}${row("Asking for", knock.ask)}${row("Needs it by", knock.need_by)}${row("Matched on", knock.matched_on.join(", "))}
-  </table>
-  <p style="font:600 15px/1.5 Arial;margin:20px 0 12px">Can you help? Tap one:</p>
-  ${btn(base + "&a=reply", "I've got this", true)}${btn(base + "&a=pass", "Pass")}
-  <p style="font:13px/1.5 Arial;color:#5b524a;margin:4px 0 0">"I've got this" opens a reply in your email and uses one door. "Pass" lets ${esc(knock.creator_name)} know kindly, so they can knock on someone else. Hitting reply on this email reaches them too; just tap "I've got this" so we know it's handled.</p>
-  <p style="font:13px/1.5 Arial;color:#5b524a;margin:16px 0 0">You have ${left} of ${kh.doors} door${kh.doors > 1 ? "s" : ""} left this month. If you can't get to it, tap Pass so they're not left waiting. Change your doors or take a break any time at norfolkfwd.com/join.</p>
-  </div></div>`;
+  // Deliberately plain: a personal-looking note lands in Primary, not Promotions.
+  const line = (k: string, v: string) => (v ? `<p style="margin:0 0 8px"><b>${k}:</b> ${esc(v)}</p>` : "");
+  const html = `<div style="font:15px/1.55 Arial,sans-serif;color:#222;max-width:560px">
+  <p>Hi ${esc(first)},</p>
+  <p>${esc(knock.creator_name)} found you on Norfolk FWD and is stuck on something you know. Here's their knock:</p>
+  <div style="margin:16px 0;padding-left:14px;border-left:3px solid #d9806c">
+  ${line("Building", knock.building)}${line("Stuck on", knock.stuck)}${line("Asking for", knock.ask)}${line("Needs it by", knock.need_by)}${line("Matched on", knock.matched_on.join(", "))}
+  </div>
+  <p>Can you help?<br><a href="${base}&a=reply">I've got this</a> &nbsp;·&nbsp; <a href="${base}&a=pass">Pass</a></p>
+  <p style="color:#666;font-size:13px">"I've got this" opens a reply to ${esc(knock.creator_name)} and uses one of your doors (${left} of ${kh.doors} left this month). "Pass" lets them know kindly so they can knock on someone else. Replying to this email reaches them too; just tap "I've got this" so we know it's handled.</p>
+  <p style="color:#666;font-size:13px">Norfolk FWD · norfolkfwd.com/join to change your doors or take a break</p>
+  </div>`;
+  const text = `Hi ${first},\n\n${knock.creator_name} found you on Norfolk FWD and is stuck on something you know. Here's their knock:\n\n` +
+    [["Building", knock.building], ["Stuck on", knock.stuck], ["Asking for", knock.ask], ["Needs it by", knock.need_by], ["Matched on", knock.matched_on.join(", ")]]
+      .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") +
+    `\n\nI've got this: ${base}&a=reply\nPass: ${base}&a=pass\n\n"I've got this" opens a reply and uses one of your doors (${left} of ${kh.doors} left this month). "Pass" lets them know kindly.\n\nNorfolk FWD`;
 
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -110,7 +111,7 @@ Deno.serve(async (req) => {
       to: [to],
       reply_to: `${knock.creator_name} <${knock.creator_email}>`,
       subject: `${knock.creator_name} knocked: ${knock.stuck}`.slice(0, 140),
-      html,
+      html, text,
     }),
   });
   if (!r.ok) {
