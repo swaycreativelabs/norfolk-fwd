@@ -9,7 +9,7 @@
 <meta property="og:description" content="Five minutes to sign up. A call or two a year.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Gochi+Hand&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="/assets/fwd.css?v=7">
+<link rel="stylesheet" href="/assets/fwd.css?v=8">
 </head>
 <body>
 <div id="hdr"></div>
@@ -42,8 +42,9 @@
       <p class="lede"><span id="doneLive">Your profile goes live soon.</span> When a creator gets stuck on something you've been through, they'll knock by email at <b id="doneEmail"></b>, and you decide whether to open the door.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
         <button type="button" class="btn coral" id="editAgain">Edit my profile</button>
-        <a class="btn ghost" href="/">Back to the homepage</a>
+        <button type="button" class="btn ghost practiceBtn">Send me a practice knock</button>
       </div>
+      <p class="hint practiceMsg" style="margin-top:12px"></p>
       <p class="hint" style="margin-top:28px">Know someone who's been through the red tape? Send them to <b>norfolkfwd.com/join</b>.</p>
     </div>
   </section>
@@ -101,7 +102,7 @@
       <p class="hint">A door is one yes: a coffee, a call, an intro. Start small. You can always open more.</p>
       <div class="seg" id="doors" style="margin-top:14px"></div>
       <div class="q"><span class="ql">How you'll show up</span><div class="chips k-show_up" id="show_up"></div></div>
-      <div class="q" hidden><!-- reminder email not built yet --><label class="tog"><input type="checkbox" id="nudge"><span class="sw"></span>Nudge me if a knock waits 3 days</label></div>
+      <div class="q"><label class="tog"><input type="checkbox" id="nudge"><span class="sw"></span>Nudge me if a knock waits 5 days</label></div>
       <div class="q"><label class="tog"><input type="checkbox" id="awayOn"><span class="sw"></span>Take me off the list for a while</label>
         <div class="two" id="awayDates" hidden style="margin-top:12px">
           <div><label class="ql" for="away_from">From</label><input type="date" id="away_from"></div>
@@ -120,6 +121,12 @@
       <button type="button" class="btn ghost sm" id="mhAdd" style="margin-top:12px">+ Add a line</button>
     </div>
 
+    <div class="card" id="practiceCard" hidden style="padding:20px 26px">
+      <p class="label" style="margin:0 0 6px">See how a knock works</p>
+      <p class="hint" style="margin:0 0 14px">We'll email you a practice knock from a sample creator, exactly like a real one. Try both buttons. Nobody's waiting and it doesn't use a door.</p>
+      <button type="button" class="btn ghost sm practiceBtn">Send me a practice knock</button> <span class="hint practiceMsg" style="margin-left:10px"></span>
+    </div>
+
     <div class="card" style="padding:18px 26px">
       <label class="tog"><input type="checkbox" id="updates_ok"><span class="sw"></span>Okay to send me occasional Norfolk FWD updates</label>
     </div>
@@ -134,12 +141,26 @@
 <footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/config.js?v=7"></script>
-<script src="/assets/lists.js?v=7"></script>
-<script src="/assets/fwd.js?v=7"></script>
+<script src="/assets/config.js?v=8"></script>
+<script src="/assets/lists.js?v=8"></script>
+<script src="/assets/fwd.js?v=8"></script>
 <script>
 (function(){
-const {db, ready, esc, $, $$, chipButtons, groupsHTML, picked, addOwn, header, notice} = FWD;
+const {C, db, ready, esc, $, $$, chipButtons, groupsHTML, picked, addOwn, header, notice} = FWD;
+async function practiceKnock(btn){
+  const out = $$('.practiceMsg'); const say = t => out.forEach(o => o.textContent = t);
+  if (preview || !db) { say('Preview only: nothing was sent.'); return; }
+  btn.disabled = true; say('Sending…');
+  try {
+    const { data } = await db.auth.getSession();
+    const r = await fetch(C.SUPABASE_URL + '/functions/v1/practice-knock', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: C.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + (data.session?.access_token || '') }, body: '{}' });
+    const j = await r.json().catch(() => ({}));
+    say(r.ok ? `Sent to ${j.to}. Check your email in a minute (and spam, just in case).` : (j.error || "That didn't send. Try again in a minute."));
+  } catch (e) { say("That didn't send. Try again in a minute."); }
+  btn.disabled = false;
+}
+document.addEventListener('click', e => { const b = e.target.closest('.practiceBtn'); if (b) practiceKnock(b); });
 const L = FWD_LISTS;
 const preview = new URLSearchParams(location.search).has('preview');
 const msg = $('#msg');
@@ -196,7 +217,7 @@ function fill(r){
   mh = Array.isArray(r.made_happen) ? r.made_happen.map(x => ({year:x.year||'',what:x.what||'',role:x.role||''})) : []; renderMH();
   setStatus(r.status);
 }
-function setStatus(st){ const [lab, lede] = statusCopy(st); $('#statusLabel').textContent = lab; $('#statusLede').textContent = lede;
+function setStatus(st){ const pc = document.getElementById('practiceCard'); if (pc) pc.hidden = !row; const [lab, lede] = statusCopy(st); $('#statusLabel').textContent = lab; $('#statusLede').textContent = lede;
   $('#profH1').innerHTML = row ? 'Your <em>profile</em>' : "First, <em>who's</em> holding the keys?"; }
 function syncHide(){ $('#hideText').textContent = $('#hide_name').checked ? 'Name hidden. Creators see your experience; your name goes out only when you reply.' : 'Shown as first name, last initial. Hide my name until I answer a knock'; }
 function syncAway(){ const on = $('#awayOn').checked; $('#awayDates').hidden = !on; $('#awayYearlyRow').hidden = !on; }

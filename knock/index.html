@@ -7,7 +7,7 @@
 <title>Norfolk FWD · Knock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="/assets/fwd.css?v=7">
+<link rel="stylesheet" href="/assets/fwd.css?v=8">
 <style>.done{text-align:center;padding:80px 0 40px}.stamp{display:inline-block;background:var(--salmon);font:900 30px/1 var(--hd);text-transform:uppercase;padding:14px 22px 10px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}</style>
 </head>
 <body>
@@ -20,9 +20,9 @@
 </section></main>
 <footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/config.js?v=7"></script>
-<script src="/assets/lists.js?v=7"></script>
-<script src="/assets/fwd.js?v=7"></script>
+<script src="/assets/config.js?v=8"></script>
+<script src="/assets/lists.js?v=8"></script>
+<script src="/assets/fwd.js?v=8"></script>
 <script>
 (function(){
 const {C, $, esc, header} = FWD;
@@ -51,6 +51,16 @@ if (r === 'replied') {
       location.href = href;
     })
     .catch(() => set("You've got it.", 'One door <em>opened.</em>', "We've marked it as yours. Hit reply on the knock email to write back. It goes straight to them."));
+} else if (r === 'practice-reply') {
+  const href = 'mailto:?subject=' + encodeURIComponent('Re: Which permits a mobile coffee cart needs in Norfolk') + '&body=' + encodeURIComponent("Hi Sam,\n\nGot your knock through Norfolk FWD. ");
+  set('Practice', 'One door <em>opened.</em>',
+    "That's the real thing. In a live knock, tapping \"I've got this\" opens your email with a reply to the creator already started, and it uses one of your doors for the month. This one was practice, so the reply below has no address and nothing was used.",
+    `<a class="btn coral" href="${href}">See the reply it starts</a>
+     <p class="hint" style="margin-top:18px">After that, what happens is up to you two: a coffee, a call, an intro. <a href="/join/">Back to your profile</a>.</p>`);
+} else if (r === 'practice-pass') {
+  set('Practice', 'Passed <em>along.</em>',
+    "That's it. In a live knock, the creator gets a kind note saying you can't take this one, with a link to find someone else. No door used, no explaining needed. This one was practice, so nobody was notified.",
+    `<a class="btn ghost" href="/join/">Back to your profile</a>`);
 } else if (r === 'thanks') {
   set("You've got it.", 'One door <em>opened.</em>', 'Thanks for opening the door. What happens next is up to you two.');
 } else if (r === 'passed' || r === 'declined') {

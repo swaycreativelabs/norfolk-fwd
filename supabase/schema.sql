@@ -229,3 +229,8 @@ grant usage on schema public to anon, authenticated, service_role;
 grant select, insert, update on public.keyholders to authenticated;
 grant all on public.keyholders, public.knocks, public.council, public.mailing_list, public.settings to service_role;
 grant select on public.public_profiles to service_role;
+
+-- 12. Practice knocks and 5-day nudges.
+alter table public.keyholders add column if not exists last_practice_at timestamptz;  -- rate-limits practice knocks
+alter table public.knocks     add column if not exists nudged_at timestamptz;         -- one reminder per knock
+-- The daily nudge schedule lives in supabase/schedule.sql (needs pg_cron and pg_net).

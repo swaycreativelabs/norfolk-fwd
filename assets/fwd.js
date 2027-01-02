@@ -68,7 +68,7 @@
 
   // Footer sign-up on every page: for anyone curious, not just key-holders and gate-crashers.
   function footerSignup() {
-    const f = document.querySelector("footer .wrap");
+    const f = document.querySelector("footer:not([data-nosignup]) .wrap");
     if (!f || f.querySelector(".fsign")) return;
     f.insertAdjacentHTML("afterbegin", `<form class="fsign" novalidate>
       <label for="fsEmail" class="fs-l">Get the occasional update on what Norfolk FWD is building</label>
@@ -85,7 +85,14 @@
       form.querySelector(".fs-row").hidden = true; m.textContent = "You're on the list. Thanks for caring about Norfolk.";
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", footerSignup); else footerSignup();
+  function footerLinks() {
+    document.querySelectorAll("footer .wrap").forEach((w) => {
+      if (w.querySelector(".flinks")) return;
+      w.insertAdjacentHTML("beforeend", ` · <a class="flinks" href="/privacy/">Privacy</a>`);
+    });
+  }
+  function footerAll() { footerSignup(); footerLinks(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", footerAll); else footerAll();
 
   window.FWD = { C, ready, db, esc, $, $$, chipButtons, groupsHTML, picked, addOwn, header, notice };
 })();
