@@ -7,7 +7,7 @@
 <title>Norfolk FWD · Knock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="/assets/fwd.css?v=9">
+<link rel="stylesheet" href="/assets/fwd.css?v=10">
 <style>.done{text-align:center;padding:80px 0 40px}.stamp{display:inline-block;background:var(--salmon);font:900 30px/1 var(--hd);text-transform:uppercase;padding:14px 22px 10px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}</style>
 </head>
 <body>
@@ -20,14 +20,26 @@
 </section></main>
 <footer><div class="wrap">Norfolk FWD · Sending the elevator back down</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/config.js?v=9"></script>
-<script src="/assets/lists.js?v=9"></script>
-<script src="/assets/fwd.js?v=9"></script>
+<script src="/assets/config.js?v=10"></script>
+<script src="/assets/lists.js?v=10"></script>
+<script src="/assets/fwd.js?v=10"></script>
 <script>
 (function(){
 const {C, $, esc, header} = FWD;
 $('#hdr').innerHTML = header('Knock');
 const q = new URLSearchParams(location.search), r = q.get('result');
+const compose = (to, subject, body) => {
+  const e = encodeURIComponent;
+  return {
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${e(subject)}&body=${e(body)}`,
+    outlook: `https://outlook.office.com/mail/deeplink/compose?to=${e(to)}&subject=${e(subject)}&body=${e(body)}`,
+    app: `mailto:${e(to)}?subject=${e(subject)}&body=${e(body)}`,
+  };
+};
+const composeButtons = (c, label) => `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+  <a class="btn coral" href="${c.gmail}" target="_blank" rel="noopener">${label} in Gmail</a>
+  <a class="btn ghost" href="${c.outlook}" target="_blank" rel="noopener">Outlook</a>
+  <a class="btn ghost" href="${c.app}">Mail app</a></div>`;
 const set = (stamp, h, p, act='') => { $('#stamp').textContent = stamp; $('#h').innerHTML = h; $('#p').innerHTML = p; $('#act').innerHTML = act; };
 
 if (r === 'replied') {
@@ -36,27 +48,28 @@ if (r === 'replied') {
     .then(res => res.ok ? res.json() : Promise.reject())
     .then(d => {
       const first = (d.name || '').trim().split(/\s+/)[0] || 'there';
-      const body = `Hi ${first},\n\nGot your knock through Norfolk FWD. `;
-      const href = `mailto:${encodeURIComponent(d.name)}%20%3C${encodeURIComponent(d.email)}%3E?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(body)}`;
+      const c = compose(d.email, d.subject, `Hi ${first},\n\nGot your knock through Norfolk FWD. `);
       set("You've got it.", 'One door <em>opened.</em>',
-        `Your reply to ${esc(d.name)} should be open in your email. If it isn't, use the button, or just hit reply on the knock email. What happens next is up to you two.`,
-        `<a class="btn coral" href="${href}">Write to ${esc(first)}</a>
-         <p class="hint" style="margin-top:18px">Using Gmail or Outlook in a browser? Copy their address instead:</p>
-         <p style="margin-top:8px"><code style="font:600 16px var(--bd);background:var(--card);padding:8px 12px;border:1.5px solid var(--line);border-radius:3px">${esc(d.email)}</code>
-         <button class="btn ghost sm" type="button" id="copyEmail" style="margin-left:8px">Copy</button></p>`);
+        `Write back to ${esc(d.name)} from wherever you do email. Your reply goes straight to them, and what happens next is up to you two.`,
+        composeButtons(c, `Reply to ${esc(first)}`) +
+        `<p class="hint" style="margin-top:20px">Or copy their address: <code style="font:600 15px var(--bd);background:var(--card);padding:6px 10px;border:1.5px solid var(--line);border-radius:3px">${esc(d.email)}</code>
+         <button class="btn ghost sm" type="button" id="copyEmail" style="margin-left:6px">Copy</button></p>
+         <p class="hint" style="margin-top:8px">Hitting reply on the knock email works too.</p>`);
       const cb = document.getElementById('copyEmail');
       cb.onclick = () => navigator.clipboard.writeText(d.email).then(() => { cb.textContent = 'Copied'; }).catch(() => { cb.textContent = 'Select and copy'; });
-      // Replace the history entry so Back doesn't reopen the mail app, then open it.
-      history.replaceState(null, '', '/knock/?result=thanks');
-      location.href = href;
     })
     .catch(() => set("You've got it.", 'One door <em>opened.</em>', "We've marked it as yours. Hit reply on the knock email to write back. It goes straight to them."));
 } else if (r === 'practice-reply') {
-  const href = 'mailto:?subject=' + encodeURIComponent('Re: Which permits a mobile coffee cart needs in Norfolk') + '&body=' + encodeURIComponent("Hi Sam,\n\nGot your knock through Norfolk FWD. ");
+  const subj = 'Re: Which permits a mobile coffee cart needs in Norfolk', body = "Hi Sam,\n\nGot your knock through Norfolk FWD. ";
+  const c = compose('', subj, body);
   set('Practice', 'One door <em>opened.</em>',
-    "That's the real thing. In a live knock, tapping \"I've got this\" opens your email with a reply to the creator already started, and it uses one of your doors for the month. This one was practice, so the reply below has no address and nothing was used.",
-    `<a class="btn coral" href="${href}">See the reply it starts</a>
-     <p class="hint" style="margin-top:18px">After that, what happens is up to you two: a coffee, a call, an intro. <a href="/join/">Back to your profile</a>.</p>`);
+    "That's the real thing. In a live knock, tapping \"I've got this\" brings you here with a reply to the creator ready to go, addressed to them, and it uses one of your doors for the month. This one was practice, so nothing was used.",
+    `<div style="text-align:left;max-width:520px;margin:0 auto 22px;background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:16px 18px;font:15px/1.5 var(--bd)">
+       <p class="hint" style="margin:0 0 6px">To: <b>Sam (the creator's email goes here)</b></p>
+       <p class="hint" style="margin:0 0 12px">Subject: <b>${esc(subj)}</b></p>
+       <p style="margin:0">Hi Sam,<br><br>Got your knock through Norfolk FWD. <span style="color:var(--muted)">…you take it from here.</span></p></div>` +
+    composeButtons(c, 'Try it') +
+    `<p class="hint" style="margin-top:18px">After that, what happens is up to you two: a coffee, a call, an intro. <a href="/join/">Back to your profile</a>.</p>`);
 } else if (r === 'practice-pass') {
   set('Practice', 'Passed <em>along.</em>',
     "That's it. In a live knock, the creator gets a kind note saying you can't take this one, with a link to find someone else. No door used, no explaining needed. This one was practice, so nobody was notified.",
