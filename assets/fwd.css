@@ -93,3 +93,27 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding:26px 0 40px;font:
 .acct:hover{background:var(--salmon)}
 .acct.out{background:var(--ink);color:var(--paper)}
 .acct.out:hover{background:var(--salmon);color:var(--ink)}
+
+/* ---- Rollover, press and keyboard-focus states for every button ---- */
+.btn,.chip,.seg button,.acct,.tabs button,.kc,.fsign button{transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease,color .12s ease,border-color .12s ease}
+.btn:not([disabled]):hover{transform:translate(-1px,-1px)}
+.btn:not(.coral):not(.ghost):not([disabled]):hover{background:var(--teal-deep,#24524f);box-shadow:3px 3px 0 var(--salmon)}
+.btn.coral:not([disabled]):hover{background:#e3917e;box-shadow:5px 5px 0 var(--ink)}
+.btn.ghost:not([disabled]):hover{background:var(--ink);color:var(--paper)}
+.btn:not([disabled]):active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn.ghost:not([disabled]):active{box-shadow:inset 0 0 0 2px var(--ink)}
+.chip:not(.ro):hover{border-color:var(--ink);transform:translateY(-1px)}
+.chip:not(.ro):active{transform:translateY(1px)}
+.chip[aria-pressed=true]:hover{box-shadow:3px 3px 0 var(--ink)}
+.chip:not(.ro):not([aria-pressed=true]):hover{background:#fffdf7;box-shadow:2px 2px 0 var(--line)}
+.chip.addown:hover{background:var(--card)}
+.seg button:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}
+.seg button[aria-pressed=true]:hover{box-shadow:4px 4px 0 var(--salmon)}
+.seg button:active{transform:translateY(1px);box-shadow:none}
+.acct:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--ink)}
+.acct:active{transform:translate(1px,1px);box-shadow:none}
+.tabs button:hover{background:var(--salmon)}
+.tabs button[aria-pressed=true]:hover{background:var(--ink)}
+.fsign button:hover{background:var(--salmon);color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible,.acct:focus-visible,.tabs button:focus-visible,.kc:focus-visible,.fsign button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.seg button,.acct,.kc{transition:none}.btn:hover,.chip:hover,.seg button:hover,.acct:hover{transform:none!important}}
