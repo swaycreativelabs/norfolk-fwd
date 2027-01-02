@@ -39,7 +39,7 @@
     <div class="hero">
       <p class="label">You're in</p>
       <h1>You're <em>on the list.</em></h1>
-      <p class="lede">Your profile goes live soon. When a creator gets stuck on something you've been through, they'll knock by email at <b id="doneEmail"></b>, and you decide whether to open the door.</p>
+      <p class="lede"><span id="doneLive">Your profile goes live soon.</span> When a creator gets stuck on something you've been through, they'll knock by email at <b id="doneEmail"></b>, and you decide whether to open the door.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
         <button type="button" class="btn coral" id="editAgain">Edit my profile</button>
         <a class="btn ghost" href="/">Back to the homepage</a>
@@ -232,7 +232,7 @@ $('#profile').addEventListener('submit', async e => {
   const first = !row; row = data;
   $('#saveMsg').textContent = 'Saved ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
   setStatus(row.status); notice(msg, '');
-  if (first) { $('#doneEmail').textContent = me.email || 'your email'; $('#profile').hidden = true; $('#done').hidden = false; window.scrollTo({top:0}); }
+  if (first) { $('#doneEmail').textContent = me.email || 'your email'; $('#doneLive').textContent = row.status === 'approved' ? 'Your profile is live.' : 'Your profile goes live soon.'; $('#profile').hidden = true; $('#done').hidden = false; window.scrollTo({top:0}); }
 });
 
 $('#signinForm').addEventListener('submit', async e => {

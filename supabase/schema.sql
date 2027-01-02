@@ -76,11 +76,26 @@ create or replace function public.is_council() returns boolean language sql stab
   select exists (select 1 from public.council where user_id = auth.uid() and active)
 $$;
 
--- 5. A key-holder can't approve themselves: status only changes through review_keyholder() or the dashboard.
+-- 5a. Site settings. auto_approve = 'on' makes new profiles go live without council review.
+--     Turn review back on:  update public.settings set value = 'off' where key = 'auto_approve';
+create table if not exists public.settings (key text primary key, value text not null);
+alter table public.settings enable row level security;   -- no policies: not readable from the browser
+insert into public.settings values ('auto_approve', 'on') on conflict (key) do nothing;
+create or replace function public.auto_approve_on() returns boolean
+  language sql stable security definer set search_path = public as $$
+  select coalesce((select value = 'on' from public.settings where key = 'auto_approve'), false) $$;
+revoke all on function public.auto_approve_on() from public, anon;
+grant execute on function public.auto_approve_on() to authenticated, service_role;
+
+-- 5. A key-holder can't approve themselves: status only changes through review_keyholder() or the dashboard
+--    (or automatically, while auto_approve is on).
 create or replace function public.guard_status() returns trigger language plpgsql as $$
 begin
   if auth.role() = 'authenticated' and coalesce(current_setting('fwd.reviewing', true), '') <> 'on' then
-    if tg_op = 'INSERT' then new.status := 'pending'; new.reviewed_by := null; new.reviewed_at := null; new.review_note := null;
+    if tg_op = 'INSERT' then
+      new.reviewed_by := null; new.reviewed_at := null;
+      if public.auto_approve_on() then new.status := 'approved'; new.review_note := 'auto-approved';
+      else new.status := 'pending'; new.review_note := null; end if;
     elsif new.status is distinct from old.status then new.status := old.status;
     end if;
     if tg_op = 'UPDATE' then
@@ -212,5 +227,5 @@ grant insert (email, name, role, source) on public.mailing_list to anon, authent
 --     Row-level security above still decides which rows each role can touch.
 grant usage on schema public to anon, authenticated, service_role;
 grant select, insert, update on public.keyholders to authenticated;
-grant all on public.keyholders, public.knocks, public.council, public.mailing_list to service_role;
+grant all on public.keyholders, public.knocks, public.council, public.mailing_list, public.settings to service_role;
 grant select on public.public_profiles to service_role;
