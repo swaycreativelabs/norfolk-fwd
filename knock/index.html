@@ -37,9 +37,10 @@ const compose = (to, subject, body) => {
   };
 };
 const composeButtons = (c, label) => `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-  <a class="btn coral" href="${c.gmail}" target="_blank" rel="noopener">${label} in Gmail</a>
-  <a class="btn ghost" href="${c.outlook}" target="_blank" rel="noopener">Outlook</a>
-  <a class="btn ghost" href="${c.app}">Mail app</a></div>`;
+  <a class="btn coral" href="${c.gmail}" target="_blank" rel="noopener">Gmail</a>
+  <a class="btn coral" href="${c.outlook}" target="_blank" rel="noopener">Outlook</a>
+  <a class="btn coral" href="${c.app}">Mail app</a></div>
+  <p class="hint" style="margin-top:10px">${label} from whichever you use.</p>`;
 const set = (stamp, h, p, act='') => { $('#stamp').textContent = stamp; $('#h').innerHTML = h; $('#p').innerHTML = p; $('#act').innerHTML = act; };
 
 if (r === 'replied') {
